@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>App Financeiro</title>
+<title>Finanças</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0f1115">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,7 +32,8 @@ button.texto{background:none;color:var(--pri);padding:4px 0;font-size:14px}
 .msg{color:var(--err);font-size:14px;min-height:20px;margin-top:8px}
 .nota{color:var(--muted);font-size:13px;margin:-4px 0 12px}
 .rotulo{font-size:13px;color:var(--muted);margin-bottom:6px}
-#login{background:var(--card);border-radius:16px;padding:28px;max-width:380px;margin:18vh auto 0}
+#login{max-width:400px;margin:6vh auto 0}
+#login::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 400px at 10% -5%,#5b8cff38,transparent),radial-gradient(500px 400px at 105% 35%,#8b5cf62e,transparent)}
 #app{max-width:600px;margin:0 auto}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 header button{background:none;padding:8px 14px;font-size:22px;color:var(--txt)}
@@ -105,12 +108,111 @@ dialog::backdrop{background:#000a}
 .del{background:none;color:var(--err);margin-top:8px}
 #toast{inset:auto;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);margin:0;border:0;background:#2c313a;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:90vw;box-shadow:0 4px 16px #0008}
 #toast.erro{background:#7a2626}
+button,.chips,.item,.nav,.cc,.campo,.orc,summary{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{transition:transform .12s,filter .2s,background .2s}
+button:active{transform:scale(.96)}
+.item,.painel,.campo{transition:background .2s}
+@media (hover:hover){button:hover{filter:brightness(1.1)}.item:hover{background:#20242c}.painel .item:hover{background:#171a21}.pilha .cc:hover{transform:translateY(-8px)}}
+.lixo{background:none;color:var(--muted);padding:8px;display:grid;place-items:center}
+.lixo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lixo:hover{color:var(--err)}
+.menu button{display:block;width:100%;background:var(--fundo);color:var(--txt);margin-bottom:8px;text-align:left;font-weight:500}
+.menu button.perigo{color:var(--err);background:#ff6b6b17}
+.menu button.sec{text-align:center;background:var(--line);margin:4px 0 0}
+#dlgMenu h1{font-size:17px;color:var(--muted);font-weight:600}
+/* Início */
+.ola{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;gap:8px}
+.ola h1{margin:0;font-size:24px}
+.ola small{color:var(--muted);font-size:13px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,#5b8cff,#8b5cf6);box-shadow:0 12px 32px #5b8cff30}
+.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;background:#ffffff17;pointer-events:none}
+.hero::before{width:240px;height:240px;right:-70px;top:-110px}.hero::after{width:140px;height:140px;right:60px;bottom:-90px}
+.hero small{opacity:.85;font-size:13px}
+.hero .grande.negativo{color:#ffd1d1}
+.hero .grande{font-size:34px;font-weight:800;letter-spacing:-.5px;margin:2px 0 14px;white-space:nowrap}
+.hero .dois{display:flex;gap:10px;position:relative;z-index:1}
+.hero .dois div{flex:1;min-width:0;background:#ffffff24;border-radius:14px;padding:10px 12px;backdrop-filter:blur(4px)}
+.hero .dois b{display:block;font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .trilho{background:#ffffff33;margin-top:14px}.hero .trilho div{background:#fff}
+.atalhos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.atalhos button{background:var(--card);color:var(--txt);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;font-size:12px;font-weight:500;border-radius:16px}
+.atalhos i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:18px}
+/* Animações */
+.nav button{position:relative;transition:color .25s}
+.nav svg{position:relative;z-index:1;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.nav button>span{position:relative;z-index:1}
+.nav button::before{content:'';position:absolute;top:2px;left:50%;width:58px;height:30px;margin-left:-29px;border-radius:15px;background:#4f8cff2e;opacity:0;transform:scaleX(.4);transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .25s}
+.nav button.ativa::before{opacity:1;transform:none}
+.nav button.ativa svg{transform:scale(1.08)}
+.nav .logo{display:none}
+.animar>*{animation:aparecer .45s cubic-bezier(.2,.8,.3,1) both}
+.animar>:nth-child(2){animation-delay:.03s}.animar>:nth-child(3){animation-delay:.06s}.animar>:nth-child(4){animation-delay:.09s}
+.animar>:nth-child(5){animation-delay:.12s}.animar>:nth-child(6){animation-delay:.15s}.animar>:nth-child(n+7){animation-delay:.18s}
+@keyframes aparecer{from{opacity:0;transform:translate(var(--dx,0),14px)}}
+.passo{animation:aparecer .35s both}
+dialog[open]{animation:abrir .28s cubic-bezier(.2,.9,.3,1)}
+dialog[open]::backdrop{animation:esmaecer .25s}
+@keyframes abrir{from{opacity:0;transform:scale(.94)}}
+@keyframes esmaecer{from{opacity:0}}
+@keyframes folha{from{transform:translateY(100%)}}
+.esqueleto{height:96px;border-radius:18px;margin-bottom:12px;background:linear-gradient(90deg,var(--card) 35%,#252a34 50%,var(--card) 65%) 100% 0/300% 100%;animation:brilho 1.1s infinite}
+.esqueleto.alto{height:170px}
+@keyframes brilho{to{background-position:0 0}}
+#toast:popover-open{animation:aparecer .3s}
+/* Celular: formulários sobem de baixo, como uma gaveta */
+@media (max-width:599px){
+  dialog,#dlgPergunta{margin:auto 0 0;width:100%;max-width:none;border-radius:22px 22px 0 0;padding-bottom:calc(env(safe-area-inset-bottom) + 20px);max-height:92dvh}
+  dialog[open]{animation:folha .32s cubic-bezier(.2,.9,.3,1)}
+  dialog::before{content:'';display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:-8px auto 14px}
+}
+/* Computador: menu lateral e duas colunas no Início */
+@media (min-width:900px){
+  body{padding:28px 40px 48px 280px}
+  #app{max-width:1000px}
+  .nav{top:0;bottom:0;right:auto;width:240px;flex-direction:column;justify-content:flex-start;gap:4px;padding:24px 14px;border-top:0;border-right:1px solid var(--line);background:#13161c}
+  .nav .logo{display:flex;align-items:center;gap:10px;padding:0 10px 24px;font-size:20px}
+  .nav .logo img{width:36px;height:36px}
+  .nav button{flex:none;max-width:none;flex-direction:row;justify-content:flex-start;gap:14px;font-size:15px;padding:12px 14px}
+  .nav button::before{top:0;left:0;width:100%;height:100%;margin:0;border-radius:12px;transform:scaleX(.7)}
+  header{margin-bottom:24px}
+  header::before{display:none}
+  header .mesnav,#tituloAba{justify-content:flex-start;text-align:left}
+  #mes,#tituloAba{font-size:22px}
+  .resumo b{font-size:18px}
+  #conteudo.tela-resumo{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}
+  .tela-resumo>.ola,.tela-resumo>.hero,.tela-resumo>.alerta,.tela-resumo>.atalhos{grid-column:1/-1}
+  .cartao-aberto{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
+  .cartao-aberto .carteira{margin:0;position:sticky;top:24px}
+  .cartao-aberto .acoes{margin-top:0}
+  #conteudo .pilha{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;max-width:none}
+  #conteudo .pilha .cc+.cc{margin-top:0}
+  #novo{top:26px;bottom:auto;right:110px;padding:11px 20px;font-size:15px;box-shadow:none}
+  #login{margin-top:12vh}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 header .mesnav{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
 header .mesnav button{padding:8px 12px}
 #tituloAba{flex:1;text-align:center;font-size:18px;font-weight:600}
 #perfilBtn{width:38px;height:38px;border-radius:50%;padding:0;background:var(--pri);font-size:16px;font-weight:700;flex-shrink:0}
-.marca{text-align:center;margin-bottom:20px}
-.marca div{width:56px;height:56px;border-radius:16px;background:var(--pri);display:grid;place-items:center;font-size:28px;font-weight:800;margin:0 auto 10px}
+.marca{text-align:center;margin-bottom:22px}
+.marca img{width:76px;height:76px;filter:drop-shadow(0 10px 24px #5b8cff66);margin-bottom:10px}
+.marca h1{margin:0;font-size:26px}
+.marca p{color:var(--muted);font-size:14px;margin-top:4px}
+.cartao-login{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.segmento{position:relative;display:flex;background:var(--fundo);border-radius:12px;padding:4px;margin-bottom:18px}
+.segmento button{flex:1;background:none;color:var(--muted);padding:10px;position:relative;z-index:1;font-size:15px;transition:color .25s}
+.segmento button.sel{color:#fff}
+.segmento i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:var(--pri);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.segmento.criar i{transform:translateX(100%)}
+.passo-info{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+.pontos{display:flex;gap:6px}.pontos span{width:24px;height:4px;border-radius:2px;background:var(--line);transition:background .3s}.pontos span.on{background:var(--pri)}
+.rotulo small{opacity:.7}
+.rotulo-acao{display:flex;justify-content:space-between;align-items:center}
+.rotulo-acao button{font-size:13px}
+.senha{position:relative}.senha input{padding-right:84px}
+.senha button{position:absolute;right:6px;top:7px;background:none;color:var(--pri);padding:8px 10px;font-size:13px}
+.forca{display:flex;gap:4px;margin:-4px 0 6px}.forca span{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+#lForcaTxt{font-size:12px;color:var(--muted);margin-bottom:12px}
 .alternar{display:block;margin:14px auto 0;background:none;color:var(--pri);font-size:14px;font-weight:500;padding:6px}
 .carteira{position:relative;margin:0 auto 16px;max-width:380px;perspective:1200px}
 .cc{position:relative;height:220px;border-radius:18px;cursor:pointer;transition:transform .45s,margin .3s;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
@@ -154,17 +256,34 @@ header .mesnav button{padding:8px 12px}
 </head>
 <body>
 <div id="login" class="hidden">
-  <div class="marca"><div>$</div><h1 id="lTitulo" style="margin:0">Entrar</h1></div>
-  <form id="formLogin">
-    <input id="lNome" placeholder="Seu nome" maxlength="60" autocomplete="name">
-    <input id="email" type="email" placeholder="Email" autocomplete="email" required>
-    <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
-    <input id="lSenha2" type="password" placeholder="Repita a senha" autocomplete="new-password">
-    <button id="btnLogin" class="full">Entrar</button>
-    <p id="msgLogin" class="msg"></p>
-  </form>
-  <button type="button" id="lEsqueci" class="alternar">Esqueci minha senha</button>
-  <button type="button" id="lAlternar" class="alternar">Não tem conta? <b>Criar conta</b></button>
+  <div class="marca"><img src="icon.svg" alt=""><h1>Finanças</h1><p>Contas, gastos e cartões no mesmo lugar</p></div>
+  <div class="cartao-login">
+    <div class="segmento" id="segmento"><i></i><button type="button" data-modo="entrar">Entrar</button><button type="button" data-modo="criar">Criar conta</button></div>
+    <form id="formLogin" novalidate>
+      <div id="lPassoInfo" class="passo-info"><span id="lPassoTxt"></span><div class="pontos"><span class="on"></span><span id="lPonto2"></span></div></div>
+      <div id="passo1" class="passo">
+        <p class="rotulo">Nome</p>
+        <input id="lNome" placeholder="Como quer ser chamado" maxlength="60" autocomplete="name">
+        <p class="rotulo">Celular / WhatsApp <small>(opcional)</small></p>
+        <input id="lTel" placeholder="(85) 99999-8888" inputmode="tel" autocomplete="tel-national">
+        <p class="rotulo">Data de nascimento <small>(opcional)</small></p>
+        <input id="lNasc" type="date" min="1900-01-02">
+      </div>
+      <div id="passo2" class="passo">
+        <p class="rotulo">Email</p>
+        <input id="email" type="email" placeholder="voce@email.com" autocomplete="email">
+        <p class="rotulo">Senha</p>
+        <div class="senha"><input id="senha" type="password" placeholder="Sua senha" autocomplete="current-password"><button type="button" data-olho="senha">Mostrar</button></div>
+        <div id="lForca"><div class="forca"><span></span><span></span><span></span><span></span></div><p id="lForcaTxt">Use 8 caracteres ou mais, misturando letras, números e símbolos.</p></div>
+        <div id="lRepetir"><p class="rotulo">Repita a senha</p>
+          <div class="senha"><input id="lSenha2" type="password" placeholder="Digite de novo" autocomplete="new-password"><button type="button" data-olho="lSenha2">Mostrar</button></div></div>
+      </div>
+      <button id="btnLogin" class="full">Entrar</button>
+      <button type="button" id="lVoltar" class="alternar">‹ Voltar</button>
+      <p id="msgLogin" class="msg"></p>
+    </form>
+    <button type="button" id="lEsqueci" class="alternar">Esqueci minha senha</button>
+  </div>
 </div>
 
 <main id="app" class="hidden">
@@ -180,11 +299,12 @@ header .mesnav button{padding:8px 12px}
   <div id="conteudo"></div>
   <button id="novo"></button>
   <nav class="nav">
-    <button data-aba="resumo"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Resumo</button>
-    <button data-aba="contas"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Contas</button>
-    <button data-aba="gastos"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Gastos</button>
-    <button data-aba="cartoes"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Cartões</button>
-    <button data-aba="amigos"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Divisões</button>
+    <div class="logo"><img src="icon.svg" alt=""><b>Finanças</b></div>
+    <button data-aba="resumo"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span>Início</span></button>
+    <button data-aba="contas"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Contas</span></button>
+    <button data-aba="gastos"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Gastos</span></button>
+    <button data-aba="cartoes"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Cartões</span></button>
+    <button data-aba="amigos"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg><span>Divisões</span></button>
   </nav>
 </main>
 
@@ -217,7 +337,7 @@ header .mesnav button{padding:8px 12px}
     <p class="rotulo" id="cDataRotulo">Primeira cobrança</p>
     <input id="cData" type="date" required>
     <p id="cInfo" class="nota"></p>
-    <p class="rotulo">Categoria</p>
+    <p class="rotulo rotulo-acao">Categoria <button type="button" class="texto" data-gerenciar>Gerenciar</button></p>
     <div class="chips" id="cCats"></div>
     <p class="rotulo">Pagamento</p>
     <div class="chips" id="cFormas"></div>
@@ -238,7 +358,7 @@ header .mesnav button{padding:8px 12px}
     <p id="gAviso" class="nota"></p>
     <input id="gValor" class="grande" placeholder="R$ 0,00" inputmode="decimal" required>
     <input id="gDesc" placeholder="Descrição (opcional)" maxlength="100">
-    <p class="rotulo">Categoria</p>
+    <p class="rotulo rotulo-acao">Categoria <button type="button" class="texto" data-gerenciar>Gerenciar</button></p>
     <div class="chips" id="gCats"></div>
     <p class="rotulo">Pagamento</p>
     <div class="chips" id="gFormas"></div>
@@ -307,6 +427,7 @@ header .mesnav button{padding:8px 12px}
 
 <dialog id="dlgCategorias">
   <h1>Categorias</h1>
+  <p class="nota">Toque para editar ou na lixeira para excluir.</p>
   <div id="tLista"></div>
   <div class="linha" style="margin-top:12px">
     <button type="button" class="sec fechar">Fechar</button>
@@ -351,8 +472,10 @@ header .mesnav button{padding:8px 12px}
     <h1>Seus dados</h1>
     <p class="rotulo">Nome</p>
     <input id="fNome" maxlength="60" placeholder="Como quer ser chamado">
+    <p class="rotulo">Celular / WhatsApp</p>
+    <input id="fTel" placeholder="(85) 99999-8888" inputmode="tel">
     <p class="rotulo">Data de nascimento</p>
-    <input id="fNasc" type="date" min="1900-01-01">
+    <input id="fNasc" type="date" min="1900-01-02">
     <p class="rotulo">Salário líquido por mês</p>
     <input id="fSalario" placeholder="R$ 0,00" inputmode="decimal">
     <p class="rotulo">Dia em que recebe</p>
@@ -381,6 +504,11 @@ header .mesnav button{padding:8px 12px}
     <button type="button" id="sEsqueci" class="alternar">Não sei minha senha atual</button>
     <p id="msgSenha" class="msg"></p>
   </form>
+</dialog>
+
+<dialog id="dlgMenu">
+  <h1 id="mTitulo"></h1>
+  <div id="mOpcoes" class="menu"></div>
 </dialog>
 
 <div id="toast" popover="manual"></div>
@@ -487,7 +615,7 @@ const hoje = new Date();
 hoje.setHours(0, 0, 0, 0);
 let ano = hoje.getFullYear(), mes = hoje.getMonth(), aba = 'resumo', filtroContas = 'todas';
 let D = { contas: [], pagamentos: [], lanc: [], cartoes: [], faturas: [], categorias: [], pessoas: [], receber: [] };
-let perfil = {}, usuario = null, cartaoAberto = null, virado = false, animar = false, modoLogin = 'entrar';
+let trans = null, perfil = {}, usuario = null, cartaoAberto = null, virado = false, animar = false, modoLogin = 'entrar';
 const inicioMes = (d = 0) => isoLocal(new Date(ano, mes + d, 1));
 const ehMesAtual = () => ano === hoje.getFullYear() && mes === hoje.getMonth();
 const doMes = () => D.lanc.filter(l => l.mes_ref === inicioMes());
@@ -509,6 +637,13 @@ function statusDe(venc, pago) {
   if (d < 0) return ['vencido', `Venceu há ${-d} dia${d < -1 ? 's' : ''}`];
   if (d <= 7) return ['proximo', d === 0 ? 'Vence hoje' : d === 1 ? 'Vence amanhã' : `Vence em ${d} dias`];
   return ['futuro', `Vence ${dataBR(venc)}`];
+}
+
+// Número subindo até o valor final (efeito no cartão do Início)
+function contar(el) {
+  const fim = Number(el.dataset.contar), t0 = performance.now();
+  const passoAnim = t => { const k = Math.min((t - t0) / 700, 1); el.textContent = brl(fim * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passoAnim); };
+  requestAnimationFrame(passoAnim);
 }
 
 // ---------- REGRAS DAS CONTAS (recorrência) ----------
@@ -629,7 +764,8 @@ sb.auth.onAuthStateChange((evento, sessao) => {
   $('login').classList.toggle('hidden', !!sessao);
   $('app').classList.toggle('hidden', !sessao);
   usuario = sessao?.user || null;
-  if (!sessao) { perfil = {}; aba = 'resumo'; cartaoAberto = null; modoLogin = 'entrar'; desenharLogin(); }
+  if (!sessao) { perfil = {}; D.carregado = false; aba = 'resumo'; cartaoAberto = null; modoLogin = 'entrar'; passo = 1; desenharLogin(); }
+  else if (evento === 'INITIAL_SESSION' || evento === 'SIGNED_IN' && !D.carregado) $('conteudo').innerHTML = '<div class="esqueleto alto"></div><div class="esqueleto"></div><div class="esqueleto"></div>';
   // setTimeout evita travar o cliente ao chamar o Supabase dentro deste evento
   if (sessao && (evento === 'INITIAL_SESSION' || evento === 'SIGNED_IN')) setTimeout(carregar);
   // Veio pelo link "esqueci minha senha" do email
@@ -638,18 +774,49 @@ sb.auth.onAuthStateChange((evento, sessao) => {
 
 const urlDoApp = () => location.origin + location.pathname;
 
+let passo = 1;
+const vis = (id, sim) => $(id).classList.toggle('hidden', !sim);
+
 function desenharLogin() {
-  const criar = modoLogin === 'criar';
-  $('lTitulo').textContent = $('btnLogin').textContent = criar ? 'Criar conta' : 'Entrar';
-  ['lNome', 'lSenha2'].forEach(id => { $(id).classList.toggle('hidden', !criar); $(id).required = criar; });
+  const criar = modoLogin === 'criar', p1 = criar && passo === 1;
+  $('segmento').classList.toggle('criar', criar);
+  $('segmento').querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.modo === modoLogin));
+  vis('lPassoInfo', criar); vis('passo1', p1); vis('passo2', !p1); vis('lForca', criar); vis('lRepetir', criar);
+  vis('lVoltar', criar && passo === 2); vis('lEsqueci', !criar);
+  $('lPassoTxt').textContent = `Passo ${passo} de 2 · ${passo === 1 ? 'Sobre você' : 'Seu acesso'}`;
+  $('lPonto2').classList.toggle('on', passo === 2);
   $('senha').autocomplete = criar ? 'new-password' : 'current-password';
-  $('senha').placeholder = criar ? 'Senha (mínimo 8 caracteres)' : 'Senha';
-  $('lEsqueci').classList.toggle('hidden', criar);
-  $('lAlternar').innerHTML = criar ? 'Já tem conta? <b>Entrar</b>' : 'Não tem conta? <b>Criar conta</b>';
+  $('senha').placeholder = criar ? 'Mínimo 8 caracteres' : 'Sua senha';
+  $('btnLogin').textContent = !criar ? 'Entrar' : p1 ? 'Continuar' : 'Criar conta';
+  $('msgLogin').className = 'msg';
   $('msgLogin').textContent = '';
 }
 desenharLogin();
-$('lAlternar').onclick = () => { modoLogin = modoLogin === 'criar' ? 'entrar' : 'criar'; desenharLogin(); };
+$('segmento').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.modo !== modoLogin) { modoLogin = b.dataset.modo; passo = 1; desenharLogin(); } };
+$('lVoltar').onclick = () => { passo = 1; desenharLogin(); };
+document.querySelectorAll('[data-olho]').forEach(b => b.onclick = () => {
+  const i = $(b.dataset.olho), ver = i.type === 'password';
+  i.type = ver ? 'text' : 'password';
+  b.textContent = ver ? 'Ocultar' : 'Mostrar';
+});
+
+// Telefone com máscara: (85) 99999-8888, guardado só com números
+const fmtTel = v => { const d = String(v || '').replace(/\D/g, '').slice(0, 11), c = d.length > 10 ? 7 : 6;
+  return d.length < 3 ? d : `(${d.slice(0, 2)}) ${d.slice(2, c)}${d.length > c ? '-' + d.slice(c) : ''}`; };
+const telOk = d => !d || (d.length >= 10 && d.length <= 11);
+['lTel', 'fTel', 'pTel'].forEach(id => $(id).addEventListener('input', e => e.target.value = fmtTel(e.target.value)));
+
+function forcaSenha(s) {
+  if (!s) return 0;
+  const p = (s.length >= 8) + (s.length >= 12) + (/[a-z]/.test(s) && /[A-Z]/.test(s)) + /\d/.test(s) + /[^A-Za-z0-9]/.test(s);
+  return s.length < 8 ? 1 : Math.min(4, Math.max(1, p));
+}
+$('senha').addEventListener('input', () => {
+  if (modoLogin !== 'criar') return;
+  const f = forcaSenha($('senha').value), cor = ['', 'var(--err)', 'var(--warn)', '#a3e635', 'var(--ok)'][f];
+  $('lForca').querySelectorAll('.forca span').forEach((sp, i) => sp.style.background = i < f ? cor : '');
+  $('lForcaTxt').textContent = ['Use 8 caracteres ou mais, misturando letras, números e símbolos.', 'Fraca', 'Razoável', 'Boa', 'Forte'][f];
+});
 
 const ERROS_AUTH = {
   signup_disabled: 'O cadastro está fechado no momento. Peça acesso a quem te convidou.',
@@ -657,6 +824,8 @@ const ERROS_AUTH = {
   email_exists: 'Esse email já tem conta. Toque em Entrar.',
   weak_password: 'Senha fraca. Misture letras e números.',
   email_not_confirmed: 'Confirme seu email pelo link que enviamos antes de entrar.',
+  email_address_invalid: 'Esse email não parece válido.',
+  validation_failed: 'Confira o email digitado.',
   email_address_not_authorized: 'O envio de emails ainda não está liberado no app. Fale com quem te convidou.',
   over_email_send_rate_limit: 'Muitos emails enviados. Tente de novo em alguns minutos.',
   over_request_rate_limit: 'Muitas tentativas. Espere alguns minutos.',
@@ -666,22 +835,34 @@ const erroAuth = (e, padrao) => ERROS_AUTH[e.code] || padrao || 'Erro: ' + e.mes
 
 $('formLogin').onsubmit = async e => {
   e.preventDefault();
-  const email = $('email').value.trim(), senha = $('senha').value, m = $('msgLogin');
-  m.className = 'msg';
-  m.textContent = '';
+  const m = $('msgLogin'), erro = t => { m.className = 'msg'; m.textContent = t; };
+  const email = $('email').value.trim(), senha = $('senha').value, tel = $('lTel').value.replace(/\D/g, ''), nasc = $('lNasc').value;
+  if (modoLogin === 'criar' && passo === 1) {
+    if ($('lNome').value.trim().length < 2) return erro('Digite seu nome.');
+    if (!telOk(tel)) return erro('Celular com DDD, ex.: (85) 99999-8888.');
+    if (nasc && (nasc < '1900-01-02' || nasc > isoLocal(hoje))) return erro('Data de nascimento inválida.');
+    passo = 2;
+    desenharLogin();
+    return $('email').focus();
+  }
+  if (!/^\S+@\S+\.\S+$/.test(email)) return erro('Digite um email válido.');
+  if (!senha) return erro('Digite a senha.');
   if (modoLogin === 'criar') {
-    if (senha.length < 8) return m.textContent = 'A senha precisa ter pelo menos 8 caracteres.';
-    if (senha !== $('lSenha2').value) return m.textContent = 'As senhas não são iguais.';
+    if (senha.length < 8) return erro('A senha precisa ter pelo menos 8 caracteres.');
+    if (senha !== $('lSenha2').value) return erro('As senhas não são iguais.');
   }
   $('btnLogin').disabled = true;
+  erro('');
   if (modoLogin === 'entrar') {
     const { error } = await sb.auth.signInWithPassword({ email, password: senha });
-    if (error) m.textContent = erroAuth(error, error.code === 'email_not_confirmed' ? null : 'Email ou senha inválidos.');
+    if (error) erro(erroAuth(error, error.code === 'email_not_confirmed' ? null : 'Email ou senha inválidos.'));
   } else {
-    const { data, error } = await sb.auth.signUp({ email, password: senha, options: { data: { nome: $('lNome').value.trim() }, emailRedirectTo: urlDoApp() } });
-    if (error) m.textContent = erroAuth(error);
+    // Os dados vão junto do cadastro; o banco cria o perfil sozinho (gatilho da migração 06)
+    const { data, error } = await sb.auth.signUp({ email, password: senha, options: {
+      data: { nome: $('lNome').value.trim(), telefone: tel || null, nascimento: nasc || null }, emailRedirectTo: urlDoApp() } });
+    if (error) erro(erroAuth(error));
     else if (!data.session) {
-      modoLogin = 'entrar';
+      modoLogin = 'entrar'; passo = 1;
       desenharLogin();
       m.className = 'msg pago';
       m.textContent = `Conta criada! Abra o link que enviamos para ${email} e depois entre aqui.`;
@@ -722,9 +903,11 @@ async function carregar() {
   if (!perfil) {
     // Primeiro acesso: cria o perfil com o nome do cadastro e a chave Pix antiga, se houver
     const meta = usuario?.user_metadata || {};
-    perfil = { user_id: usuario.id, nome: meta.nome || null, pix: meta.pix || null };
+    perfil = { user_id: usuario.id, nome: meta.nome || null, pix: meta.pix || null, telefone: meta.telefone || null, nascimento: meta.nascimento || null };
     await sb.from('perfis').upsert(perfil);
   }
+  if (!D.carregado) trans = 0;
+  D.carregado = true;
   if (!D.categorias.length) {
     await sb.from('categorias').insert(CATEGORIAS_PADRAO.map(([nome, cor]) => ({ nome, cor })));
     D.categorias = (await sb.from('categorias').select('*').order('nome')).data || [];
@@ -742,7 +925,17 @@ function desenhar() {
   $('novo').classList.toggle('hidden', aba === 'perfil');
   $('novo').textContent = { resumo: '+ Gasto', contas: '+ Conta', gastos: '+ Gasto', cartoes: '+ Cartão', amigos: '+ Dividir gasto' }[aba] || '';
   document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('ativa', b.dataset.aba === aba));
-  $('conteudo').innerHTML = { resumo: telaResumo, contas: telaContas, gastos: telaGastos, cartoes: telaCartoes, amigos: telaAmigos, perfil: telaPerfil }[aba]();
+  const c = $('conteudo');
+  c.innerHTML = { resumo: telaResumo, contas: telaContas, gastos: telaGastos, cartoes: telaCartoes, amigos: telaAmigos, perfil: telaPerfil }[aba]();
+  c.className = 'tela-' + aba;
+  // Troca de aba ou de mês: conteúdo entra deslizando do lado certo
+  if (trans !== null) {
+    c.style.setProperty('--dx', trans * 28 + 'px');
+    void c.offsetWidth;
+    c.classList.add('animar');
+    c.querySelectorAll('[data-contar]').forEach(contar);
+    trans = null;
+  }
   animar = false;
   if ($('dlgCategorias').open) desenharListaCats();
 }
@@ -788,7 +981,17 @@ function telaResumo() {
     ...faturasDoMes().filter(f => !f.pago && f.total > 0).map(f => ({ nome: 'Fatura ' + f.k.nome, cor: f.k.cor, venc: f.venc, valor: f.total, acao: 'pagarFatura', id: f.k.id }))
   ].filter(u => (u.venc - hoje) / 864e5 <= 7).sort((a, b) => a.venc - b.venc);
 
-  return cards([['Total do mês', brl(r.total)], ['Já pago', brl(r.pago), 'pago'], ['Falta pagar', brl(r.total - r.pago), 'pendente']])
+  const sal = Number(perfil.salario) || 0, h = new Date().getHours();
+  const hero = sal ? ['Sobra prevista no mês', sal - r.total, ['Salário', sal], ['Gastos do mês', r.total]]
+    : ['Falta pagar no mês', r.total - r.pago, ['Total do mês', r.total], ['Já pago', r.pago]];
+  return `<div class="ola"><div><small>${h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}</small><h1>${esc((perfil.nome || 'Olá').split(' ')[0])} 👋</h1></div>
+      <small>${hoje.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</small></div>`
+    + `<div class="hero"><small>${hero[0]}</small><div class="grande ${hero[1] < 0 ? 'negativo' : ''}" data-contar="${hero[1]}">${brl(hero[1])}</div>
+      <div class="dois">${[hero[2], hero[3]].map(([t, v]) => `<div><small>${t}</small><b>${brl(v)}</b></div>`).join('')}</div>
+      <div class="trilho"><div style="width:${r.total ? r.pago / r.total * 100 : 0}%"></div></div>
+      <small style="display:block;margin-top:6px">${r.total ? `${Math.round(r.pago / r.total * 100)}% das contas do mês pagas` : 'Nada para pagar neste mês'}</small></div>`
+    + `<div class="atalhos">${[['novoGasto', '🧾', 'Gasto', '#f5a52426'], ['novaConta', '📅', 'Conta', '#4f8cff26'], ['novaDivisao', '👥', 'Dividir', '#3ecf8e26'], ['novoCartao', '💳', 'Cartão', '#c084fc26']]
+        .map(([a, ic, t, cor]) => `<button data-acao="${a}"><i style="background:${cor}">${ic}</i>${t}</button>`).join('')}</div>`
     + (r.vencidas ? `<div class="alerta">⚠ ${r.vencidas} ${r.vencidas > 1 ? 'contas vencidas' : 'conta vencida'} neste mês</div>` : '')
     + alertasOrc
     + (pend.length ? `<div class="painel link" data-acao="irAmigos">💰 <b>${brl(soma(pend))}</b> a receber de ${nPess} pessoa${nPess > 1 ? 's' : ''} ›</div>` : '')
@@ -971,7 +1174,7 @@ function telaCartoes() {
   const aberto = fats.find(f => f.k.id === cartaoAberto) || (fats.length === 1 ? fats[0] : null), outros = fats.filter(f => f !== aberto);
   if (!aberto) return topo + `<p class="nota" style="text-align:center">Toque em um cartão para abrir a fatura</p>
     <div class="carteira pilha">${fats.map(f => cartaoVisual(f, false)).join('')}</div>`;
-  return topo + `<div class="carteira">${cartaoVisual(aberto, true)}</div>` + painelFatura(aberto)
+  return topo + `<div class="cartao-aberto"><div class="carteira">${cartaoVisual(aberto, true)}</div><div>${painelFatura(aberto)}</div></div>`
     + (outros.length ? `<h2>Outros cartões</h2><div class="carteira pilha">${outros.map(f => cartaoVisual(f, false)).join('')}</div>` : '');
 }
 
@@ -1038,6 +1241,7 @@ function telaPerfil() {
     <div class="painel"><h2>Seus dados <button class="texto" data-acao="editarPerfil">Editar</button></h2>
       ${campo('Nome', perfil.nome ? esc(perfil.nome) : vazio)}
       ${campo('Email', esc(usuario?.email || ''))}
+      ${campo('Celular', perfil.telefone ? fmtTel(perfil.telefone) : vazio)}
       ${campo('Nascimento', perfil.nascimento ? `${dataCurta(perfil.nascimento)}/${perfil.nascimento.slice(0, 4)} · ${idade(perfil.nascimento)} anos` : vazio)}
       ${campo('Salário líquido', perfil.salario ? brl(perfil.salario) : vazio)}
       ${campo('Dia do salário', perfil.dia_salario ? 'Todo dia ' + perfil.dia_salario : vazio)}
@@ -1047,6 +1251,7 @@ function telaPerfil() {
       ${campo('Senha', 'Trocar senha ›', 'trocarSenha')}
       ${campo('Sessão', '<span class="vencido">Sair da conta</span>', 'sair')}
     </div>
+    <p class="nota" style="text-align:center">Dica: segure o dedo (ou clique com o botão direito) em qualquer item para editar ou excluir.</p>
     <p class="nota" style="text-align:center">Seus dados ficam só na sua conta. O app nunca pede número, CVV ou senha de cartão.</p>`;
 }
 
@@ -1061,6 +1266,10 @@ const ACOES = {
   sair: async () => await confirmar('Sair da conta?') && sb.auth.signOut(),
   filtro: id => { filtroContas = id; desenhar(); },
   irAmigos: () => irPara('amigos'),
+  novoGasto: () => abrirGasto(),
+  novaConta: () => abrirConta(),
+  novaDivisao: () => abrirGasto(null, true),
+  novoCartao: () => abrirCartao(),
   editarPerfil: abrirPerfil,
   trocarSenha: () => abrirSenha(false),
   novaPessoa: () => abrirPessoa(),
@@ -1235,8 +1444,7 @@ $('formConta').onsubmit = e => {
 };
 
 // "Excluir" só arquiva, para não apagar o histórico de pagamentos
-$('cExcluir').onclick = async () => await confirmar('Excluir conta?', 'O histórico de pagamentos fica guardado.', 'Excluir', true)
-  && salvar('dlgConta', 'msgConta', 'cSalvar', sb.from('contas_recorrentes').update({ ativa: false }).eq('id', edConta.id));
+$('cExcluir').onclick = () => excluirConta(edConta);
 
 // ---------- FORMULÁRIO: GASTO ----------
 let edGasto = null, catSel = null, formaSel = localStorage.getItem('forma') || 'pix', cartaoSel = localStorage.getItem('cartao');
@@ -1389,12 +1597,7 @@ $('formGasto').onsubmit = async e => {
   }
 };
 
-$('gExcluir').onclick = async () => {
-  const parcelado = edGasto.parcelas > 1;
-  if (!await confirmar(parcelado ? 'Excluir compra inteira?' : 'Excluir gasto?', parcelado ? `As ${edGasto.parcelas} parcelas serão apagadas.` : '', 'Excluir', true)) return;
-  const q = sb.from('lancamentos').delete();
-  salvar('dlgGasto', 'msgGasto', 'gSalvar', parcelado ? q.eq('compra_id', edGasto.compra_id) : q.eq('id', edGasto.id));
-};
+$('gExcluir').onclick = () => excluirGasto(edGasto);
 
 // ---------- FORMULÁRIO: CARTÃO ----------
 let edCartao = null, corCartao = CORES[0], bancoSel = 'outro', bancoTocado = false;
@@ -1441,8 +1644,7 @@ $('formCartao').onsubmit = e => {
     : sb.from('cartoes').insert(dados));
 };
 
-$('kExcluir').onclick = async () => await confirmar('Excluir cartão?', 'As compras e contas já lançadas continuam no histórico.', 'Excluir', true)
-  && salvar('dlgCartao', 'msgCartao', 'kSalvar', sb.from('cartoes').update({ ativo: false }).eq('id', edCartao.id));
+$('kExcluir').onclick = () => excluirCartao(edCartao);
 
 // Faturas do cartão mês a mês (3 anteriores e 8 seguintes ao mês exibido)
 async function abrirCartaoDet(k) {
@@ -1482,9 +1684,13 @@ aoTocar($('tCores'), v => { corCat = v; chips($('tCores'), CORES.map(c => [c, ''
 
 function desenharListaCats() {
   $('tLista').innerHTML = D.categorias.map(c => `<div class="item" data-cat="${c.id}" style="cursor:pointer">${avatar(c.nome, c.cor)}
-    <div class="info"><div class="nome">${esc(c.nome)}</div><small>${c.orcamento ? 'Limite ' + brl(c.orcamento) + '/mês' : 'Sem limite'}</small></div></div>`).join('');
+    <div class="info"><div class="nome">${esc(c.nome)}</div><small>${c.orcamento ? 'Limite ' + brl(c.orcamento) + '/mês' : 'Sem limite'}</small></div>
+    <button class="lixo" data-lixo aria-label="Excluir ${esc(c.nome)}"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join('');
 }
-$('tLista').onclick = e => { const el = e.target.closest('[data-cat]'); if (el) abrirCategoria(D.categorias.find(c => c.id === el.dataset.cat)); };
+$('tLista').onclick = e => {
+  const el = e.target.closest('[data-cat]'), c = el && D.categorias.find(x => x.id === el.dataset.cat);
+  if (c) e.target.closest('[data-lixo]') ? excluirCategoria(c) : abrirCategoria(c);
+};
 $('tNova').onclick = () => abrirCategoria();
 
 function abrirCategoria(c = null, aoCriar = null) {
@@ -1512,8 +1718,7 @@ $('formCategoria').onsubmit = async e => {
   if (r && !edCat) { D.categorias.push(r); D.categorias.sort((a, b) => a.nome.localeCompare(b.nome)); aoCriarCat?.(r); }
 };
 
-$('tExcluir').onclick = async () => await confirmar(`Excluir "${edCat.nome}"?`, 'Os gastos e contas dessa categoria ficam como "Sem categoria".', 'Excluir', true)
-  && salvar('dlgCategoria', 'msgCat', 'tSalvar', sb.from('categorias').delete().eq('id', edCat.id));
+$('tExcluir').onclick = () => excluirCategoria(edCat);
 
 // ---------- FORMULÁRIO: PESSOA ----------
 let edPessoa = null, aoCriarPessoa = null;
@@ -1541,12 +1746,12 @@ $('formPessoa').onsubmit = async e => {
   if (r && !edPessoa) { D.pessoas.push(r); D.pessoas.sort((a, b) => a.nome.localeCompare(b.nome)); aoCriarPessoa?.(r); }
 };
 
-$('pExcluir').onclick = async () => await confirmar(`Excluir ${edPessoa.nome}?`, 'As pendências dessa pessoa também serão apagadas.', 'Excluir', true)
-  && salvar('dlgPessoa', 'msgPessoa', 'pSalvar', sb.from('pessoas').delete().eq('id', edPessoa.id));
+$('pExcluir').onclick = () => excluirPessoa(edPessoa);
 
 // ---------- FORMULÁRIO: PERFIL ----------
 function abrirPerfil() {
   $('fNome').value = perfil.nome ?? '';
+  $('fTel').value = fmtTel(perfil.telefone);
   $('fNasc').value = perfil.nascimento ?? '';
   $('fNasc').max = isoLocal(hoje);
   $('fSalario').value = perfil.salario ? virgula(perfil.salario) : '';
@@ -1561,8 +1766,10 @@ $('formPerfil').onsubmit = e => {
   const salario = $('fSalario').value.trim() ? num($('fSalario').value) : null, dia = $('fDia').value ? Number($('fDia').value) : null;
   if (salario !== null && !(salario >= 0)) return $('msgPerfil').textContent = 'Salário inválido.';
   if (dia !== null && !(dia >= 1 && dia <= 31)) return $('msgPerfil').textContent = 'Dia do salário entre 1 e 31.';
+  const tel = $('fTel').value.replace(/\D/g, '');
+  if (!telOk(tel)) return $('msgPerfil').textContent = 'Celular com DDD, ex.: (85) 99999-8888.';
   salvar('dlgPerfil', 'msgPerfil', 'fSalvar', sb.from('perfis').upsert({
-    user_id: usuario.id, nome: $('fNome').value.trim() || null, nascimento: $('fNasc').value || null,
+    user_id: usuario.id, nome: $('fNome').value.trim() || null, telefone: tel || null, nascimento: $('fNasc').value || null,
     salario, dia_salario: dia, pix: $('fPix').value.trim() || null
   }));
 };
@@ -1604,8 +1811,74 @@ $('sEsqueci').onclick = async () => {
     && await enviarRecuperacao(usuario.email)) $('dlgSenha').close();
 };
 
+// ---------- EXCLUIR (apaga de verdade no banco) ----------
+async function excluir(titulo, texto, consulta, dialogo, depois) {
+  if (!await confirmar(titulo, texto, 'Excluir', true)) return;
+  const { error } = await consulta();
+  if (error) return msgErro(error);
+  if ($(dialogo).open) $(dialogo).close();
+  toast('Excluído ✓');
+  await carregar();
+  depois?.();
+}
+const apagar = (tabela, campo, valor) => () => sb.from(tabela).delete().eq(campo, valor);
+const excluirConta = ct => excluir(`Excluir ${ct.nome}?`, 'A conta e o histórico de pagamentos dela são apagados. Gastos relacionados continuam.', apagar('contas_recorrentes', 'id', ct.id), 'dlgConta');
+const excluirCartao = k => excluir(`Excluir ${k.nome}?`, 'O cartão e as faturas pagas dele são apagados. Compras e contas lançadas nele continuam, sem cartão.', apagar('cartoes', 'id', k.id), 'dlgCartao', () => { if (cartaoAberto === k.id) { cartaoAberto = null; desenhar(); } });
+const excluirPessoa = p => excluir(`Excluir ${p.nome}?`, 'O que essa pessoa te deve também é apagado.', apagar('pessoas', 'id', p.id), 'dlgPessoa');
+const excluirGasto = g => g.parcelas > 1
+  ? excluir('Excluir compra inteira?', `As ${g.parcelas} parcelas de "${g.descricao}" serão apagadas.`, apagar('lancamentos', 'compra_id', g.compra_id), 'dlgGasto')
+  : excluir(`Excluir ${g.descricao}?`, '', apagar('lancamentos', 'id', g.id), 'dlgGasto');
+function excluirCategoria(c) {
+  if (D.categorias.length <= 1) return toast('Mantenha pelo menos uma categoria.', true);
+  excluir(`Excluir "${c.nome}"?`, 'Gastos e contas dessa categoria ficam como "Sem categoria".', apagar('categorias', 'id', c.id), 'dlgCategoria', () => {
+    if (catSel === c.id) catSel = null;
+    if (cCat === c.id) cCat = null;
+    if ($('dlgGasto').open) desenharCats();
+    if ($('dlgConta').open) desenharConta();
+  });
+}
+
+// ---------- MENU DO ITEM: toque longo (celular) ou botão direito (PC) ----------
+function menu(titulo, opcoes) {
+  $('mTitulo').textContent = titulo;
+  $('mOpcoes').innerHTML = opcoes.map(([t, , perigo], i) => `<button data-i="${i}" class="${perigo ? 'perigo' : ''}">${esc(t)}</button>`).join('')
+    + '<button data-i="-1" class="sec">Cancelar</button>';
+  $('mOpcoes').onclick = e => { const b = e.target.closest('button'); if (b) { $('dlgMenu').close(); opcoes[b.dataset.i]?.[1](); } };
+  $('dlgMenu').showModal();
+}
+
+function menuDe(alvo) {
+  const ed = (nome, editar, apagarItem) => [nome, [['Editar', editar], ['Excluir', apagarItem, true]]];
+  const chip = alvo.closest('#gCats button, #cCats button, [data-cat]');
+  const cat = chip && D.categorias.find(c => c.id === (chip.dataset.v || chip.dataset.cat));
+  if (cat) return ed(cat.nome, () => abrirCategoria(cat), () => excluirCategoria(cat));
+  const el = alvo.closest('#conteudo [data-acao][data-id]');
+  if (!el) return null;
+  const id = el.dataset.id, acao = el.dataset.acao, achar = lista => lista.find(x => x.id === id);
+  if (acao === 'editarConta') { const ct = achar(D.contas); return ct && ed(ct.nome, () => abrirConta(ct), () => excluirConta(ct)); }
+  if (acao === 'editarGasto') { const g = achar(D.lanc); return g && ed(g.descricao, () => abrirGasto(g), () => excluirGasto(g)); }
+  if (acao === 'editarCategoria') { const c = achar(D.categorias); return c && ed(c.nome, () => abrirCategoria(c), () => excluirCategoria(c)); }
+  if (acao === 'editarPessoa') { const p = achar(D.pessoas); return p && ed(p.nome, () => abrirPessoa(p), () => excluirPessoa(p)); }
+  if (['selecionarCartao', 'virarCartao', 'editarCartao'].includes(acao)) { const k = achar(D.cartoes); return k && ed(k.nome, () => abrirCartao(k), () => excluirCartao(k)); }
+  return null;
+}
+
+let toqueTimer = null, toqueLongo = false;
+const abrirMenuDe = alvo => { const m = menuDe(alvo); if (m && !$('dlgMenu').open) menu(...m); };
+document.addEventListener('contextmenu', e => { if (menuDe(e.target)) { e.preventDefault(); clearTimeout(toqueTimer); abrirMenuDe(e.target); } });
+document.addEventListener('touchstart', e => {
+  toqueLongo = false;
+  if (!menuDe(e.target)) return;
+  toqueTimer = setTimeout(() => { toqueLongo = true; navigator.vibrate?.(12); abrirMenuDe(e.target); }, 520);
+}, { passive: true });
+['touchend', 'touchmove', 'touchcancel'].forEach(t => document.addEventListener(t, () => clearTimeout(toqueTimer), { passive: true }));
+// Depois do toque longo, ignora o "clique" que o celular dispara ao soltar o dedo
+document.addEventListener('click', e => { if (toqueLongo) { e.preventDefault(); e.stopPropagation(); toqueLongo = false; } }, true);
+document.querySelectorAll('[data-gerenciar]').forEach(b => b.onclick = () => { desenharListaCats(); $('dlgCategorias').showModal(); });
+
 // ---------- NAVEGAÇÃO ----------
-const irPara = nova => { aba = nova; desenhar(); scrollTo(0, 0); };
+const ORDEM = ['resumo', 'contas', 'gastos', 'cartoes', 'amigos', 'perfil'];
+const irPara = nova => { trans = Math.sign(ORDEM.indexOf(nova) - ORDEM.indexOf(aba)); aba = nova; desenhar(); scrollTo(0, 0); };
 document.querySelectorAll('.fechar').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelector('.nav').onclick = e => {
   const b = e.target.closest('button');
@@ -1613,7 +1886,7 @@ document.querySelector('.nav').onclick = e => {
 };
 $('perfilBtn').onclick = () => irPara('perfil');
 $('novo').onclick = () => ({ contas: () => abrirConta(), cartoes: () => abrirCartao(), amigos: () => abrirGasto(null, true) }[aba] || (() => abrirGasto()))();
-const mudarMes = d => { const n = new Date(ano, mes + d); ano = n.getFullYear(); mes = n.getMonth(); carregar(); };
+const mudarMes = d => { const n = new Date(ano, mes + d); ano = n.getFullYear(); mes = n.getMonth(); trans = d; carregar(); };
 $('ant').onclick = () => mudarMes(-1);
 $('prox').onclick = () => mudarMes(1);
 </script>
