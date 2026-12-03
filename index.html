@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>App Financeiro</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Finanças">
 <style>
 :root{--bg:#0f1115;--card:#1a1d24;--txt:#e8eaed;--muted:#9aa0a6;--pri:#4f8cff;--err:#ff6b6b}
 *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif}
@@ -32,6 +38,9 @@ button:disabled{opacity:.6}
   <p id="usuario" style="color:var(--muted);margin-bottom:20px"></p>
   <button id="sair">Sair</button>
 </div>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const sb = createClient('https://axyzntvedepljkighqmu.supabase.co', 'sb_publishable_te8fj3qL7vd55cVdEK8icg_0JBVwLxT');
