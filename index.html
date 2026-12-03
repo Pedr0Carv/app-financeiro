@@ -17,28 +17,34 @@ body{background:var(--bg);color:var(--txt);min-height:100dvh;padding:calc(env(sa
 .hidden{display:none!important}
 h1{font-size:22px;margin-bottom:16px}
 input,select{width:100%;padding:14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--line);background:#12141a;color:var(--txt);font-size:16px}
+input.grande{font-size:28px;font-weight:700;text-align:center}
 button{padding:14px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
 button:disabled{opacity:.6}
 .full{width:100%}
 .msg{color:var(--err);font-size:14px;min-height:20px;margin-top:8px}
 #login{background:var(--card);border-radius:16px;padding:28px;max-width:380px;margin:18vh auto 0}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+#app{max-width:600px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 header button{background:none;padding:8px 14px;font-size:22px;color:var(--txt)}
 #mes{font-size:18px;font-weight:600}
+.abas{display:flex;background:var(--card);border-radius:12px;padding:4px;margin-bottom:16px}
+.abas button{flex:1;background:none;color:var(--muted);padding:10px;font-size:15px}
+.abas button.ativa{background:var(--line);color:var(--txt)}
 .resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-.resumo div{background:var(--card);border-radius:12px;padding:12px}
+.resumo div{background:var(--card);border-radius:12px;padding:12px;min-width:0}
 .resumo small{color:var(--muted);font-size:12px}
-.resumo b{display:block;font-size:15px;margin-top:4px}
-.conta{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:14px;margin-bottom:8px}
+.resumo b{display:block;font-size:15px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:14px;margin-bottom:8px}
 .info{flex:1;min-width:0;cursor:pointer}
 .nome{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.conta small{color:var(--muted)}
-.valor{font-weight:600}
-.conta button{padding:8px 14px;font-size:14px}
-.conta button.feito{background:none;border:1px solid var(--ok);color:var(--ok)}
+.item small{color:var(--muted)}
+.valor{font-weight:600;white-space:nowrap}
+.item button{padding:8px 14px;font-size:14px}
+.item button.feito{background:none;border:1px solid var(--ok);color:var(--ok)}
 .pago{color:var(--ok)}.pendente{color:var(--warn)}.vencido{color:var(--err)}
+.bolinha{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
 .vazio{color:var(--muted);text-align:center;margin-top:40px}
-#nova{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);border-radius:28px;padding:16px 22px;box-shadow:0 4px 16px #0008}
+#novo{position:fixed;right:max(16px,calc(50% - 284px));bottom:calc(env(safe-area-inset-bottom) + 16px);border-radius:28px;padding:16px 22px;box-shadow:0 4px 16px #0008}
 #sair{display:block;background:none;color:var(--muted);font-size:14px;margin:24px auto 0}
 dialog{background:var(--card);color:var(--txt);border:0;border-radius:16px;padding:20px;width:calc(100% - 32px);max-width:420px;margin:auto}
 dialog::backdrop{background:#000a}
@@ -46,6 +52,9 @@ dialog::backdrop{background:#000a}
 .linha>*{flex:1}
 .sec{background:var(--line)}
 .del{background:none;color:var(--err);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips button{background:#12141a;border:1px solid var(--line);color:var(--txt);padding:8px 12px;font-size:14px;font-weight:500;border-radius:20px}
+.chips button.sel{border-color:var(--pri);background:#4f8cff26}
 </style>
 </head>
 <body>
@@ -65,19 +74,23 @@ dialog::backdrop{background:#000a}
     <span id="mes"></span>
     <button id="prox" aria-label="Próximo mês">›</button>
   </header>
+  <nav class="abas">
+    <button data-aba="contas" class="ativa">Contas</button>
+    <button data-aba="gastos">Gastos</button>
+  </nav>
   <section class="resumo">
-    <div><small>Total</small><b id="total"></b></div>
-    <div><small>Pago</small><b id="pago" class="pago"></b></div>
-    <div><small>Falta</small><b id="falta" class="pendente"></b></div>
+    <div><small id="r1t"></small><b id="r1"></b></div>
+    <div><small id="r2t"></small><b id="r2"></b></div>
+    <div><small id="r3t"></small><b id="r3"></b></div>
   </section>
   <div id="lista"></div>
   <button id="sair">Sair da conta</button>
-  <button id="nova">+ Nova conta</button>
+  <button id="novo"></button>
 </main>
 
-<dialog id="dlg">
+<dialog id="dlgConta">
   <form id="formConta">
-    <h1 id="dlgTitulo">Nova conta</h1>
+    <h1 id="cTitulo">Nova conta</h1>
     <input id="cNome" placeholder="Nome (ex.: Conta de luz)" maxlength="60" required>
     <div class="linha">
       <input id="cValor" placeholder="Valor (ex.: 99,90)" inputmode="decimal" required>
@@ -92,11 +105,28 @@ dialog::backdrop{background:#000a}
       <option value="dinheiro">Dinheiro</option>
     </select>
     <div class="linha">
-      <button type="button" id="cCancelar" class="sec">Cancelar</button>
+      <button type="button" class="sec fechar">Cancelar</button>
       <button id="cSalvar">Salvar</button>
     </div>
     <button type="button" id="cExcluir" class="del full">Excluir conta</button>
     <p id="msgConta" class="msg"></p>
+  </form>
+</dialog>
+
+<dialog id="dlgGasto">
+  <form id="formGasto">
+    <h1 id="gTitulo">Novo gasto</h1>
+    <input id="gValor" class="grande" placeholder="R$ 0,00" inputmode="decimal" required>
+    <input id="gDesc" placeholder="Descrição (opcional)" maxlength="100">
+    <div class="chips" id="gCats"></div>
+    <div class="chips" id="gFormas"></div>
+    <input id="gData" type="date" required>
+    <div class="linha">
+      <button type="button" class="sec fechar">Cancelar</button>
+      <button id="gSalvar">Salvar</button>
+    </div>
+    <button type="button" id="gExcluir" class="del full">Excluir gasto</button>
+    <p id="msgGasto" class="msg"></p>
   </form>
 </dialog>
 
@@ -110,13 +140,21 @@ const $ = id => document.getElementById(id);
 const brl = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // Aceita "1.234,56", "99,90" e "99.90"
-const num = s => { s = String(s).trim(); return Number(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s); };
+const num = s => { s = String(s).replace(/[R$\s]/g, ''); return Number(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s); };
+const isoLocal = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const ROTULO = { pago: 'Pago', pendente: 'Pendente', vencido: 'Vencido' };
+const FORMAS = { pix: 'Pix', credito: 'Crédito', debito: 'Débito', dinheiro: 'Dinheiro', boleto: 'Boleto' };
+const CATEGORIAS_PADRAO = [
+  ['Mercado', '#3ecf8e'], ['Alimentação', '#f5a524'], ['Transporte', '#4f8cff'], ['Lazer', '#c084fc'],
+  ['Casa', '#f472b6'], ['Saúde', '#ff6b6b'], ['Compras', '#22d3ee'], ['Outros', '#9aa0a6']
+];
 
 const hoje = new Date();
 hoje.setHours(0, 0, 0, 0);
-let ano = hoje.getFullYear(), mes = hoje.getMonth(), contas = [], editando = null;
-const competencia = () => `${ano}-${String(mes + 1).padStart(2, '0')}-01`;
+let ano = hoje.getFullYear(), mes = hoje.getMonth(), aba = 'contas';
+let contas = [], gastos = [], categorias = [], editando = null, catSel = null, formaSel = localStorage.getItem('forma') || 'pix';
+const inicioMes = (d = 0) => isoLocal(new Date(ano, mes + d, 1));
+const msgErro = e => alert('Erro: ' + e.message);
 
 sb.auth.onAuthStateChange((evento, sessao) => {
   $('login').classList.toggle('hidden', !!sessao);
@@ -135,20 +173,31 @@ $('formLogin').onsubmit = async e => {
 };
 $('sair').onclick = () => sb.auth.signOut();
 
+function resumo(titulos, valores) {
+  titulos.forEach((t, i) => { $('r' + (i + 1) + 't').textContent = t; $('r' + (i + 1)).textContent = valores[i]; });
+}
+
+async function carregar() {
+  const nomeMes = new Date(ano, mes).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  $('mes').textContent = nomeMes[0].toUpperCase() + nomeMes.slice(1);
+  $('novo').textContent = aba === 'contas' ? '+ Nova conta' : '+ Gasto';
+  document.querySelectorAll('.abas button').forEach(b => b.classList.toggle('ativa', b.dataset.aba === aba));
+  return aba === 'contas' ? carregarContas() : carregarGastos();
+}
+
+// ---------- CONTAS RECORRENTES ----------
 function status(conta, pagamento) {
   if (pagamento) return 'pago';
   const ultimoDia = new Date(ano, mes + 1, 0).getDate();
   return new Date(ano, mes, Math.min(conta.dia_vencimento, ultimoDia)) < hoje ? 'vencido' : 'pendente';
 }
 
-async function carregar() {
-  const nomeMes = new Date(ano, mes).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-  $('mes').textContent = nomeMes[0].toUpperCase() + nomeMes.slice(1);
+async function carregarContas() {
   const [c, p] = await Promise.all([
     sb.from('contas_recorrentes').select('*').eq('ativa', true).order('dia_vencimento'),
-    sb.from('pagamentos').select('id, conta_id, valor_pago').eq('competencia', competencia())
+    sb.from('pagamentos').select('id, conta_id, valor_pago').eq('competencia', inicioMes())
   ]);
-  if (c.error || p.error) return alert('Erro ao carregar: ' + (c.error || p.error).message);
+  if (c.error || p.error) return msgErro(c.error || p.error);
   contas = c.data;
   const pagos = Object.fromEntries(p.data.map(x => [x.conta_id, x]));
   let total = 0, totalPago = 0;
@@ -156,8 +205,8 @@ async function carregar() {
     const pg = pagos[ct.id], st = status(ct, pg), valor = pg ? pg.valor_pago : ct.valor;
     total += Number(valor);
     if (pg) totalPago += Number(valor);
-    return `<div class="conta">
-      <div class="info" data-editar="${ct.id}">
+    return `<div class="item">
+      <div class="info" data-conta="${ct.id}">
         <div class="nome">${esc(ct.nome)}</div>
         <small>Dia ${ct.dia_vencimento} · <span class="${st}">${ROTULO[st]}</span></small>
       </div>
@@ -165,43 +214,41 @@ async function carregar() {
       ${pg ? `<button class="feito" data-desfazer="${pg.id}">✓</button>` : `<button data-pagar="${ct.id}">Pagar</button>`}
     </div>`;
   }).join('') || '<p class="vazio">Nenhuma conta cadastrada.<br>Toque em <b>+ Nova conta</b>.</p>';
-  $('total').textContent = brl(total);
-  $('pago').textContent = brl(totalPago);
-  $('falta').textContent = brl(total - totalPago);
+  resumo(['Total', 'Pago', 'Falta'], [brl(total), brl(totalPago), brl(total - totalPago)]);
+  $('r2').className = 'pago';
+  $('r3').className = 'pendente';
 }
 
-$('lista').onclick = async e => {
-  const el = e.target.closest('[data-pagar],[data-desfazer],[data-editar]');
-  if (!el) return;
-  if (el.dataset.editar) return abrirForm(contas.find(c => c.id === el.dataset.editar));
-  let error;
-  if (el.dataset.pagar) {
-    const ct = contas.find(c => c.id === el.dataset.pagar);
-    const resp = prompt(`Valor pago de "${ct.nome}":`, String(ct.valor).replace('.', ','));
-    if (resp === null) return;
-    const valor = num(resp);
-    if (!(valor > 0)) return alert('Valor inválido.');
-    el.disabled = true;
-    ({ error } = await sb.from('pagamentos').insert({ conta_id: ct.id, competencia: competencia(), valor_pago: valor }));
-  } else {
-    if (!confirm('Desfazer este pagamento?')) return;
-    el.disabled = true;
-    ({ error } = await sb.from('pagamentos').delete().eq('id', el.dataset.desfazer));
-  }
-  if (error) alert('Erro: ' + error.message);
+async function pagar(el) {
+  const ct = contas.find(c => c.id === el.dataset.pagar);
+  const resp = prompt(`Valor pago de "${ct.nome}":`, String(ct.valor).replace('.', ','));
+  if (resp === null) return;
+  const valor = num(resp);
+  if (!(valor > 0)) return alert('Valor inválido.');
+  el.disabled = true;
+  const { error } = await sb.from('pagamentos').insert({ conta_id: ct.id, competencia: inicioMes(), valor_pago: valor });
+  if (error) msgErro(error);
   carregar();
-};
+}
 
-function abrirForm(ct = null) {
+async function desfazer(el) {
+  if (!confirm('Desfazer este pagamento?')) return;
+  el.disabled = true;
+  const { error } = await sb.from('pagamentos').delete().eq('id', el.dataset.desfazer);
+  if (error) msgErro(error);
+  carregar();
+}
+
+function abrirConta(ct = null) {
   editando = ct;
-  $('dlgTitulo').textContent = ct ? 'Editar conta' : 'Nova conta';
+  $('cTitulo').textContent = ct ? 'Editar conta' : 'Nova conta';
   $('cNome').value = ct?.nome ?? '';
   $('cValor').value = ct ? String(ct.valor).replace('.', ',') : '';
   $('cDia').value = ct?.dia_vencimento ?? '';
   $('cForma').value = ct?.forma_pagamento ?? '';
   $('cExcluir').classList.toggle('hidden', !ct);
   $('msgConta').textContent = '';
-  $('dlg').showModal();
+  $('dlgConta').showModal();
 }
 
 $('formConta').onsubmit = async e => {
@@ -215,7 +262,7 @@ $('formConta').onsubmit = async e => {
     : await sb.from('contas_recorrentes').insert(dados);
   $('cSalvar').disabled = false;
   if (error) return $('msgConta').textContent = 'Erro: ' + error.message;
-  $('dlg').close();
+  $('dlgConta').close();
   carregar();
 };
 
@@ -224,12 +271,135 @@ $('cExcluir').onclick = async () => {
   if (!confirm('Excluir esta conta? O histórico de pagamentos fica guardado.')) return;
   const { error } = await sb.from('contas_recorrentes').update({ ativa: false }).eq('id', editando.id);
   if (error) return $('msgConta').textContent = 'Erro: ' + error.message;
-  $('dlg').close();
+  $('dlgConta').close();
   carregar();
 };
 
-$('cCancelar').onclick = () => $('dlg').close();
-$('nova').onclick = () => abrirForm();
+// ---------- GASTOS ----------
+async function carregarCategorias() {
+  let { data, error } = await sb.from('categorias').select('*').order('nome');
+  if (error) return msgErro(error);
+  if (!data.length) {
+    await sb.from('categorias').insert(CATEGORIAS_PADRAO.map(([nome, cor]) => ({ nome, cor })));
+    ({ data } = await sb.from('categorias').select('*').order('nome'));
+  }
+  categorias = data || [];
+}
+
+async function carregarGastos() {
+  if (!categorias.length) await carregarCategorias();
+  const { data, error } = await sb.from('lancamentos').select('*')
+    .gte('data', inicioMes()).lt('data', inicioMes(1))
+    .order('data', { ascending: false }).order('created_at', { ascending: false });
+  if (error) return msgErro(error);
+  gastos = data;
+  const cat = Object.fromEntries(categorias.map(c => [c.id, c]));
+  const total = gastos.reduce((s, g) => s + Number(g.valor), 0);
+  const porCat = {};
+  gastos.forEach(g => porCat[g.categoria_id] = (porCat[g.categoria_id] || 0) + Number(g.valor));
+  const maior = Object.entries(porCat).sort((a, b) => b[1] - a[1])[0];
+  $('lista').innerHTML = gastos.map(g => {
+    const c = cat[g.categoria_id];
+    return `<div class="item">
+      <div class="info" data-gasto="${g.id}">
+        <div class="nome">${esc(g.descricao)}</div>
+        <small>${g.data.slice(8, 10)}/${g.data.slice(5, 7)}${c ? ` · <span class="bolinha" style="background:${esc(c.cor)}"></span>${esc(c.nome)}` : ''}${g.forma_pagamento ? ' · ' + FORMAS[g.forma_pagamento] : ''}</small>
+      </div>
+      <div class="valor">${brl(g.valor)}</div>
+    </div>`;
+  }).join('') || '<p class="vazio">Nenhum gasto neste mês.<br>Toque em <b>+ Gasto</b>.</p>';
+  resumo(['Gasto no mês', 'Lançamentos', 'Maior categoria'],
+    [brl(total), String(gastos.length), maior ? (cat[maior[0]]?.nome || 'Sem categoria') : '—']);
+  $('r2').className = $('r3').className = '';
+}
+
+function chips(el, itens, sel) {
+  el.innerHTML = itens.map(([v, txt, cor]) =>
+    `<button type="button" data-v="${v}" class="${v === sel ? 'sel' : ''}">${cor ? `<span class="bolinha" style="background:${esc(cor)}"></span>` : ''}${esc(txt)}</button>`
+  ).join('');
+}
+const desenharCats = () => chips($('gCats'), [...categorias.map(c => [c.id, c.nome, c.cor]), ['+', '+ Nova']], catSel);
+const desenharFormas = () => chips($('gFormas'), Object.entries(FORMAS), formaSel);
+
+function abrirGasto(g = null) {
+  editando = g;
+  catSel = g?.categoria_id ?? null;
+  if (g) formaSel = g.forma_pagamento;
+  $('gTitulo').textContent = g ? 'Editar gasto' : 'Novo gasto';
+  $('gValor').value = g ? String(g.valor).replace('.', ',') : '';
+  $('gDesc').value = g?.descricao ?? '';
+  $('gData').value = g?.data ?? isoLocal(new Date());
+  $('gExcluir').classList.toggle('hidden', !g);
+  $('msgGasto').textContent = '';
+  desenharCats();
+  desenharFormas();
+  $('dlgGasto').showModal();
+  if (!g) $('gValor').focus();
+}
+
+$('gCats').onclick = async e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.v !== '+') { catSel = b.dataset.v; return desenharCats(); }
+  const nome = prompt('Nome da nova categoria:')?.trim();
+  if (!nome) return;
+  const { data, error } = await sb.from('categorias').insert({ nome: nome.slice(0, 40) }).select().single();
+  if (error) return $('msgGasto').textContent = error.code === '23505' ? 'Essa categoria já existe.' : 'Erro: ' + error.message;
+  categorias.push(data);
+  categorias.sort((a, b) => a.nome.localeCompare(b.nome));
+  catSel = data.id;
+  desenharCats();
+};
+
+$('gFormas').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  formaSel = b.dataset.v;
+  desenharFormas();
+};
+
+$('formGasto').onsubmit = async e => {
+  e.preventDefault();
+  const valor = num($('gValor').value);
+  if (!(valor > 0)) return $('msgGasto').textContent = 'Valor inválido.';
+  if (!catSel) return $('msgGasto').textContent = 'Escolha uma categoria.';
+  const nomeCat = categorias.find(c => c.id === catSel)?.nome;
+  const dados = { valor, descricao: $('gDesc').value.trim() || nomeCat, categoria_id: catSel, forma_pagamento: formaSel, data: $('gData').value };
+  $('gSalvar').disabled = true;
+  const { error } = editando
+    ? await sb.from('lancamentos').update(dados).eq('id', editando.id)
+    : await sb.from('lancamentos').insert(dados);
+  $('gSalvar').disabled = false;
+  if (error) return $('msgGasto').textContent = 'Erro: ' + error.message;
+  localStorage.setItem('forma', formaSel);
+  $('dlgGasto').close();
+  carregar();
+};
+
+$('gExcluir').onclick = async () => {
+  if (!confirm('Excluir este gasto?')) return;
+  const { error } = await sb.from('lancamentos').delete().eq('id', editando.id);
+  if (error) return $('msgGasto').textContent = 'Erro: ' + error.message;
+  $('dlgGasto').close();
+  carregar();
+};
+
+// ---------- NAVEGAÇÃO ----------
+$('lista').onclick = e => {
+  const el = e.target.closest('[data-pagar],[data-desfazer],[data-conta],[data-gasto]');
+  if (!el) return;
+  const d = el.dataset;
+  if (d.pagar) pagar(el);
+  else if (d.desfazer) desfazer(el);
+  else if (d.conta) abrirConta(contas.find(c => c.id === d.conta));
+  else abrirGasto(gastos.find(g => g.id === d.gasto));
+};
+document.querySelectorAll('.fechar').forEach(b => b.onclick = () => b.closest('dialog').close());
+document.querySelector('.abas').onclick = e => {
+  const b = e.target.closest('button');
+  if (b && b.dataset.aba !== aba) { aba = b.dataset.aba; carregar(); }
+};
+$('novo').onclick = () => aba === 'contas' ? abrirConta() : abrirGasto();
 const mudarMes = d => { const n = new Date(ano, mes + d); ano = n.getFullYear(); mes = n.getMonth(); carregar(); };
 $('ant').onclick = () => mudarMes(-1);
 $('prox').onclick = () => mudarMes(1);
