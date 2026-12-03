@@ -12,49 +12,73 @@
 <meta name="apple-mobile-web-app-title" content="Finanças">
 <style>
 :root{--bg:#0f1115;--card:#1a1d24;--line:#2c313a;--txt:#e8eaed;--muted:#9aa0a6;--pri:#4f8cff;--ok:#3ecf8e;--warn:#f5a524;--err:#ff6b6b}
-*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:var(--bg);color:var(--txt);min-height:100dvh;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 90px)}
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);min-height:100dvh;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 150px)}
 .hidden{display:none!important}
 h1{font-size:22px;margin-bottom:16px}
+h2{font-size:15px;color:var(--muted);font-weight:600;margin-bottom:12px}
 input,select{width:100%;padding:14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--line);background:#12141a;color:var(--txt);font-size:16px}
+input:disabled{opacity:.5}
 input.grande{font-size:28px;font-weight:700;text-align:center}
 button{padding:14px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
 button:disabled{opacity:.6}
 .full{width:100%}
 .msg{color:var(--err);font-size:14px;min-height:20px;margin-top:8px}
+.nota{color:var(--muted);font-size:13px;margin:-4px 0 12px}
 #login{background:var(--card);border-radius:16px;padding:28px;max-width:380px;margin:18vh auto 0}
 #app{max-width:600px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 header button{background:none;padding:8px 14px;font-size:22px;color:var(--txt)}
 #mes{font-size:18px;font-weight:600}
-.abas{display:flex;background:var(--card);border-radius:12px;padding:4px;margin-bottom:16px}
-.abas button{flex:1;background:none;color:var(--muted);padding:10px;font-size:15px}
-.abas button.ativa{background:var(--line);color:var(--txt)}
 .resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
 .resumo div{background:var(--card);border-radius:12px;padding:12px;min-width:0}
 .resumo small{color:var(--muted);font-size:12px}
 .resumo b{display:block;font-size:15px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:14px;margin-bottom:8px}
+.alerta{background:#ff6b6b1f;color:var(--err);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px;font-weight:600}
+.painel{background:var(--card);border-radius:16px;padding:16px;margin-bottom:16px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.painel .item{background:#12141a}
+.av{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;color:#fff;flex-shrink:0;font-size:16px}
 .info{flex:1;min-width:0;cursor:pointer}
 .nome{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item small{color:var(--muted)}
+.item small{color:var(--muted);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .valor{font-weight:600;white-space:nowrap}
 .item button{padding:8px 14px;font-size:14px}
 .item button.feito{background:none;border:1px solid var(--ok);color:var(--ok)}
 .pago{color:var(--ok)}.pendente{color:var(--warn)}.vencido{color:var(--err)}
 .bolinha{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
-.vazio{color:var(--muted);text-align:center;margin-top:40px}
-#novo{position:fixed;right:max(16px,calc(50% - 284px));bottom:calc(env(safe-area-inset-bottom) + 16px);border-radius:28px;padding:16px 22px;box-shadow:0 4px 16px #0008}
-#sair{display:block;background:none;color:var(--muted);font-size:14px;margin:24px auto 0}
-dialog{background:var(--card);color:var(--txt);border:0;border-radius:16px;padding:20px;width:calc(100% - 32px);max-width:420px;margin:auto}
+.vazio{color:var(--muted);text-align:center;margin:40px 0}
+.donut{display:flex;align-items:center;gap:16px}
+.donut svg{width:140px;height:140px;flex-shrink:0}
+.legenda{flex:1;min-width:0;font-size:13px}
+.legenda div{display:flex;justify-content:space-between;gap:8px;padding:4px 0}
+.legenda span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barras{display:flex;align-items:flex-end;gap:8px;height:170px}
+.barra{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--muted)}
+.barra div{width:100%;max-width:44px;border-radius:6px 6px 2px 2px;background:var(--line);min-height:3px}
+.barra.atual div{background:var(--pri)}
+.barra b{color:var(--txt);font-size:11px;white-space:nowrap}
+.cartao{border-left:4px solid;padding:14px;margin-bottom:8px}
+.cartao .item{padding:0;background:none;margin:0}
+details{margin-top:10px}
+summary{color:var(--muted);font-size:13px;cursor:pointer;margin-bottom:8px}
+#novo{position:fixed;right:max(16px,calc(50% - 284px));bottom:calc(env(safe-area-inset-bottom) + 80px);border-radius:28px;padding:15px 22px;box-shadow:0 4px 16px #0008;z-index:4}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#14171df2;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+.nav button{flex:1;max-width:140px;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;padding:6px}
+.nav button.ativa{color:var(--pri)}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sair{display:block;background:none;color:var(--muted);font-size:14px;margin:8px auto 0}
+dialog{background:var(--card);color:var(--txt);border:0;border-radius:16px;padding:20px;width:calc(100% - 32px);max-width:420px;margin:auto;max-height:90dvh}
 dialog::backdrop{background:#000a}
 .linha{display:flex;gap:8px}
 .linha>*{flex:1}
 .sec{background:var(--line)}
 .del{background:none;color:var(--err);margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips.travado{pointer-events:none;opacity:.5}
 .chips button{background:#12141a;border:1px solid var(--line);color:var(--txt);padding:8px 12px;font-size:14px;font-weight:500;border-radius:20px}
 .chips button.sel{border-color:var(--pri);background:#4f8cff26}
+.rotulo{font-size:13px;color:var(--muted);margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -74,18 +98,14 @@ dialog::backdrop{background:#000a}
     <span id="mes"></span>
     <button id="prox" aria-label="Próximo mês">›</button>
   </header>
-  <nav class="abas">
-    <button data-aba="contas" class="ativa">Contas</button>
-    <button data-aba="gastos">Gastos</button>
-  </nav>
-  <section class="resumo">
-    <div><small id="r1t"></small><b id="r1"></b></div>
-    <div><small id="r2t"></small><b id="r2"></b></div>
-    <div><small id="r3t"></small><b id="r3"></b></div>
-  </section>
-  <div id="lista"></div>
-  <button id="sair">Sair da conta</button>
+  <div id="conteudo"></div>
   <button id="novo"></button>
+  <nav class="nav">
+    <button data-aba="resumo"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Resumo</button>
+    <button data-aba="contas"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Contas</button>
+    <button data-aba="gastos"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Gastos</button>
+    <button data-aba="cartoes"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Cartões</button>
+  </nav>
 </main>
 
 <dialog id="dlgConta">
@@ -116,10 +136,18 @@ dialog::backdrop{background:#000a}
 <dialog id="dlgGasto">
   <form id="formGasto">
     <h1 id="gTitulo">Novo gasto</h1>
+    <p id="gAviso" class="nota"></p>
     <input id="gValor" class="grande" placeholder="R$ 0,00" inputmode="decimal" required>
     <input id="gDesc" placeholder="Descrição (opcional)" maxlength="100">
+    <p class="rotulo">Categoria</p>
     <div class="chips" id="gCats"></div>
+    <p class="rotulo">Pagamento</p>
     <div class="chips" id="gFormas"></div>
+    <div id="gCredito" class="hidden">
+      <div class="chips" id="gCartoes"></div>
+      <select id="gParcelas"></select>
+      <p id="gParcInfo" class="nota"></p>
+    </div>
     <input id="gData" type="date" required>
     <div class="linha">
       <button type="button" class="sec fechar">Cancelar</button>
@@ -130,18 +158,47 @@ dialog::backdrop{background:#000a}
   </form>
 </dialog>
 
+<dialog id="dlgCartao">
+  <form id="formCartao">
+    <h1 id="kTitulo">Novo cartão</h1>
+    <input id="kNome" placeholder="Nome (ex.: Nubank)" maxlength="40" required>
+    <div class="linha">
+      <input id="kFecha" type="number" placeholder="Dia fechamento" min="1" max="31" inputmode="numeric" required>
+      <input id="kVence" type="number" placeholder="Dia vencimento" min="1" max="31" inputmode="numeric" required>
+    </div>
+    <p class="rotulo">Cor</p>
+    <div class="chips" id="kCores"></div>
+    <div class="linha">
+      <button type="button" class="sec fechar">Cancelar</button>
+      <button id="kSalvar">Salvar</button>
+    </div>
+    <button type="button" id="kExcluir" class="del full">Excluir cartão</button>
+    <p id="msgCartao" class="msg"></p>
+  </form>
+</dialog>
+
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const sb = createClient('https://axyzntvedepljkighqmu.supabase.co', 'sb_publishable_te8fj3qL7vd55cVdEK8icg_0JBVwLxT');
+
+// ---------- UTILITÁRIOS ----------
 const $ = id => document.getElementById(id);
 const brl = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const brlCurto = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', notation: 'compact', maximumFractionDigits: 1 });
+const curto = v => Number(v).toLocaleString('pt-BR', { notation: 'compact', maximumFractionDigits: 1 });
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-// Aceita "1.234,56", "99,90" e "99.90"
+// Aceita "1.234,56", "99,90", "99.90" e "R$ 10"
 const num = s => { s = String(s).replace(/[R$\s]/g, ''); return Number(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s); };
 const isoLocal = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const soma = (lista, campo = 'valor') => lista.reduce((s, x) => s + Number(x[campo]), 0);
+const nomeMes = (d, opc) => { const t = d.toLocaleDateString('pt-BR', opc).replace('.', ''); return t[0].toUpperCase() + t.slice(1); };
+const msgErro = e => alert('Erro: ' + e.message);
+const CORES = ['#4f8cff', '#3ecf8e', '#f5a524', '#c084fc', '#f472b6', '#22d3ee', '#ff6b6b', '#8b5cf6'];
+const corDoNome = s => CORES[[...s].reduce((h, c) => h + c.charCodeAt(0), 0) % CORES.length];
+const avatar = (texto, cor) => `<div class="av" style="background:${esc(cor)}">${esc(texto.trim()[0]?.toUpperCase() || '?')}</div>`;
 const ROTULO = { pago: 'Pago', pendente: 'Pendente', vencido: 'Vencido' };
 const FORMAS = { pix: 'Pix', credito: 'Crédito', debito: 'Débito', dinheiro: 'Dinheiro', boleto: 'Boleto' };
 const CATEGORIAS_PADRAO = [
@@ -149,13 +206,35 @@ const CATEGORIAS_PADRAO = [
   ['Casa', '#f472b6'], ['Saúde', '#ff6b6b'], ['Compras', '#22d3ee'], ['Outros', '#9aa0a6']
 ];
 
+// ---------- ESTADO ----------
 const hoje = new Date();
 hoje.setHours(0, 0, 0, 0);
-let ano = hoje.getFullYear(), mes = hoje.getMonth(), aba = 'contas';
-let contas = [], gastos = [], categorias = [], editando = null, catSel = null, formaSel = localStorage.getItem('forma') || 'pix';
+let ano = hoje.getFullYear(), mes = hoje.getMonth(), aba = 'resumo', editando = null;
+let D = { contas: [], pagamentos: [], lanc: [], cartoes: [], faturas: [], categorias: [] };
+let catSel = null, formaSel = localStorage.getItem('forma') || 'pix', cartaoSel = localStorage.getItem('cartao'), corSel = CORES[0];
 const inicioMes = (d = 0) => isoLocal(new Date(ano, mes + d, 1));
-const msgErro = e => alert('Erro: ' + e.message);
+const ehMesAtual = () => ano === hoje.getFullYear() && mes === hoje.getMonth();
+const doMes = () => D.lanc.filter(l => l.mes_ref === inicioMes());
+const cartoesDoMes = () => D.cartoes.filter(k => k.ativo || doMes().some(l => l.cartao_id === k.id));
+const porId = lista => Object.fromEntries(lista.map(x => [x.id, x]));
 
+// Mês em que a fatura VENCE: compra no dia do fechamento ou depois cai na fatura seguinte
+function mesFatura(dataISO, k) {
+  const [a, m, d] = dataISO.split('-').map(Number);
+  const fecha = m - 1 + (d >= k.dia_fechamento ? 1 : 0);
+  return new Date(a, fecha + (k.dia_vencimento <= k.dia_fechamento ? 1 : 0), 1);
+}
+
+const vencimento = dia => new Date(ano, mes, Math.min(dia, new Date(ano, mes + 1, 0).getDate()));
+const status = (dia, pago) => pago ? 'pago' : vencimento(dia) < hoje ? 'vencido' : 'pendente';
+function textoStatus(dia, pago) {
+  const st = status(dia, pago);
+  if (pago || !ehMesAtual()) return [st, ROTULO[st]];
+  const d = Math.round((vencimento(dia) - hoje) / 864e5);
+  return [st, d === 0 ? 'Vence hoje' : d > 0 ? `Vence em ${d} dia${d > 1 ? 's' : ''}` : `Venceu há ${-d} dia${d < -1 ? 's' : ''}`];
+}
+
+// ---------- LOGIN ----------
 sb.auth.onAuthStateChange((evento, sessao) => {
   $('login').classList.toggle('hidden', !!sessao);
   $('app').classList.toggle('hidden', !sessao);
@@ -171,74 +250,188 @@ $('formLogin').onsubmit = async e => {
   if (error) $('msgLogin').textContent = 'Email ou senha inválidos.';
   $('btnLogin').disabled = false;
 };
-$('sair').onclick = () => sb.auth.signOut();
 
-function resumo(titulos, valores) {
-  titulos.forEach((t, i) => { $('r' + (i + 1) + 't').textContent = t; $('r' + (i + 1)).textContent = valores[i]; });
-}
-
+// ---------- CARGA DE DADOS ----------
+// Uma rodada de requisições traz tudo do mês (e 6 meses à frente para a projeção); as abas só desenham
 async function carregar() {
-  const nomeMes = new Date(ano, mes).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-  $('mes').textContent = nomeMes[0].toUpperCase() + nomeMes.slice(1);
-  $('novo').textContent = aba === 'contas' ? '+ Nova conta' : '+ Gasto';
-  document.querySelectorAll('.abas button').forEach(b => b.classList.toggle('ativa', b.dataset.aba === aba));
-  return aba === 'contas' ? carregarContas() : carregarGastos();
-}
-
-// ---------- CONTAS RECORRENTES ----------
-function status(conta, pagamento) {
-  if (pagamento) return 'pago';
-  const ultimoDia = new Date(ano, mes + 1, 0).getDate();
-  return new Date(ano, mes, Math.min(conta.dia_vencimento, ultimoDia)) < hoje ? 'vencido' : 'pendente';
-}
-
-async function carregarContas() {
-  const [c, p] = await Promise.all([
+  const ini = inicioMes();
+  const r = await Promise.all([
     sb.from('contas_recorrentes').select('*').eq('ativa', true).order('dia_vencimento'),
-    sb.from('pagamentos').select('id, conta_id, valor_pago').eq('competencia', inicioMes())
+    sb.from('pagamentos').select('*').eq('competencia', ini),
+    sb.from('lancamentos').select('*').gte('mes_ref', ini).lt('mes_ref', inicioMes(6))
+      .order('data', { ascending: false }).order('created_at', { ascending: false }),
+    sb.from('cartoes').select('*').order('nome'),
+    sb.from('faturas_pagas').select('*').eq('competencia', ini),
+    sb.from('categorias').select('*').order('nome')
   ]);
-  if (c.error || p.error) return msgErro(c.error || p.error);
-  contas = c.data;
-  const pagos = Object.fromEntries(p.data.map(x => [x.conta_id, x]));
-  let total = 0, totalPago = 0;
-  $('lista').innerHTML = contas.map(ct => {
-    const pg = pagos[ct.id], st = status(ct, pg), valor = pg ? pg.valor_pago : ct.valor;
-    total += Number(valor);
-    if (pg) totalPago += Number(valor);
-    return `<div class="item">
-      <div class="info" data-conta="${ct.id}">
-        <div class="nome">${esc(ct.nome)}</div>
-        <small>Dia ${ct.dia_vencimento} · <span class="${st}">${ROTULO[st]}</span></small>
-      </div>
-      <div class="valor">${brl(valor)}</div>
-      ${pg ? `<button class="feito" data-desfazer="${pg.id}">✓</button>` : `<button data-pagar="${ct.id}">Pagar</button>`}
-    </div>`;
-  }).join('') || '<p class="vazio">Nenhuma conta cadastrada.<br>Toque em <b>+ Nova conta</b>.</p>';
-  resumo(['Total', 'Pago', 'Falta'], [brl(total), brl(totalPago), brl(total - totalPago)]);
-  $('r2').className = 'pago';
-  $('r3').className = 'pendente';
+  const falha = r.find(x => x.error);
+  if (falha) return msgErro(falha.error);
+  [D.contas, D.pagamentos, D.lanc, D.cartoes, D.faturas, D.categorias] = r.map(x => x.data);
+  if (!D.categorias.length) {
+    await sb.from('categorias').insert(CATEGORIAS_PADRAO.map(([nome, cor]) => ({ nome, cor })));
+    D.categorias = (await sb.from('categorias').select('*').order('nome')).data || [];
+  }
+  desenhar();
 }
 
-async function pagar(el) {
-  const ct = contas.find(c => c.id === el.dataset.pagar);
-  const resp = prompt(`Valor pago de "${ct.nome}":`, String(ct.valor).replace('.', ','));
-  if (resp === null) return;
-  const valor = num(resp);
-  if (!(valor > 0)) return alert('Valor inválido.');
-  el.disabled = true;
-  const { error } = await sb.from('pagamentos').insert({ conta_id: ct.id, competencia: inicioMes(), valor_pago: valor });
+function desenhar() {
+  $('mes').textContent = nomeMes(new Date(ano, mes), { month: 'long', year: 'numeric' });
+  $('novo').textContent = { resumo: '+ Gasto', contas: '+ Conta', gastos: '+ Gasto', cartoes: '+ Cartão' }[aba];
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('ativa', b.dataset.aba === aba));
+  $('conteudo').innerHTML = { resumo: telaResumo, contas: telaContas, gastos: telaGastos, cartoes: telaCartoes }[aba]();
+}
+
+const cards = itens => `<section class="resumo">${itens.map(([t, v, cls = '']) => `<div><small>${t}</small><b class="${cls}">${v}</b></div>`).join('')}</section>`;
+
+// ---------- CÁLCULOS DO MÊS ----------
+function calcularMes() {
+  const pagos = Object.fromEntries(D.pagamentos.map(p => [p.conta_id, p]));
+  const lanc = doMes();
+  const r = { contasTot: 0, contasPago: 0, fatTot: 0, fatPago: 0, vencidas: 0, avulsos: soma(lanc.filter(l => !l.cartao_id)) };
+  D.contas.forEach(ct => {
+    const pg = pagos[ct.id], v = Number(pg ? pg.valor_pago : ct.valor);
+    r.contasTot += v;
+    if (pg) r.contasPago += v; else if (status(ct.dia_vencimento) === 'vencido') r.vencidas++;
+  });
+  cartoesDoMes().forEach(k => {
+    const t = soma(lanc.filter(l => l.cartao_id === k.id)), fp = D.faturas.find(f => f.cartao_id === k.id);
+    const v = fp ? Number(fp.valor_pago) : t;
+    r.fatTot += v;
+    if (fp) r.fatPago += v; else if (t > 0 && status(k.dia_vencimento) === 'vencido') r.vencidas++;
+  });
+  r.total = r.contasTot + r.fatTot + r.avulsos;
+  r.pago = r.contasPago + r.fatPago + r.avulsos;
+  return r;
+}
+
+// ---------- TELA: RESUMO ----------
+function telaResumo() {
+  const r = calcularMes(), cat = porId(D.categorias);
+  const porCat = {};
+  doMes().forEach(l => porCat[l.categoria_id] = (porCat[l.categoria_id] || 0) + Number(l.valor));
+  const fatias = Object.entries(porCat).sort((a, b) => b[1] - a[1])
+    .map(([id, v]) => ({ nome: cat[id]?.nome || 'Sem categoria', cor: cat[id]?.cor || '#6b7280', v }));
+  const totCat = fatias.reduce((s, f) => s + f.v, 0);
+  let acum = 0;
+  const C = 2 * Math.PI * 60;
+  const arcos = fatias.map(f => {
+    const len = f.v / totCat * C;
+    const s = `<circle r="60" cx="80" cy="80" fill="none" stroke="${esc(f.cor)}" stroke-width="22" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-acum}" transform="rotate(-90 80 80)"/>`;
+    acum += len;
+    return s;
+  }).join('');
+
+  const fixas = soma(D.contas);
+  const meses = Array.from({ length: 6 }, (_, i) => {
+    const ref = inicioMes(i);
+    return { nome: nomeMes(new Date(ano, mes + i), { month: 'short' }), v: i === 0 ? r.total : fixas + soma(D.lanc.filter(l => l.mes_ref === ref)) };
+  });
+  const max = Math.max(...meses.map(m => m.v), 1);
+
+  return cards([['Total do mês', brl(r.total)], ['Já pago', brl(r.pago), 'pago'], ['Falta pagar', brl(r.total - r.pago), 'pendente']])
+    + (r.vencidas ? `<div class="alerta">⚠ ${r.vencidas} ${r.vencidas > 1 ? 'contas vencidas' : 'conta vencida'} neste mês</div>` : '')
+    + `<div class="painel"><h2>Gastos por categoria</h2>${fatias.length ? `<div class="donut">
+        <svg viewBox="0 0 160 160"><circle r="60" cx="80" cy="80" fill="none" stroke="#12141a" stroke-width="22"/>${arcos}
+          <text x="80" y="76" text-anchor="middle" fill="#9aa0a6" font-size="11">Total</text>
+          <text x="80" y="94" text-anchor="middle" fill="#e8eaed" font-size="15" font-weight="700">${brlCurto(totCat)}</text></svg>
+        <div class="legenda">${fatias.map(f => `<div><span><i class="bolinha" style="background:${esc(f.cor)}"></i>${esc(f.nome)}</span><b>${Math.round(f.v / totCat * 100)}%</b></div>`).join('')}</div>
+      </div>` : '<p class="nota">Nenhum gasto lançado neste mês.</p>'}</div>`
+    + `<div class="painel"><h2>Próximos 6 meses</h2><div class="barras">${meses.map((m, i) =>
+        `<div class="barra ${i ? '' : 'atual'}"><b>${curto(m.v)}</b><div style="height:${m.v / max * 100}%"></div>${m.nome}</div>`).join('')}</div>
+      <p class="nota" style="margin:12px 0 0">Em reais. Contas fixas + parcelas e gastos já lançados.</p></div>`
+    + `<button id="sair" data-acao="sair">Sair da conta</button>`;
+}
+
+// ---------- TELA: CONTAS ----------
+function telaContas() {
+  const r = calcularMes(), pagos = Object.fromEntries(D.pagamentos.map(p => [p.conta_id, p]));
+  return cards([['Total', brl(r.contasTot)], ['Pago', brl(r.contasPago), 'pago'], ['Falta', brl(r.contasTot - r.contasPago), 'pendente']])
+    + (D.contas.map(ct => {
+      const pg = pagos[ct.id], [st, txt] = textoStatus(ct.dia_vencimento, pg);
+      return `<div class="item">${avatar(ct.nome, corDoNome(ct.nome))}
+        <div class="info" data-acao="editarConta" data-id="${ct.id}"><div class="nome">${esc(ct.nome)}</div>
+          <small>${txt === ROTULO[st] ? `Dia ${ct.dia_vencimento} · ` : ''}<span class="${st}">${txt}</span></small></div>
+        <div class="valor">${brl(pg ? pg.valor_pago : ct.valor)}</div>
+        ${pg ? `<button class="feito" data-acao="desfazerConta" data-id="${pg.id}">✓</button>` : `<button data-acao="pagarConta" data-id="${ct.id}">Pagar</button>`}
+      </div>`;
+    }).join('') || '<p class="vazio">Nenhuma conta cadastrada.<br>Toque em <b>+ Conta</b>.</p>');
+}
+
+// ---------- TELA: GASTOS ----------
+function itemGasto(g) {
+  const c = porId(D.categorias)[g.categoria_id], k = porId(D.cartoes)[g.cartao_id];
+  const sub = [`${g.data.slice(8, 10)}/${g.data.slice(5, 7)}`, c && esc(c.nome), k ? esc(k.nome) : FORMAS[g.forma_pagamento], g.parcelas > 1 && `${g.parcela}/${g.parcelas}`];
+  return `<div class="item">${avatar(c?.nome || g.descricao, c?.cor || '#6b7280')}
+    <div class="info" data-acao="editarGasto" data-id="${g.id}"><div class="nome">${esc(g.descricao)}</div><small>${sub.filter(Boolean).join(' · ')}</small></div>
+    <div class="valor">${brl(g.valor)}</div></div>`;
+}
+
+function telaGastos() {
+  const lanc = doMes(), cat = porId(D.categorias), porCat = {};
+  lanc.forEach(l => porCat[l.categoria_id] = (porCat[l.categoria_id] || 0) + Number(l.valor));
+  const maior = Object.entries(porCat).sort((a, b) => b[1] - a[1])[0];
+  return cards([['Gasto no mês', brl(soma(lanc))], ['Lançamentos', lanc.length], ['Maior categoria', maior ? esc(cat[maior[0]]?.nome || 'Sem categoria') : '—']])
+    + (lanc.map(itemGasto).join('') || '<p class="vazio">Nenhum gasto neste mês.<br>Toque em <b>+ Gasto</b>.</p>');
+}
+
+// ---------- TELA: CARTÕES ----------
+function telaCartoes() {
+  const r = calcularMes(), lanc = doMes();
+  return cards([['Faturas', brl(r.fatTot)], ['Pago', brl(r.fatPago), 'pago'], ['Falta', brl(r.fatTot - r.fatPago), 'pendente']])
+    + (cartoesDoMes().map(k => {
+      const itens = lanc.filter(l => l.cartao_id === k.id), total = soma(itens), fp = D.faturas.find(f => f.cartao_id === k.id);
+      const [st, txt] = textoStatus(k.dia_vencimento, fp);
+      const botao = fp ? `<button class="feito" data-acao="desfazerFatura" data-id="${fp.id}">✓</button>`
+        : total > 0 ? `<button data-acao="pagarFatura" data-id="${k.id}">Pagar</button>` : '';
+      return `<div class="painel cartao" style="border-color:${esc(k.cor)}">
+        <div class="item">${avatar(k.nome, k.cor)}
+          <div class="info" data-acao="editarCartao" data-id="${k.id}"><div class="nome">${esc(k.nome)}</div>
+            <small>${total > 0 || fp ? `${txt === ROTULO[st] ? `Dia ${k.dia_vencimento} · ` : ''}<span class="${st}">${txt}</span>` : `Fecha dia ${k.dia_fechamento} · Vence dia ${k.dia_vencimento}`}</small></div>
+          <div class="valor">${brl(fp ? fp.valor_pago : total)}</div>${botao}
+        </div>
+        ${itens.length ? `<details><summary>${itens.length} lançamento${itens.length > 1 ? 's' : ''} nesta fatura</summary>${itens.map(itemGasto).join('')}</details>` : ''}
+      </div>`;
+    }).join('') || '<p class="vazio">Nenhum cartão cadastrado.<br>Toque em <b>+ Cartão</b>.</p>');
+}
+
+// ---------- AÇÕES DAS LISTAS ----------
+async function executar(consulta) {
+  const { error } = await consulta;
   if (error) msgErro(error);
   carregar();
 }
 
-async function desfazer(el) {
-  if (!confirm('Desfazer este pagamento?')) return;
-  el.disabled = true;
-  const { error } = await sb.from('pagamentos').delete().eq('id', el.dataset.desfazer);
-  if (error) msgErro(error);
-  carregar();
+function pedirValor(texto, sugestao) {
+  const resp = prompt(texto, String(Number(sugestao).toFixed(2)).replace('.', ','));
+  if (resp === null) return null;
+  const v = num(resp);
+  if (!(v > 0)) { alert('Valor inválido.'); return null; }
+  return v;
 }
 
+const ACOES = {
+  sair: () => sb.auth.signOut(),
+  editarConta: id => abrirConta(D.contas.find(c => c.id === id)),
+  editarGasto: id => abrirGasto(D.lanc.find(g => g.id === id)),
+  editarCartao: id => abrirCartao(D.cartoes.find(k => k.id === id)),
+  pagarConta: id => {
+    const ct = D.contas.find(c => c.id === id), v = pedirValor(`Valor pago de "${ct.nome}":`, ct.valor);
+    if (v) executar(sb.from('pagamentos').insert({ conta_id: id, competencia: inicioMes(), valor_pago: v }));
+  },
+  desfazerConta: id => confirm('Desfazer este pagamento?') && executar(sb.from('pagamentos').delete().eq('id', id)),
+  pagarFatura: id => {
+    const k = D.cartoes.find(c => c.id === id), v = pedirValor(`Valor pago da fatura ${k.nome}:`, soma(doMes().filter(l => l.cartao_id === id)));
+    if (v) executar(sb.from('faturas_pagas').insert({ cartao_id: id, competencia: inicioMes(), valor_pago: v }));
+  },
+  desfazerFatura: id => confirm('Desfazer o pagamento desta fatura?') && executar(sb.from('faturas_pagas').delete().eq('id', id))
+};
+
+$('conteudo').onclick = e => {
+  const el = e.target.closest('[data-acao]');
+  if (el && !el.disabled) ACOES[el.dataset.acao](el.dataset.id);
+};
+
+// ---------- FORMULÁRIO: CONTA ----------
 function abrirConta(ct = null) {
   editando = ct;
   $('cTitulo').textContent = ct ? 'Editar conta' : 'Nova conta';
@@ -251,88 +444,78 @@ function abrirConta(ct = null) {
   $('dlgConta').showModal();
 }
 
-$('formConta').onsubmit = async e => {
+async function salvar(dialogo, msg, botao, consulta) {
+  $(botao).disabled = true;
+  const { error } = await consulta;
+  $(botao).disabled = false;
+  if (error) return $(msg).textContent = 'Erro: ' + error.message;
+  $(dialogo).close();
+  carregar();
+  return true;
+}
+
+$('formConta').onsubmit = e => {
   e.preventDefault();
   const valor = num($('cValor').value);
   if (!(valor > 0)) return $('msgConta').textContent = 'Valor inválido.';
   const dados = { nome: $('cNome').value.trim(), valor, dia_vencimento: Number($('cDia').value), forma_pagamento: $('cForma').value || null };
-  $('cSalvar').disabled = true;
-  const { error } = editando
-    ? await sb.from('contas_recorrentes').update(dados).eq('id', editando.id)
-    : await sb.from('contas_recorrentes').insert(dados);
-  $('cSalvar').disabled = false;
-  if (error) return $('msgConta').textContent = 'Erro: ' + error.message;
-  $('dlgConta').close();
-  carregar();
+  salvar('dlgConta', 'msgConta', 'cSalvar', editando
+    ? sb.from('contas_recorrentes').update(dados).eq('id', editando.id)
+    : sb.from('contas_recorrentes').insert(dados));
 };
 
-// "Excluir" só arquiva a conta, para não apagar o histórico de pagamentos
-$('cExcluir').onclick = async () => {
-  if (!confirm('Excluir esta conta? O histórico de pagamentos fica guardado.')) return;
-  const { error } = await sb.from('contas_recorrentes').update({ ativa: false }).eq('id', editando.id);
-  if (error) return $('msgConta').textContent = 'Erro: ' + error.message;
-  $('dlgConta').close();
-  carregar();
-};
+// "Excluir" só arquiva, para não apagar o histórico de pagamentos
+$('cExcluir').onclick = () => confirm('Excluir esta conta? O histórico de pagamentos fica guardado.')
+  && salvar('dlgConta', 'msgConta', 'cSalvar', sb.from('contas_recorrentes').update({ ativa: false }).eq('id', editando.id));
 
-// ---------- GASTOS ----------
-async function carregarCategorias() {
-  let { data, error } = await sb.from('categorias').select('*').order('nome');
-  if (error) return msgErro(error);
-  if (!data.length) {
-    await sb.from('categorias').insert(CATEGORIAS_PADRAO.map(([nome, cor]) => ({ nome, cor })));
-    ({ data } = await sb.from('categorias').select('*').order('nome'));
-  }
-  categorias = data || [];
-}
-
-async function carregarGastos() {
-  if (!categorias.length) await carregarCategorias();
-  const { data, error } = await sb.from('lancamentos').select('*')
-    .gte('data', inicioMes()).lt('data', inicioMes(1))
-    .order('data', { ascending: false }).order('created_at', { ascending: false });
-  if (error) return msgErro(error);
-  gastos = data;
-  const cat = Object.fromEntries(categorias.map(c => [c.id, c]));
-  const total = gastos.reduce((s, g) => s + Number(g.valor), 0);
-  const porCat = {};
-  gastos.forEach(g => porCat[g.categoria_id] = (porCat[g.categoria_id] || 0) + Number(g.valor));
-  const maior = Object.entries(porCat).sort((a, b) => b[1] - a[1])[0];
-  $('lista').innerHTML = gastos.map(g => {
-    const c = cat[g.categoria_id];
-    return `<div class="item">
-      <div class="info" data-gasto="${g.id}">
-        <div class="nome">${esc(g.descricao)}</div>
-        <small>${g.data.slice(8, 10)}/${g.data.slice(5, 7)}${c ? ` · <span class="bolinha" style="background:${esc(c.cor)}"></span>${esc(c.nome)}` : ''}${g.forma_pagamento ? ' · ' + FORMAS[g.forma_pagamento] : ''}</small>
-      </div>
-      <div class="valor">${brl(g.valor)}</div>
-    </div>`;
-  }).join('') || '<p class="vazio">Nenhum gasto neste mês.<br>Toque em <b>+ Gasto</b>.</p>';
-  resumo(['Gasto no mês', 'Lançamentos', 'Maior categoria'],
-    [brl(total), String(gastos.length), maior ? (cat[maior[0]]?.nome || 'Sem categoria') : '—']);
-  $('r2').className = $('r3').className = '';
-}
-
+// ---------- FORMULÁRIO: GASTO ----------
 function chips(el, itens, sel) {
   el.innerHTML = itens.map(([v, txt, cor]) =>
     `<button type="button" data-v="${v}" class="${v === sel ? 'sel' : ''}">${cor ? `<span class="bolinha" style="background:${esc(cor)}"></span>` : ''}${esc(txt)}</button>`
   ).join('');
 }
-const desenharCats = () => chips($('gCats'), [...categorias.map(c => [c.id, c.nome, c.cor]), ['+', '+ Nova']], catSel);
-const desenharFormas = () => chips($('gFormas'), Object.entries(FORMAS), formaSel);
+const desenharCats = () => chips($('gCats'), [...D.categorias.map(c => [c.id, c.nome, c.cor]), ['+', '+ Nova']], catSel);
+
+function desenharPagamento() {
+  chips($('gFormas'), Object.entries(FORMAS), formaSel);
+  const parcelado = editando?.parcelas > 1;
+  $('gCredito').classList.toggle('hidden', formaSel !== 'credito' || parcelado);
+  const lista = D.cartoes.filter(k => k.ativo || k.id === cartaoSel);
+  if (!lista.some(k => k.id === cartaoSel)) cartaoSel = lista[0]?.id ?? null;
+  if (lista.length) chips($('gCartoes'), lista.map(k => [k.id, k.nome, k.cor]), cartaoSel);
+  else $('gCartoes').innerHTML = '<p class="nota" style="margin:0">Cadastre um cartão na aba Cartões para controlar a fatura.</p>';
+  $('gParcelas').classList.toggle('hidden', !!editando || !lista.length);
+  infoParcelas();
+}
+
+function infoParcelas() {
+  const k = D.cartoes.find(c => c.id === cartaoSel), v = num($('gValor').value), n = Number($('gParcelas').value), d = $('gData').value;
+  if (formaSel !== 'credito' || !k || !d) return $('gParcInfo').textContent = '';
+  const fatura = nomeMes(mesFatura(d, k), { month: 'long', year: 'numeric' });
+  $('gParcInfo').textContent = (v > 0 && n > 1 ? `${n}x de ${brl(v / n)} · ` : '') + `Primeira fatura: ${fatura}`;
+}
+
+$('gParcelas').innerHTML = Array.from({ length: 24 }, (_, i) => `<option value="${i + 1}">${i ? `${i + 1}x` : 'À vista (1x)'}</option>`).join('');
+['gValor', 'gData', 'gParcelas'].forEach(id => $(id).addEventListener('input', infoParcelas));
 
 function abrirGasto(g = null) {
   editando = g;
+  const parcelado = g?.parcelas > 1;
   catSel = g?.categoria_id ?? null;
-  if (g) formaSel = g.forma_pagamento;
+  if (g) { formaSel = g.forma_pagamento || 'pix'; cartaoSel = g.cartao_id || cartaoSel; }
   $('gTitulo').textContent = g ? 'Editar gasto' : 'Novo gasto';
+  $('gAviso').textContent = parcelado ? `Parcela ${g.parcela}/${g.parcelas}. Aqui só dá para mudar descrição e categoria (vale para todas as parcelas). Para mudar valor ou parcelas, exclua e lance de novo.` : '';
   $('gValor').value = g ? String(g.valor).replace('.', ',') : '';
   $('gDesc').value = g?.descricao ?? '';
   $('gData').value = g?.data ?? isoLocal(new Date());
+  $('gParcelas').value = '1';
+  $('gValor').disabled = $('gData').disabled = parcelado;
+  $('gFormas').classList.toggle('travado', parcelado);
+  $('gExcluir').textContent = parcelado ? 'Excluir compra (todas as parcelas)' : 'Excluir gasto';
   $('gExcluir').classList.toggle('hidden', !g);
   $('msgGasto').textContent = '';
   desenharCats();
-  desenharFormas();
+  desenharPagamento();
   $('dlgGasto').showModal();
   if (!g) $('gValor').focus();
 }
@@ -343,63 +526,100 @@ $('gCats').onclick = async e => {
   if (b.dataset.v !== '+') { catSel = b.dataset.v; return desenharCats(); }
   const nome = prompt('Nome da nova categoria:')?.trim();
   if (!nome) return;
-  const { data, error } = await sb.from('categorias').insert({ nome: nome.slice(0, 40) }).select().single();
+  const { data, error } = await sb.from('categorias').insert({ nome: nome.slice(0, 40), cor: corDoNome(nome) }).select().single();
   if (error) return $('msgGasto').textContent = error.code === '23505' ? 'Essa categoria já existe.' : 'Erro: ' + error.message;
-  categorias.push(data);
-  categorias.sort((a, b) => a.nome.localeCompare(b.nome));
+  D.categorias.push(data);
+  D.categorias.sort((a, b) => a.nome.localeCompare(b.nome));
   catSel = data.id;
   desenharCats();
 };
 
 $('gFormas').onclick = e => {
   const b = e.target.closest('button');
-  if (!b) return;
-  formaSel = b.dataset.v;
-  desenharFormas();
+  if (b) { formaSel = b.dataset.v; desenharPagamento(); }
+};
+$('gCartoes').onclick = e => {
+  const b = e.target.closest('button');
+  if (b) { cartaoSel = b.dataset.v; desenharPagamento(); }
 };
 
 $('formGasto').onsubmit = async e => {
   e.preventDefault();
-  const valor = num($('gValor').value);
-  if (!(valor > 0)) return $('msgGasto').textContent = 'Valor inválido.';
   if (!catSel) return $('msgGasto').textContent = 'Escolha uma categoria.';
-  const nomeCat = categorias.find(c => c.id === catSel)?.nome;
-  const dados = { valor, descricao: $('gDesc').value.trim() || nomeCat, categoria_id: catSel, forma_pagamento: formaSel, data: $('gData').value };
-  $('gSalvar').disabled = true;
-  const { error } = editando
-    ? await sb.from('lancamentos').update(dados).eq('id', editando.id)
-    : await sb.from('lancamentos').insert(dados);
-  $('gSalvar').disabled = false;
-  if (error) return $('msgGasto').textContent = 'Erro: ' + error.message;
-  localStorage.setItem('forma', formaSel);
-  $('dlgGasto').close();
-  carregar();
+  const descricao = $('gDesc').value.trim() || D.categorias.find(c => c.id === catSel)?.nome || 'Gasto';
+  if (editando?.parcelas > 1) {
+    return salvar('dlgGasto', 'msgGasto', 'gSalvar',
+      sb.from('lancamentos').update({ descricao, categoria_id: catSel }).eq('compra_id', editando.compra_id));
+  }
+  const valor = num($('gValor').value), data = $('gData').value;
+  if (!(valor > 0)) return $('msgGasto').textContent = 'Valor inválido.';
+  const cartao = formaSel === 'credito' ? D.cartoes.find(k => k.id === cartaoSel) : null;
+  const n = cartao && !editando ? Number($('gParcelas').value) : 1;
+  const ref = cartao ? mesFatura(data, cartao) : new Date(+data.slice(0, 4), +data.slice(5, 7) - 1, 1);
+  const base = { descricao, categoria_id: catSel, forma_pagamento: formaSel, data, cartao_id: cartao?.id ?? null, parcelas: n };
+  let consulta;
+  if (editando) {
+    consulta = sb.from('lancamentos').update({ ...base, valor, parcela: 1, mes_ref: isoLocal(ref) }).eq('id', editando.id);
+  } else {
+    // Divide em centavos; a diferença do arredondamento fica na 1ª parcela
+    const centavos = Math.round(valor * 100), parcela = Math.floor(centavos / n), compra_id = n > 1 ? crypto.randomUUID() : null;
+    consulta = sb.from('lancamentos').insert(Array.from({ length: n }, (_, i) => ({
+      ...base, compra_id, parcela: i + 1,
+      valor: (parcela + (i ? 0 : centavos - parcela * n)) / 100,
+      mes_ref: isoLocal(new Date(ref.getFullYear(), ref.getMonth() + i, 1))
+    })));
+  }
+  if (await salvar('dlgGasto', 'msgGasto', 'gSalvar', consulta)) {
+    localStorage.setItem('forma', formaSel);
+    if (cartao) localStorage.setItem('cartao', cartao.id);
+  }
 };
 
-$('gExcluir').onclick = async () => {
-  if (!confirm('Excluir este gasto?')) return;
-  const { error } = await sb.from('lancamentos').delete().eq('id', editando.id);
-  if (error) return $('msgGasto').textContent = 'Erro: ' + error.message;
-  $('dlgGasto').close();
-  carregar();
+$('gExcluir').onclick = () => {
+  const parcelado = editando.parcelas > 1;
+  if (!confirm(parcelado ? `Excluir a compra inteira (${editando.parcelas} parcelas)?` : 'Excluir este gasto?')) return;
+  const q = sb.from('lancamentos').delete();
+  salvar('dlgGasto', 'msgGasto', 'gSalvar', parcelado ? q.eq('compra_id', editando.compra_id) : q.eq('id', editando.id));
 };
+
+// ---------- FORMULÁRIO: CARTÃO ----------
+const desenharCores = () => chips($('kCores'), CORES.map(c => [c, '', c]), corSel);
+$('kCores').onclick = e => {
+  const b = e.target.closest('button');
+  if (b) { corSel = b.dataset.v; desenharCores(); }
+};
+
+function abrirCartao(k = null) {
+  editando = k;
+  corSel = k?.cor ?? CORES[D.cartoes.length % CORES.length];
+  $('kTitulo').textContent = k ? 'Editar cartão' : 'Novo cartão';
+  $('kNome').value = k?.nome ?? '';
+  $('kFecha').value = k?.dia_fechamento ?? '';
+  $('kVence').value = k?.dia_vencimento ?? '';
+  $('kExcluir').classList.toggle('hidden', !k);
+  $('msgCartao').textContent = '';
+  desenharCores();
+  $('dlgCartao').showModal();
+}
+
+$('formCartao').onsubmit = e => {
+  e.preventDefault();
+  const dados = { nome: $('kNome').value.trim(), cor: corSel, dia_fechamento: Number($('kFecha').value), dia_vencimento: Number($('kVence').value) };
+  salvar('dlgCartao', 'msgCartao', 'kSalvar', editando
+    ? sb.from('cartoes').update(dados).eq('id', editando.id)
+    : sb.from('cartoes').insert(dados));
+};
+
+$('kExcluir').onclick = () => confirm('Excluir este cartão? As compras já lançadas continuam no histórico.')
+  && salvar('dlgCartao', 'msgCartao', 'kSalvar', sb.from('cartoes').update({ ativo: false }).eq('id', editando.id));
 
 // ---------- NAVEGAÇÃO ----------
-$('lista').onclick = e => {
-  const el = e.target.closest('[data-pagar],[data-desfazer],[data-conta],[data-gasto]');
-  if (!el) return;
-  const d = el.dataset;
-  if (d.pagar) pagar(el);
-  else if (d.desfazer) desfazer(el);
-  else if (d.conta) abrirConta(contas.find(c => c.id === d.conta));
-  else abrirGasto(gastos.find(g => g.id === d.gasto));
-};
 document.querySelectorAll('.fechar').forEach(b => b.onclick = () => b.closest('dialog').close());
-document.querySelector('.abas').onclick = e => {
+document.querySelector('.nav').onclick = e => {
   const b = e.target.closest('button');
-  if (b && b.dataset.aba !== aba) { aba = b.dataset.aba; carregar(); }
+  if (b && b.dataset.aba !== aba) { aba = b.dataset.aba; desenhar(); scrollTo(0, 0); }
 };
-$('novo').onclick = () => aba === 'contas' ? abrirConta() : abrirGasto();
+$('novo').onclick = () => ({ contas: abrirConta, cartoes: abrirCartao }[aba] || abrirGasto)();
 const mudarMes = d => { const n = new Date(ano, mes + d); ano = n.getFullYear(); mes = n.getMonth(); carregar(); };
 $('ant').onclick = () => mudarMes(-1);
 $('prox').onclick = () => mudarMes(1);
