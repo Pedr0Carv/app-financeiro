@@ -274,7 +274,7 @@ header .mesnav button{padding:8px 12px}
         <input id="email" type="email" placeholder="voce@email.com" autocomplete="email">
         <p class="rotulo">Senha</p>
         <div class="senha"><input id="senha" type="password" placeholder="Sua senha" autocomplete="current-password"><button type="button" data-olho="senha">Mostrar</button></div>
-        <div id="lForca"><div class="forca"><span></span><span></span><span></span><span></span></div><p id="lForcaTxt">Use 8 caracteres ou mais, misturando letras, números e símbolos.</p></div>
+        <div id="lForca"><div class="forca"><span></span><span></span><span></span><span></span></div><p id="lForcaTxt">Mínimo 8 caracteres, com minúscula, maiúscula e número.</p></div>
         <div id="lRepetir"><p class="rotulo">Repita a senha</p>
           <div class="senha"><input id="lSenha2" type="password" placeholder="Digite de novo" autocomplete="new-password"><button type="button" data-olho="lSenha2">Mostrar</button></div></div>
       </div>
@@ -495,7 +495,7 @@ header .mesnav button{padding:8px 12px}
   <form id="formSenha">
     <h1 id="sTitulo">Trocar senha</h1>
     <input id="sAtual" type="password" placeholder="Senha atual" autocomplete="current-password">
-    <input id="sNova" type="password" placeholder="Nova senha (mínimo 8)" autocomplete="new-password" required>
+    <input id="sNova" type="password" placeholder="Nova senha (8+, Aa e número)" autocomplete="new-password" required>
     <input id="sNova2" type="password" placeholder="Repita a nova senha" autocomplete="new-password" required>
     <div class="linha">
       <button type="button" class="sec fechar">Cancelar</button>
@@ -786,7 +786,7 @@ function desenharLogin() {
   $('lPassoTxt').textContent = `Passo ${passo} de 2 · ${passo === 1 ? 'Sobre você' : 'Seu acesso'}`;
   $('lPonto2').classList.toggle('on', passo === 2);
   $('senha').autocomplete = criar ? 'new-password' : 'current-password';
-  $('senha').placeholder = criar ? 'Mínimo 8 caracteres' : 'Sua senha';
+  $('senha').placeholder = criar ? '8+ caracteres, Aa e número' : 'Sua senha';
   $('btnLogin').textContent = !criar ? 'Entrar' : p1 ? 'Continuar' : 'Criar conta';
   $('msgLogin').className = 'msg';
   $('msgLogin').textContent = '';
@@ -806,23 +806,28 @@ const fmtTel = v => { const d = String(v || '').replace(/\D/g, '').slice(0, 11),
 const telOk = d => !d || (d.length >= 10 && d.length <= 11);
 ['lTel', 'fTel', 'pTel'].forEach(id => $(id).addEventListener('input', e => e.target.value = fmtTel(e.target.value)));
 
+// Mesma regra do Supabase: 8+ caracteres com minúscula, maiúscula e número
+const REGRA_SENHA = 'A senha precisa ter 8 caracteres ou mais, com letra minúscula, maiúscula e número.';
+const faltaSenha = s => [s.length < 8 && '8 caracteres', !/[a-z]/.test(s) && 'minúscula', !/[A-Z]/.test(s) && 'maiúscula', !/\d/.test(s) && 'número'].filter(Boolean).join(', ').replace(/^(.)/, 'falta ' + '$1') || '';
+const senhaValida = s => s.length >= 8 && /[a-z]/.test(s) && /[A-Z]/.test(s) && /\d/.test(s);
+
 function forcaSenha(s) {
   if (!s) return 0;
   const p = (s.length >= 8) + (s.length >= 12) + (/[a-z]/.test(s) && /[A-Z]/.test(s)) + /\d/.test(s) + /[^A-Za-z0-9]/.test(s);
-  return s.length < 8 ? 1 : Math.min(4, Math.max(1, p));
+  return !senhaValida(s) ? 1 : Math.min(4, Math.max(2, p));
 }
 $('senha').addEventListener('input', () => {
   if (modoLogin !== 'criar') return;
   const f = forcaSenha($('senha').value), cor = ['', 'var(--err)', 'var(--warn)', '#a3e635', 'var(--ok)'][f];
   $('lForca').querySelectorAll('.forca span').forEach((sp, i) => sp.style.background = i < f ? cor : '');
-  $('lForcaTxt').textContent = ['Use 8 caracteres ou mais, misturando letras, números e símbolos.', 'Fraca', 'Razoável', 'Boa', 'Forte'][f];
+  $('lForcaTxt').textContent = ['Mínimo 8 caracteres, com minúscula, maiúscula e número.', 'Fraca: ' + faltaSenha($('senha').value), 'Razoável', 'Boa', 'Forte'][f];
 });
 
 const ERROS_AUTH = {
   signup_disabled: 'O cadastro está fechado no momento. Peça acesso a quem te convidou.',
   user_already_exists: 'Esse email já tem conta. Toque em Entrar.',
   email_exists: 'Esse email já tem conta. Toque em Entrar.',
-  weak_password: 'Senha fraca. Misture letras e números.',
+  weak_password: REGRA_SENHA,
   email_not_confirmed: 'Confirme seu email pelo link que enviamos antes de entrar.',
   email_address_invalid: 'Esse email não parece válido.',
   validation_failed: 'Confira o email digitado.',
@@ -848,7 +853,7 @@ $('formLogin').onsubmit = async e => {
   if (!/^\S+@\S+\.\S+$/.test(email)) return erro('Digite um email válido.');
   if (!senha) return erro('Digite a senha.');
   if (modoLogin === 'criar') {
-    if (senha.length < 8) return erro('A senha precisa ter pelo menos 8 caracteres.');
+    if (!senhaValida(senha)) return erro(REGRA_SENHA);
     if (senha !== $('lSenha2').value) return erro('As senhas não são iguais.');
   }
   $('btnLogin').disabled = true;
@@ -1791,7 +1796,7 @@ function abrirSenha(recuperacao) {
 $('formSenha').onsubmit = async e => {
   e.preventDefault();
   const atual = $('sAtual').value, nova = $('sNova').value, m = $('msgSenha');
-  if (nova.length < 8) return m.textContent = 'A nova senha precisa ter pelo menos 8 caracteres.';
+  if (!senhaValida(nova)) return m.textContent = REGRA_SENHA;
   if (nova !== $('sNova2').value) return m.textContent = 'As duas senhas novas não são iguais.';
   if (!recuperando && nova === atual) return m.textContent = 'A nova senha precisa ser diferente da atual.';
   $('sSalvar').disabled = true;
