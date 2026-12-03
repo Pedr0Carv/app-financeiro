@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Finanças</title>
+<title>Pei!</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -11,10 +11,10 @@
 <meta name="theme-color" content="#0a0c14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Finanças">
+<meta name="apple-mobile-web-app-title" content="Pei!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>(() => { const t = localStorage.getItem('tema'); document.documentElement.dataset.tema = t && t !== 'auto' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro'; })();</script>
 <style>
 :root{--bg:#0f1115;--card:#1a1d24;--fundo:#12141a;--line:#2c313a;--txt:#e8eaed;--muted:#9aa0a6;--pri:#4f8cff;--ok:#3ecf8e;--warn:#f5a524;--err:#ff6b6b}
@@ -273,15 +273,15 @@ header .mesnav button{padding:8px 12px}
   --vidro:linear-gradient(155deg,#ffffff1c,#ffffff08 55%,#ffffff0f);--vidro2:linear-gradient(155deg,#ffffff29,#ffffff0f 60%);--borda:#ffffff26;--campo:#ffffff24;
   --brilho:inset 0 1px 0 #ffffff33;--sombra:0 14px 34px -10px #000000a0;--tinta:#ffffff0b;--tinta2:#ffffff17;
   --dlg:linear-gradient(160deg,#1e2442f2,#0f1230f2);--navbg:#12163099;--toast:#1e2442eb;--opt:#151a30;--ativa:#fff;--pilula:linear-gradient(135deg,#5b8cff70,#8b5cf65c);
-  --orbe:.8;--grade:.16;color-scheme:dark;accent-color:#5b8cff}
+  --orbe:.8;--grade:.16;--tecla-sec:#0000004d;color-scheme:dark;accent-color:#5b8cff}
 [data-tema=claro]{--bg:#eef0fb;--card:#fff;--fundo:#1b1f4a0a;--line:#1b1f4a1a;--txt:#141838;--muted:#5f6688;
   --vidro:linear-gradient(155deg,#ffffffd9,#ffffff99 60%,#ffffffb8);--vidro2:linear-gradient(155deg,#fff,#ffffffd0);--borda:#ffffffe6;--campo:#1b1f4a1f;
   --brilho:inset 0 1px 0 #fff;--sombra:0 14px 34px -14px #3d46a659;--tinta:#1b1f4a09;--tinta2:#1b1f4a12;
   --dlg:linear-gradient(160deg,#fffffff2,#f3f4fff2);--navbg:#ffffffb3;--toast:#ffffffee;--opt:#fff;--ativa:#4f46e5;--pilula:linear-gradient(135deg,#5b8cff3d,#8b5cf633);
-  --orbe:.6;--grade:.13;color-scheme:light;--ok:#059669;--warn:#d97706;--err:#e11d48}
-*{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+  --orbe:.6;--grade:.13;--tecla-sec:#1b1f4a29;color-scheme:light;--ok:#059669;--warn:#d97706;--err:#e11d48}
+*{font-family:'Outfit',system-ui,-apple-system,sans-serif}
 html{background:var(--bg)}
-body{background:transparent;letter-spacing:-.01em}
+body{background:transparent;letter-spacing:0}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 /* fundo: luzes coloridas que flutuam + gráficos bem suaves */
 .ceu{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:var(--bg);transition:background .4s}
@@ -316,6 +316,9 @@ h1,.hero .grande,.cc-valor{letter-spacing:-.03em}
 /* botões e campos */
 button{background:var(--grad) 0 0/170% 100%;border-radius:14px;font-weight:700;transition:transform .12s,filter .2s,background-position .5s,color .2s}
 @media (hover:hover){button:hover{background-position:100% 0}}
+button{--tecla:#3b34b5;box-shadow:0 4px 0 var(--tecla),0 10px 20px -10px #4338ca80}
+button:where(.sec){--tecla:var(--tecla-sec)}button:where(.perigo){--tecla:#9f1239}button:disabled{box-shadow:none}
+:where(.chips,.filtros,.nav,.segmento,.atalhos,.cal-grade,.menu,.opcoes-novo,.pop-grade,.lista-opcoes,.cal-rodape,header,.senha,.mesnav) button,button:where(.cal-seta,.olho,.lixo,.texto,.alternar,.del,.campo-data,.campo-select,.feito,.voltar-hoje){box-shadow:none}
 button.sec{background:var(--tinta2);border:1px solid var(--line);color:var(--txt)}
 button.perigo{background:linear-gradient(135deg,#fb7185,#e11d48)}
 input,select{background-color:var(--tinta);border:1px solid var(--campo);color:var(--txt);border-radius:14px;transition:border-color .2s,box-shadow .2s,background-color .2s}
@@ -399,7 +402,7 @@ header button{color:var(--txt)}
 .nav button.ativa svg{animation:pulo .5s cubic-bezier(.3,1.6,.5,1)}
 .nav button.ativa svg :is(rect,circle){fill:currentColor;fill-opacity:.2}
 @keyframes pulo{40%{transform:translateY(-4px) scale(1.15)}}
-#novo{background:var(--grad2);box-shadow:0 12px 28px -6px #8b5cf6b3,inset 0 1px 0 #ffffff66}
+#novo{display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1;background:var(--grad2);box-shadow:0 12px 28px -6px #8b5cf6b3,inset 0 1px 0 #ffffff66}
 @media (max-width:899px){
   .nav{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);border-radius:26px;padding:6px}
   #novo{bottom:calc(env(safe-area-inset-bottom) + 92px)}
@@ -434,7 +437,7 @@ header button{color:var(--txt)}
 @keyframes encher{from{transform:scaleX(0)}}
 @keyframes crescer{from{transform:scaleY(0)}}
 @keyframes girar{from{transform:rotate(-120deg) scale(.7);opacity:0}}
-.onda{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:onda .6s ease-out forwards;pointer-events:none}
+.onda{position:absolute!important;z-index:0!important;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:onda .6s ease-out forwards;pointer-events:none}
 @keyframes onda{to{transform:scale(1);opacity:0}}
 /* modo privacidade */
 .privado :is(.valor,.hero .grande,.hero b,.resumo b,.cc-valor,.legenda div>:last-child,.barra b,.orc-topo small,.legenda-dupla b){filter:blur(7px)}
@@ -484,9 +487,110 @@ header button{color:var(--txt)}
   .vt-rosca circle{fill:none;stroke-width:6}
   .vt-rosca b{font-size:22px}
 }
+/* ===== Bloco Pei!: toques, mês clicável, cartões, aurora clara, OLED ===== */
+.marca-pei{font-weight:800;letter-spacing:-.04em;background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav .logo b.marca-pei{font-size:27px}
+.marca h1{font-size:42px}
+/* toques: os principais afundam como tecla; os menores apertam e brilham */
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--tecla),0 3px 8px -6px #4338ca99}
+:is(:where(.chips,.filtros,.nav,.segmento,.atalhos,.cal-grade,.menu,.opcoes-novo,.pop-grade,.lista-opcoes,.cal-rodape,.senha,.mesnav) button,.cal-seta,.olho,.lixo,.texto,.alternar,.del,.campo-data,.campo-select,.feito,.voltar-hoje,#temaBtn,#perfilBtn):active:not(:disabled){transform:scale(.94);box-shadow:0 0 0 4px #8b5cf62e,0 0 22px -2px #8b5cf6aa;transition-duration:.1s}
+#novo{--tecla:#5b21b6;box-shadow:0 4px 0 var(--tecla),0 14px 28px -8px #8b5cf6b3,inset 0 1px 0 #ffffff66}
+#novo:active{box-shadow:0 1px 0 var(--tecla),0 4px 12px -6px #8b5cf6b3}
+/* menus: o botão afunda primeiro, depois o menu sobe suave; fecham com animação */
+dialog[open]{animation:abrir2 .42s .07s cubic-bezier(.2,.8,.3,1) backwards}
+dialog[open]::backdrop{animation:esmaecer .3s}
+dialog.fechando{animation:sair2 .19s ease-in forwards}
+@keyframes abrir2{from{opacity:0;transform:translateY(22px) scale(.97)}}
+@keyframes sair2{to{opacity:0;transform:translateY(16px) scale(.97)}}
+@media (max-width:599px){dialog[open]{animation:folha .42s .07s cubic-bezier(.2,.9,.3,1) backwards}dialog.fechando{animation:sairFolha .2s ease-in forwards}}
+@keyframes sairFolha{to{transform:translateY(100%)}}
+/* botão de tema na paleta do app */
+#temaBtn .ico{stroke:url(#gTema)}
+#temaBtn .ico .d{fill:url(#gTema);fill-opacity:.35}
+#temaBtn .ico-lua .d{fill-opacity:.85}
+/* cabeçalho de vidro que encolhe ao rolar */
+#app header{position:sticky;top:0;z-index:15;margin:calc(-12px - env(safe-area-inset-top)) -16px 14px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid transparent;transition:background .3s,box-shadow .3s,border-color .3s}
+#app header.rolado{background:var(--navbg);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-bottom-color:var(--line);box-shadow:0 12px 30px -18px #0009}
+#app header .mesnav,#temaBtn,#perfilBtn{transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+#app header.rolado .mesnav{transform:scale(.92)}
+#app header.rolado :is(#temaBtn,#perfilBtn){transform:scale(.88)}
+@media (min-width:900px){#app header{margin:-28px -40px 20px;padding:18px 40px 12px;border-radius:0 0 24px 24px}}
+/* mês e ano clicáveis */
+.mesnav{position:relative}
+#mes{display:flex;align-items:center;gap:2px}
+.pilula-mes{background:none;color:var(--txt);font-size:inherit;font-weight:700;padding:7px 8px;border-radius:12px;display:inline-flex;align-items:center;gap:3px;line-height:1;text-transform:capitalize}
+.pilula-mes .ico{width:15px;height:15px;margin:0;opacity:.55;transition:transform .3s}
+.pilula-mes.on{background:var(--tinta2)}.pilula-mes.on .ico{transform:rotate(180deg)}
+@media (hover:hover){.pilula-mes:hover{background:var(--tinta)}}
+#mesPop{position:absolute;top:calc(100% + 8px);left:50%;width:290px;margin-left:-145px;padding:12px;border-radius:22px;background:var(--dlg);border:1px solid var(--borda);box-shadow:var(--brilho),0 24px 50px -12px #0009;-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);z-index:20}
+.pop-anim{animation:cair .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes cair{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+.pop-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pop-topo b{font-size:17px}
+.pop-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pop-grade button{background:none;color:var(--txt);padding:12px 0;border-radius:12px;font-size:15px;font-weight:600;text-transform:capitalize}
+.pop-grade button.sel{background:var(--grad);color:#fff}
+.pop-grade button.hoje{box-shadow:inset 0 0 0 1.5px var(--pri);color:var(--pri)}
+@media (hover:hover){.pop-grade button:not(.sel):hover{background:var(--tinta2)}}
+.voltar-hoje{display:flex;width:fit-content;align-items:center;gap:6px;margin:-4px auto 14px;padding:9px 16px;border-radius:20px;background:#5b8cff1f;border:1px solid #5b8cff38;color:var(--pri);font-size:14px;font-weight:700;line-height:1;animation:cair .35s}
+.voltar-hoje .ico{margin:0}
+.tela-resumo>.voltar-hoje{grid-column:1/-1;justify-self:center}
+@media (max-width:420px){#mes{font-size:17px}.pilula-mes{padding:7px 5px}header .mesnav{gap:2px}}
+/* títulos dos painéis com ícone */
+.painel>h2{color:var(--txt);font-size:16px}
+.tit{display:inline-flex;align-items:center;gap:10px}
+.tit .ico{width:30px;height:30px;padding:6px;margin:0;border-radius:10px;background:#5b8cff1f;color:var(--pri);flex-shrink:0}
+/* itens com ícone da categoria + barra de prazo */
+.item>.ic{width:42px;height:42px;border-radius:13px}
+.item>.ic svg{width:54%;height:54%}
+.prazo{height:4px;border-radius:2px;background:var(--tinta2);margin-top:7px;overflow:hidden;max-width:170px}
+.prazo i{display:block;height:100%;border-radius:2px}
+.animar .prazo i{animation:encher 1s .15s cubic-bezier(.2,.8,.3,1) both;transform-origin:left}
+/* telas vazias ilustradas */
+.vazio{display:flex;flex-direction:column;align-items:center;gap:4px;margin:30px auto;max-width:300px}
+.vazio::before{content:'';width:150px;height:120px;margin-bottom:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='75' cy='110' rx='46' ry='6' fill='%235b8cff' opacity='.18'/%3E%3Crect x='28' y='32' width='70' height='52' rx='10' fill='url%28%23a%29' opacity='.35' transform='rotate%28-10 63 58%29'/%3E%3Cg transform='rotate%286 80 49%29'%3E%3Crect x='44' y='22' width='72' height='54' rx='10' fill='url%28%23a%29'/%3E%3Crect x='52' y='33' width='30' height='5' rx='2.5' fill='%23fff' opacity='.85'/%3E%3Crect x='52' y='43' width='20' height='5' rx='2.5' fill='%23fff' opacity='.5'/%3E%3Cpath d='M52 64v6M56 64v6M59 64v6M63 64v6M67 64v6' stroke='%23fff' stroke-width='1.6' opacity='.6'/%3E%3C/g%3E%3Ccircle cx='108' cy='82' r='14' fill='%23fde047' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M102 82l4 4 8-8' fill='none' stroke='%237c2d12' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23a855f7' opacity='.75'/%3E%3Cpath d='M128 16l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%235b8cff' opacity='.75'/%3E%3C/svg%3E") center/contain no-repeat;animation:flutuar 5s ease-in-out infinite}
+.vazio .cta{margin-top:12px;padding:13px 22px}
+/* opções com destaque que desliza */
+.chips.seg{flex-wrap:nowrap;overflow-x:auto;position:relative;isolation:isolate;background:var(--tinta);border:1px solid var(--line);border-radius:16px;padding:4px;gap:2px;scrollbar-width:none}
+.chips.seg::-webkit-scrollbar{display:none}
+.chips.seg::before{content:'';position:absolute;top:4px;bottom:4px;left:0;width:var(--iw,0);transform:translateX(var(--ix,0));border-radius:12px;background:var(--grad);box-shadow:0 6px 16px -6px #5b8cffb3;transition:transform .42s cubic-bezier(.3,1.25,.5,1),width .42s cubic-bezier(.3,1.25,.5,1);z-index:-1}
+.chips.seg button{flex:none;background:none;border-color:transparent;display:inline-flex;align-items:center;gap:6px;line-height:1;transition:color .3s,transform .12s}
+.chips.seg button.sel{background:none;border-color:transparent;box-shadow:none;color:#fff}
+.chips.seg .ico{margin:0;width:17px;height:17px}
+.chips.seg[data-icones] button{flex:1 0 auto;min-width:58px;flex-direction:column;gap:5px;padding:9px 6px;font-size:13px}
+.ico .pix{fill:#32bcad;stroke:none;transition:fill .3s}.chips .sel .ico .pix{fill:#fff}
+/* listas próprias */
+.campo-select{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:14px 16px;margin-bottom:12px;border-radius:14px;border:1px solid var(--campo);background:var(--tinta);color:var(--txt);font-size:16px;font-weight:600;text-align:left;line-height:1.2}
+.campo-select .ico{margin:0;opacity:.6}
+.campo-select:disabled{opacity:.5}
+@media (hover:hover){.campo-select:hover{border-color:var(--pri)}}
+#dlgLista{max-width:400px}
+.lista-opcoes{display:grid;gap:6px;max-height:60dvh;overflow:auto;padding:2px}
+.lista-opcoes button{background:var(--tinta);border:1px solid var(--line);color:var(--txt);padding:14px;border-radius:14px;text-align:left;font-weight:600;line-height:1.2}
+.lista-opcoes.grade4{grid-template-columns:repeat(4,1fr)}
+.lista-opcoes.grade4 button{text-align:center;padding:12px 4px}
+.lista-opcoes small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px}
+.lista-opcoes button.sel{background:var(--grad);color:#fff;border-color:transparent}.lista-opcoes button.sel small{color:#ffffffcc}
+.lista-opcoes button.pop{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+/* tema claro: aurora clara, cartão principal de vidro branco com valor em degradê */
+[data-tema=claro] .hero{background:linear-gradient(155deg,#ffffffeb,#ffffffb3);color:var(--txt);border-color:#fff;animation:none;box-shadow:inset 0 1px 0 #fff,0 22px 50px -18px #5b5cf680}
+[data-tema=claro] .hero small{color:var(--muted);opacity:1}
+[data-tema=claro] .hero .grande{background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-tema=claro] .hero .grande.negativo{background:none;color:var(--err)}
+[data-tema=claro] .hero .dois div{background:#5b8cff12;border-color:#5b8cff29}
+[data-tema=claro] .hero .trilho{background:#1b1f4a14}[data-tema=claro] .hero .trilho div{background:var(--grad)}
+[data-tema=claro] .hero::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M0 85 40 70 80 78 120 50 160 58 200 32 240 40 300 8V100H0z' fill='%235b8cff' fill-opacity='.10'/%3E%3Cpath d='M0 85 40 70 80 78 120 50 160 58 200 32 240 40 300 8' fill='none' stroke='%235b8cff' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") bottom/100% 55% no-repeat;opacity:.35}
+[data-tema=claro] .hero::after{background:linear-gradient(105deg,transparent 30%,#5b8cff24 50%,transparent 70%)}
+[data-tema=claro] .olho{background:#5b8cff1a;border-color:#5b8cff38;color:var(--pri)}
+/* escuro OLED: preto puro */
+[data-tema=oled]{--bg:#000;--card:#08080c;--orbe:.22;--grade:.07;--vidro:linear-gradient(155deg,#ffffff0d,#ffffff03 55%,#ffffff08);--vidro2:linear-gradient(155deg,#ffffff17,#ffffff08 60%);--borda:#ffffff1a;--line:#ffffff14;--tinta:#ffffff08;--tinta2:#ffffff12;--dlg:linear-gradient(160deg,#0e0f17fa,#000000fa);--navbg:#000000d9;--toast:#0e0f17f2;--opt:#08080c;--sombra:0 14px 34px -10px #000}
+[data-tema=oled] .hero{animation:none;background:linear-gradient(140deg,#1a1d3a,#0b0b14 70%);border-color:#5b8cff40;box-shadow:inset 0 1px 0 #ffffff1f,0 0 40px -18px #5b8cff99}
+[data-tema=oled] .hero .grande{background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-tema=oled] .hero .grande.negativo{background:none;color:var(--err)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gTema" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs></svg>
 <div class="ceu" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div id="login" class="hidden">
   <section class="vitrine" aria-hidden="true">
@@ -501,7 +605,7 @@ header button{color:var(--txt)}
     </div>
   </section>
   <div class="login-lado">
-  <div class="marca"><img src="icon.svg" alt=""><h1>Finanças</h1><p>Contas, gastos e cartões no mesmo lugar</p></div>
+  <div class="marca"><img src="icon.svg" alt=""><h1>pei!</h1><p>Pagou? Pei! Contas, gastos e cartões no mesmo lugar.</p></div>
   <div class="cartao-login">
     <div class="segmento" id="segmento"><i></i><button type="button" data-modo="entrar">Entrar</button><button type="button" data-modo="criar">Criar conta</button></div>
     <form id="formLogin" novalidate>
@@ -537,7 +641,8 @@ header button{color:var(--txt)}
     <button id="temaBtn" aria-label="Trocar tema claro/escuro"><span data-ico="sol"></span><span data-ico="lua"></span></button>
     <div class="mesnav">
       <button id="ant" aria-label="Mês anterior"><span data-ico="esq"></span></button>
-      <span id="mes"></span>
+      <span id="mes"><button id="mesBtn" class="pilula-mes" aria-label="Escolher mês"></button><button id="anoBtn" class="pilula-mes" aria-label="Escolher ano"></button></span>
+      <div id="mesPop" class="hidden"></div>
       <button id="prox" aria-label="Próximo mês"><span data-ico="dir"></span></button>
     </div>
     <span id="tituloAba" class="hidden"></span>
@@ -546,7 +651,7 @@ header button{color:var(--txt)}
   </header>
   <div id="conteudo"></div>
   <nav class="nav">
-    <div class="logo"><img src="icon.svg" alt=""><b>Finanças</b></div>
+    <div class="logo"><img src="icon.svg" alt=""><b class="marca-pei">pei!</b></div>
     <button data-aba="resumo"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span>Início</span></button>
     <button data-aba="contas"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Contas</span></button>
     <button data-aba="gastos"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Gastos</span></button>
@@ -575,14 +680,14 @@ header button{color:var(--txt)}
     <input id="cNome" placeholder="Nome (ex.: Natação, PS5, Enel)" maxlength="60" required>
     <input id="cValor" class="grande" placeholder="R$ 0,00" inputmode="decimal" required>
     <p class="rotulo">Tipo</p>
-    <div class="chips" id="cTipos"></div>
+    <div class="chips seg" id="cTipos"></div>
     <div id="cFreqBloco">
       <p class="rotulo">Frequência</p>
       <div class="chips" id="cFreqs"></div>
     </div>
     <div id="cParcBloco">
       <input id="cParcelas" type="number" min="1" max="120" inputmode="numeric" placeholder="Em quantas vezes? (ex.: 10)">
-      <div class="chips" id="cValorEh"></div>
+      <div class="chips seg" id="cValorEh"></div>
     </div>
     <p class="rotulo" id="cDataRotulo">Primeira cobrança</p>
     <input id="cData" type="date" required>
@@ -590,7 +695,7 @@ header button{color:var(--txt)}
     <p class="rotulo rotulo-acao">Categoria <button type="button" class="texto" data-gerenciar>Gerenciar</button></p>
     <div class="chips" id="cCats"></div>
     <p class="rotulo">Pagamento</p>
-    <div class="chips" id="cFormas"></div>
+    <div class="chips seg" id="cFormas" data-icones></div>
     <div class="chips" id="cCartoes"></div>
     <div id="cRel"></div>
     <div class="linha">
@@ -611,21 +716,21 @@ header button{color:var(--txt)}
     <p class="rotulo rotulo-acao">Categoria <button type="button" class="texto" data-gerenciar>Gerenciar</button></p>
     <div class="chips" id="gCats"></div>
     <p class="rotulo">Pagamento</p>
-    <div class="chips" id="gFormas"></div>
+    <div class="chips seg" id="gFormas" data-icones></div>
     <div id="gCredito" class="hidden">
       <div class="chips" id="gCartoes"></div>
     </div>
     <div id="gParcBloco">
       <p class="rotulo">Parcelamento</p>
-      <div class="chips" id="gParcModo"></div>
+      <div class="chips seg" id="gParcModo"></div>
       <div id="gParcDet" class="hidden">
-        <select id="gParcelas"></select>
-        <div class="chips" id="gValorEh"></div>
+        <select id="gParcelas" data-titulo="Em quantas vezes?"></select>
+        <div class="chips seg" id="gValorEh"></div>
       </div>
     </div>
     <p id="gParcInfo" class="nota"></p>
     <p class="rotulo">Relacionar a uma conta (opcional)</p>
-    <select id="gConta"></select>
+    <select id="gConta" data-titulo="Relacionar a uma conta"></select>
     <div id="gDivBloco">
       <div class="chips"><button type="button" id="gDividir"><span data-ico="dividir"></span>Dividir com alguém</button></div>
       <div id="gDivisao" class="hidden">
@@ -784,6 +889,10 @@ header button{color:var(--txt)}
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
+<dialog id="dlgLista">
+  <h1 id="lTitulo" style="font-size:19px"></h1>
+  <div id="lOpcoes" class="lista-opcoes"></div>
+</dialog>
 <dialog id="dlgData">
   <div class="cal-topo">
     <button type="button" class="cal-seta" data-cal="-1" aria-label="Anterior"><span data-ico="esq"></span></button>
@@ -813,6 +922,30 @@ const ICONES = {
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   sol: '<circle class="d" cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
   lua: '<path class="d" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
+  grafico: '<rect class="d" x="4" y="11" width="4" height="9" rx="1.2"/><rect class="d" x="10" y="5" width="4" height="15" rx="1.2"/><rect class="d" x="16" y="14" width="4" height="6" rx="1.2"/>',
+  pizza: '<path class="d" d="M11 3.5a8.5 8.5 0 1 0 9 9h-9z"/><path d="M14 3.2A8 8 0 0 1 20.8 10H14z"/>',
+  tag: '<path class="d" d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/>',
+  info: '<circle class="d" cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/>',
+  usuario: '<circle class="d" cx="12" cy="8" r="4"/><path class="d" d="M4 20.5a8 8 0 0 1 16 0z"/>',
+  paleta: '<path class="d" d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2.5a3.5 3.5 0 0 0 3.5-3.5C21 6.8 17 3 12 3z"/><path d="M7.5 11h.01M10 7h.01M15 7h.01"/>',
+  cadeado: '<rect class="d" x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5V17"/>',
+  carrinho: '<path class="d" d="M6.2 7.5h14.3l-2 8H7.8z"/><path d="M3 4h2.2l2.6 11.5M9.5 19.5h.01M17 19.5h.01"/>',
+  talheres: '<path d="M7 3v8a3 3 0 0 0 3 3v7M7 3v5M10 3v5M17 21V3c-2.5 1.5-3 5-3 8h3"/>',
+  carro: '<path class="d" d="M5 16v-5l2-5h10l2 5v5z"/><path d="M7 19v-3M17 19v-3M3 11h18M8 13.5h.01M16 13.5h.01"/>',
+  controle: '<path class="d" d="M6.5 7h11a4 4 0 0 1 3.9 4.8l-.9 4.6a2.3 2.3 0 0 1-3.9 1.1L14 15h-4l-2.6 2.5a2.3 2.3 0 0 1-3.9-1.1l-.9-4.6A4 4 0 0 1 6.5 7z"/><path d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01"/>',
+  casa: '<path class="d" d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+  saude: '<path class="d" d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M8 12h2l1-2 2 4 1-2h2"/>',
+  play: '<rect class="d" x="3" y="4.5" width="18" height="13" rx="3"/><path d="M10 8.5v5l4.2-2.5zM8 21h8"/>',
+  grade: '<rect class="d" x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect class="d" x="13" y="13" width="7" height="7" rx="2"/>',
+  raio: '<path class="d" d="M13 2.5 5 14h6l-1 7.5 8-11.5h-6z"/>',
+  gota: '<path class="d" d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/>',
+  wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.8a5 5 0 0 1 6.8 0M12 19.2h.01"/>',
+  livro: '<path class="d" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+  pix: '<path class="pix" d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/>',
+  credito: '<rect class="d" x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 9.5h19M6.5 15h3.5"/>',
+  debito: '<rect class="d" x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 9.5h19M14.5 15h3"/>',
+  dinheiro: '<rect class="d" x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/>',
+  boleto: '<path d="M4 5v14M7 5v14M10.5 5v14M14 5v14M17 5v14M20 5v14"/>',
   esq: '<path d="m14.5 6-6 6 6 6"/>', dir: '<path d="m9.5 6 6 6-6 6"/>', baixo: '<path d="m6 9.5 6 6 6-6"/>'
 };
 const svg = (n, cls = 'ico') => `<svg class="${cls} ${cls}-${n}" viewBox="0 0 24 24">${ICONES[n]}</svg>`;
@@ -820,6 +953,15 @@ const tile = n => `<i class="ic ic-${n}">${svg(n, 'ic-svg')}</i>`;
 document.querySelectorAll('[data-ic]').forEach(i => i.innerHTML = svg(i.dataset.ic, 'ic-svg'));
 document.querySelectorAll('[data-ico]').forEach(s => s.outerHTML = svg(s.dataset.ico));
 // Botão + já abre o cadastro da aba atual; no Início pergunta o que lançar
+const ICONE_TITULO = { 'Próximos vencimentos': 'calendario', 'Contas fixas x gastos': 'grafico', 'Para onde vai': 'pizza', 'Próximos 6 meses': 'grafico', 'Seu salário': 'receber', 'Por categoria': 'tag',
+  'Como funciona': 'info', 'Pessoas': 'dividir', 'Seus dados': 'usuario', 'Aparência': 'paleta', 'Segurança': 'cadeado', 'nesta fatura': 'cartao', 'Gastos relacionados': 'link' };
+// Ícone do item pelo nome (Netflix, Enel...) ou pela categoria; cor da categoria no fundo
+const PALAVRAS = [['play', 'netflix|spotify|prime|disney|hbo|max|youtube|globoplay|deezer|assinatura|stream'], ['raio', 'luz|enel|energia|eletric'], ['gota', 'agua|cagece|saneamento'],
+  ['wifi', 'internet|wifi|fibra|claro|vivo|tim|oi '], ['casa', 'casa|aluguel|condominio|moradia|iptu'], ['carrinho', 'mercado|supermercado|feira|atacad'], ['talheres', 'aliment|comida|restaurante|ifood|lanche|padaria'],
+  ['carro', 'transporte|uber|99|carro|combust|gasolina|ipva|onibus|estacion'], ['controle', 'lazer|jogo|game|ps5|playstation|xbox|cinema|show'], ['saude', 'saude|farmacia|medic|plano|academia|dentista'],
+  ['gasto', 'compra|roupa|loja|shopping'], ['livro', 'educa|curso|faculdade|escola|livro'], ['cartao', 'fatura|cartao|nubank|itau|inter|santander|bradesco'], ['grade', 'outros']];
+const iconeDe = (...textos) => { for (const t of textos) { const s = ' ' + String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' '; const p = PALAVRAS.find(([, l]) => l.split('|').some(x => s.includes(' ' + x))); if (p) return p[0]; } return 'tag'; };
+const tileCor = (k, cor) => `<i class="ic" style="--c1:${esc(cor)};--c2:color-mix(in srgb,${esc(cor)} 55%,#312e81)">${svg(k, 'ic-svg')}</i>`;
 const NOVO_ABA = { contas: ['conta', 'Nova conta'], gastos: ['gasto', 'Novo gasto'], cartoes: ['cartao', 'Novo cartão'], amigos: ['dividir', 'Dividir'] };
 const brl = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const brlCurto = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', notation: 'compact', maximumFractionDigits: 1 });
@@ -955,9 +1097,10 @@ function festa() {
   setTimeout(() => el.remove(), 1500);
 }
 // Número subindo até o valor final (efeito no cartão do Início)
-function contar(el) {
+const ULTIMOS = {};
+function contar(el, de = 0) {
   const fim = Number(el.dataset.contar), t0 = performance.now();
-  const passoAnim = t => { const k = Math.min((t - t0) / 700, 1); el.textContent = brl(fim * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passoAnim); };
+  const passoAnim = t => { const k = Math.min((t - t0) / 800, 1); el.textContent = brl(de + (fim - de) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passoAnim); };
   requestAnimationFrame(passoAnim);
 }
 
@@ -1240,21 +1383,33 @@ function desenhar() {
   document.querySelector('.mesnav').classList.toggle('hidden', !!titulo);
   $('tituloAba').classList.toggle('hidden', !titulo);
   $('tituloAba').textContent = titulo || '';
-  $('mes').textContent = nomeMes(new Date(ano, mes), { month: 'long', year: 'numeric' });
+  $('mesBtn').innerHTML = nomeMes(new Date(ano, mes), { month: 'long' }) + svg('baixo');
+  $('anoBtn').innerHTML = ano + svg('baixo');
   $('perfilBtn').textContent = ((perfil.nome || usuario?.email || '?').trim()[0] || '?').toUpperCase();
   document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('ativa', b.dataset.aba === aba));
   $('novo').querySelector('span').textContent = ' ' + (NOVO_ABA[aba]?.[1] || 'Novo');
   const c = $('conteudo');
   c.innerHTML = { resumo: telaResumo, contas: telaContas, gastos: telaGastos, cartoes: telaCartoes, amigos: telaAmigos, perfil: telaPerfil }[aba]();
   c.className = 'tela-' + aba;
+  if (!titulo && (ano !== hoje.getFullYear() || mes !== hoje.getMonth()))
+    c.insertAdjacentHTML('afterbegin', `<button class="voltar-hoje" data-acao="irHoje">${svg('calendario')}Voltar para ${nomeMes(hoje, { month: 'long' })}</button>`);
+  c.querySelectorAll('.painel > h2').forEach(t => {
+    const txt = t.firstChild?.nodeType === 3 ? t.firstChild.textContent.trim() : '', k = Object.keys(ICONE_TITULO).find(x => txt.startsWith(x) || txt.endsWith(x));
+    if (k) t.firstChild.replaceWith(Object.assign(document.createElement('span'), { className: 'tit', innerHTML: svg(ICONE_TITULO[k]) + esc(txt) }));
+  });
   // Troca de aba ou de mês: conteúdo entra deslizando do lado certo
   if (trans !== null) {
     c.style.setProperty('--dx', trans * 28 + 'px');
     void c.offsetWidth;
     c.classList.add('animar');
-    c.querySelectorAll('[data-contar]').forEach(contar);
-    trans = null;
   }
+  // Números grandes: sobem do zero ao trocar de tela, ou deslizam do valor antigo para o novo
+  c.querySelectorAll('[data-contar]').forEach((el, i) => {
+    const k = aba + i, novo = Number(el.dataset.contar), velho = ULTIMOS[k];
+    if (trans !== null) contar(el, 0); else if (velho !== undefined && velho !== novo) contar(el, velho);
+    ULTIMOS[k] = novo;
+  });
+  trans = null;
   animar = false;
   if ($('dlgCategorias').open) desenharListaCats();
 }
@@ -1316,7 +1471,7 @@ function telaResumo() {
     + (pend.length ? `<div class="painel link" data-acao="irAmigos">${svg('receber')}<b>${brl(soma(pend))}</b> a receber de ${nPess} pessoa${nPess > 1 ? 's' : ''} ›</div>` : '')
     + (urgentes.length ? `<div class="painel"><h2>Próximos vencimentos</h2>${urgentes.map(u => {
         const [st, txt] = statusDe(u.venc, false);
-        return `<div class="item">${avatar(u.nome.replace('Fatura ', ''), u.cor)}<div class="info"><div class="nome">${esc(u.nome)} · ${brl(u.valor)}</div><small class="${st}">${txt}</small></div>
+        return `<div class="item">${tileCor(u.acao === 'pagarFatura' ? 'cartao' : iconeDe(u.nome, u.cat), u.cor)}<div class="info"><div class="nome">${esc(u.nome)} · ${brl(u.valor)}</div><small class="${st}">${txt}</small></div>
           <button data-acao="${u.acao}" data-id="${u.id}">Pagar</button></div>`;
       }).join('')}</div>` : '')
     + painelSalario()
@@ -1412,10 +1567,17 @@ function telaContas() {
         status = x.encerrada ? 'Encerrada' : `Próxima: ${dataBR(x.prox.d)}`;
         direita = `<div class="valor futuro">${brl(ct.valor)}</div>`;
       }
-      return `<div class="item">${avatar(ct.nome, c?.cor || corDoNome(ct.nome))}
+      return `<div class="item">${tileCor(iconeDe(ct.nome, c?.nome), c?.cor || corDoNome(ct.nome))}
         <div class="info" data-acao="editarConta" data-id="${ct.id}"><div class="nome">${esc(ct.nome)}</div>
-          <small>${status}</small><small>${tipo}${c ? ' · ' + esc(c.nome) : ''}</small></div>${direita}</div>`;
-    }).join('') || `<p class="vazio">${filtroContas === 'todas' ? 'Nenhuma conta cadastrada.<br>Toque em <b>+ Conta</b>.' : 'Nenhuma conta neste filtro.'}</p>`);
+          <small>${status}</small><small>${tipo}${c ? ' · ' + esc(c.nome) : ''}</small>${x.cs.length && !x.implicito ? barraPrazo(x.venc, x.pago) : ''}</div>${direita}</div>`;
+    }).join('') || `<p class="vazio">${filtroContas === 'todas' ? 'Nenhuma conta cadastrada ainda.<button class="cta" data-acao="novaConta">Cadastrar a primeira conta</button>' : 'Nenhuma conta neste filtro.'}</p>`);
+}
+
+// Barrinha que enche conforme o vencimento chega (30 dias antes → cheia no dia)
+function barraPrazo(venc, pago) {
+  const d = Math.round((venc - hoje) / 864e5), p = pago ? 100 : Math.max(6, Math.min(100, (30 - d) / 30 * 100));
+  const cor = pago ? 'var(--ok)' : d <= 3 ? 'var(--err)' : d <= 10 ? 'var(--warn)' : 'var(--ok)';
+  return `<div class="prazo"><i style="width:${p}%;background:${cor}"></i></div>`;
 }
 
 // ---------- TELA: GASTOS ----------
@@ -1423,7 +1585,7 @@ function itemGasto(g) {
   const c = porId(D.categorias)[g.categoria_id], k = porId(D.cartoes)[g.cartao_id], ct = porId(D.contas)[g.conta_id];
   const sub = [dataCurta(g.data), c && esc(c.nome), k ? esc(k.nome) : FORMAS[g.forma_pagamento], g.parcelas > 1 && `${g.parcela}/${g.parcelas}`,
     ct && svg('link') + esc(ct.nome), partesDivididas()[g.compra_id || g.id] && svg('dividir') + 'dividido'];
-  return `<div class="item">${avatar(c?.nome || g.descricao, c?.cor || '#6b7280')}
+  return `<div class="item">${tileCor(iconeDe(g.descricao, c?.nome), c?.cor || '#6b7280')}
     <div class="info" data-acao="editarGasto" data-id="${g.id}"><div class="nome">${esc(g.descricao)}</div><small>${sub.filter(Boolean).join(' · ')}</small></div>
     <div class="valor">${brl(g.valor)}</div></div>`;
 }
@@ -1443,7 +1605,7 @@ function telaGastos() {
   return '<p class="nota explica">' + svg('gasto') + 'Tudo o que você comprou, à vista ou parcelado. Compras no crédito entram sozinhas na fatura do cartão.</p>'
     + cards([['Gasto no mês', brl(soma(lanc))], ['Lançamentos', lanc.length], ['Maior categoria', maior ? esc(cat[maior[0]]?.nome || 'Sem categoria') : '—']])
     + `<div class="painel"><h2>Por categoria <small>contas + gastos</small><button class="texto" data-acao="categorias">Gerenciar</button></h2>${orc || '<p class="nota" style="margin:0">Nada lançado neste mês.</p>'}</div>`
-    + (lanc.map(itemGasto).join('') || '<p class="vazio">Nenhum gasto neste mês.<br>Toque em <b>+ Gasto</b>.</p>');
+    + (lanc.map(itemGasto).join('') || '<p class="vazio">Nenhum gasto neste mês.<button class="cta" data-acao="novoGasto">Lançar um gasto</button></p>');
 }
 
 // ---------- TELA: CARTÕES (carteira) ----------
@@ -1483,7 +1645,7 @@ function painelFatura(f) {
   return `<p class="nota ${st}" style="text-align:center">${txt} · toque no cartão para ver os detalhes</p>
     <div class="acoes">${pagar}<button class="sec" data-acao="detalheCartao" data-id="${k.id}">Faturas</button><button class="sec" data-acao="editarCartao" data-id="${k.id}">Editar</button></div>
     <div class="painel"><h2>${qtd ? `${qtd} ${qtd > 1 ? 'itens' : 'item'} nesta fatura` : 'Nenhuma compra nesta fatura'}</h2>
-      ${f.contas.map(x => `<div class="item">${avatar(x.ct.nome, corDoNome(x.ct.nome))}<div class="info" data-acao="editarConta" data-id="${x.ct.id}">
+      ${f.contas.map(x => `<div class="item">${tileCor(iconeDe(x.ct.nome), corDoNome(x.ct.nome))}<div class="info" data-acao="editarConta" data-id="${x.ct.id}">
         <div class="nome">${esc(x.ct.nome)}</div><small>Conta · ${x.ct.tipo === 'temporaria' ? `${x.cs[0].n}/${x.ct.parcelas}` : FREQ[x.ct.frequencia]}</small></div><div class="valor">${brl(x.valor)}</div></div>`).join('')}
       ${f.gastos.map(itemGasto).join('')}</div>`;
 }
@@ -1491,7 +1653,7 @@ function painelFatura(f) {
 function telaCartoes() {
   const fats = faturasDoMes(), tot = soma(fats), pago = soma(fats.filter(f => f.pago));
   const topo = cards([['Faturas do mês', brl(tot)], ['Pago', brl(pago), 'pago'], ['Falta', brl(tot - pago), 'pendente']]);
-  if (!fats.length) return topo + '<p class="vazio">Nenhum cartão cadastrado.<br>Toque em <b>+ Cartão</b>.</p>';
+  if (!fats.length) return topo + '<p class="vazio">Nenhum cartão cadastrado.<button class="cta" data-acao="novoCartao">Cadastrar um cartão</button></p>';
   const aberto = fats.find(f => f.k.id === cartaoAberto) || (fats.length === 1 ? fats[0] : null), outros = fats.filter(f => f !== aberto);
   if (!aberto) return topo + `<p class="nota" style="text-align:center">Toque em um cartão para abrir a fatura</p>
     <div class="carteira pilha">${fats.map(f => cartaoVisual(f, false)).join('')}</div>`;
@@ -1656,11 +1818,12 @@ $('conteudo').onclick = e => {
   const el = e.target.closest('[data-acao]');
   if (el && !el.disabled) ACOES[el.dataset.acao](el.dataset.id);
 };
+ACOES.irHoje = () => { trans = Math.sign((hoje.getFullYear() - ano) * 12 + hoje.getMonth() - mes); ano = hoje.getFullYear(); mes = hoje.getMonth(); carregar(); };
 
 // ---------- FORMULÁRIOS: base ----------
 function chips(el, itens, sel) {
   el.innerHTML = itens.map(([v, txt, cor]) =>
-    `<button type="button" data-v="${v}" class="${v === sel ? 'sel' : ''}" ${txt ? '' : `style="background:${esc(cor)}" aria-label="cor"`}>${cor && txt ? `<span class="bolinha" style="background:${esc(cor)}"></span>` : ''}${esc(txt)}</button>`
+    `<button type="button" data-v="${v}" class="${v === sel ? 'sel' : ''}" ${txt ? '' : `style="background:${esc(cor)}" aria-label="cor"`}>${'icones' in el.dataset ? svg(v) : ''}${cor && txt ? `<span class="bolinha" style="background:${esc(cor)}"></span>` : ''}${esc(txt)}</button>`
   ).join('');
 }
 const aoTocar = (el, fn) => el.onclick = e => { const b = e.target.closest('button'); if (b) fn(b.dataset.v); };
@@ -2033,7 +2196,7 @@ let edCat = null, corCat = CORES[0], aoCriarCat = null;
 aoTocar($('tCores'), v => { corCat = v; chips($('tCores'), CORES.map(c => [c, '', c]), corCat); });
 
 function desenharListaCats() {
-  $('tLista').innerHTML = D.categorias.map(c => `<div class="item" data-cat="${c.id}" style="cursor:pointer">${avatar(c.nome, c.cor)}
+  $('tLista').innerHTML = D.categorias.map(c => `<div class="item" data-cat="${c.id}" style="cursor:pointer">${tileCor(iconeDe(c.nome), c.cor)}
     <div class="info"><div class="nome">${esc(c.nome)}</div><small>${c.orcamento ? 'Limite ' + brl(c.orcamento) + '/mês' : 'Sem limite'}</small></div>
     <button class="lixo" data-lixo aria-label="Excluir ${esc(c.nome)}"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join('');
 }
@@ -2249,20 +2412,21 @@ $('ant').onclick = () => mudarMes(-1);
 $('prox').onclick = () => mudarMes(1);
 
 // ---------- TEMA CLARO / ESCURO ----------
-const TEMAS = { auto: 'Automático (igual ao aparelho)', claro: 'Claro', escuro: 'Escuro' };
+const TEMAS = { auto: 'Automático (igual ao aparelho)', claro: 'Claro (aurora)', escuro: 'Escuro (meia-noite)', oled: 'Escuro OLED (preto puro)' };
 const claroNoAparelho = matchMedia('(prefers-color-scheme: light)');
 const temaEscolhido = () => localStorage.getItem('tema') || 'auto';
 const temaResolvido = () => temaEscolhido() === 'auto' ? (claroNoAparelho.matches ? 'claro' : 'escuro') : temaEscolhido();
 function aplicarTema() {
   const t = temaResolvido();
   document.documentElement.dataset.tema = t;
-  document.querySelector('meta[name=theme-color]').content = t === 'claro' ? '#eef0fb' : '#080a18';
+  document.querySelector('meta[name=theme-color]').content = { claro: '#eef0fb', oled: '#000000' }[t] || '#080a18';
   if (aba === 'perfil' && D.carregado) desenhar();
 }
 // Novo tema "abre" em círculo a partir do toque
 function mudarTema(t, x = innerWidth / 2, y = innerHeight / 2) {
   const antes = temaResolvido();
   localStorage.setItem('tema', t);
+  if (t === 'escuro' || t === 'oled') localStorage.setItem('temaEscuro', t);
   if (temaResolvido() === antes || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return aplicarTema();
   const raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   document.startViewTransition(aplicarTema).ready.then(() => document.documentElement.animate(
@@ -2271,7 +2435,7 @@ function mudarTema(t, x = innerWidth / 2, y = innerHeight / 2) {
 }
 aplicarTema();
 claroNoAparelho.addEventListener('change', aplicarTema);
-$('temaBtn').onclick = e => { const r = $('temaBtn').getBoundingClientRect(); mudarTema(temaResolvido() === 'claro' ? 'escuro' : 'claro', r.left + r.width / 2, r.top + r.height / 2); };
+$('temaBtn').onclick = e => { const r = $('temaBtn').getBoundingClientRect(); mudarTema(temaResolvido() === 'claro' ? localStorage.getItem('temaEscuro') || 'escuro' : 'claro', r.left + r.width / 2, r.top + r.height / 2); };
 
 // ---------- CALENDÁRIO PRÓPRIO (no lugar do seletor do sistema) ----------
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -2361,18 +2525,6 @@ $('calCorpo').addEventListener('touchend', e => {
 
 // ---------- EFEITOS ----------
 const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Onda de luz no ponto do toque em qualquer botão
-document.addEventListener('pointerdown', e => {
-  const b = e.target.closest('button');
-  if (!b || b.disabled || b.id === 'novo' || semMovimento()) return;
-  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2, o = document.createElement('span');
-  if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
-  b.style.overflow = 'hidden';
-  o.className = 'onda';
-  o.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
-  b.append(o);
-  setTimeout(() => o.remove(), 650);
-});
 // No PC, o cartão do Início inclina levemente seguindo o mouse
 $('conteudo').addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse' || semMovimento()) return;
@@ -2384,6 +2536,110 @@ $('conteudo').addEventListener('pointermove', e => {
   h.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 6 + 'deg');
 });
 $('conteudo').addEventListener('pointerleave', () => document.querySelectorAll('.hero').forEach(x => x.style.cssText = ''));
+// Vibração curtinha no Android ao tocar botões (iPhone não permite)
+document.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && e.target.closest('button:not(:disabled)')) navigator.vibrate?.(8); }, { passive: true });
+
+// ---------- MÊS E ANO CLICÁVEIS NO TOPO ----------
+let popMes = null, baseAno = 0;
+function desenharPop() {
+  const p = $('mesPop');
+  p.classList.toggle('hidden', !popMes);
+  $('mesBtn').classList.toggle('on', popMes === 'm');
+  $('anoBtn').classList.toggle('on', popMes === 'a');
+  if (!popMes) return;
+  const ha = hoje.getFullYear(), hm = hoje.getMonth();
+  p.innerHTML = popMes === 'm'
+    ? `<div class="pop-topo"><button class="cal-seta" data-ano="-1" aria-label="Ano anterior">${svg('esq')}</button><b>${ano}</b><button class="cal-seta" data-ano="1" aria-label="Próximo ano">${svg('dir')}</button></div>
+       <div class="pop-grade">${Array.from({ length: 12 }, (_, i) => `<button data-m="${i}" class="${i === mes ? 'sel' : ano === ha && i === hm ? 'hoje' : ''}">${mesMinusc(new Date(ano, i), { month: 'short' })}</button>`).join('')}</div>`
+    : `<div class="pop-topo"><button class="cal-seta" data-pag="-1" aria-label="Anos anteriores">${svg('esq')}</button><b>${baseAno} – ${baseAno + 11}</b><button class="cal-seta" data-pag="1" aria-label="Próximos anos">${svg('dir')}</button></div>
+       <div class="pop-grade">${Array.from({ length: 12 }, (_, i) => baseAno + i).map(y => `<button data-a="${y}" class="${y === ano ? 'sel' : y === ha ? 'hoje' : ''}">${y}</button>`).join('')}</div>`;
+  p.classList.remove('pop-anim'); void p.offsetWidth; p.classList.add('pop-anim');
+}
+const irPeriodo = (a, m) => { trans = Math.sign((a - ano) * 12 + m - mes); ano = a; mes = m; carregar(); };
+$('mesBtn').onclick = () => { popMes = popMes === 'm' ? null : 'm'; desenharPop(); };
+$('anoBtn').onclick = () => { popMes = popMes === 'a' ? null : 'a'; baseAno = ano - 6; desenharPop(); };
+$('mesPop').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.pag) baseAno += 12 * b.dataset.pag;
+  else if (b.dataset.ano) irPeriodo(ano + +b.dataset.ano, mes);
+  else if (b.dataset.a) { irPeriodo(+b.dataset.a, mes); popMes = 'm'; }
+  else if (b.dataset.m) { irPeriodo(ano, +b.dataset.m); popMes = null; }
+  desenharPop();
+};
+document.addEventListener('click', e => { if (popMes && e.target.isConnected && !e.target.closest('#mesPop,#mesBtn,#anoBtn')) { popMes = null; desenharPop(); } });
+
+// ---------- MENUS: fecham ao clicar fora e, no celular, arrastando para baixo ----------
+const foraDe = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+function fecharSuave(d) {
+  if (d.classList.contains('fechando')) return;
+  d.classList.add('fechando');
+  setTimeout(() => { d.classList.remove('fechando'); d.close(); }, 190);
+}
+document.querySelectorAll('dialog:not(#toast)').forEach(d => {
+  let fora = false, y0 = null, dy = 0;
+  d.addEventListener('pointerdown', e => fora = e.target === d && foraDe(e, d));
+  d.addEventListener('click', e => { if (fora && e.target === d && foraDe(e, d)) fecharSuave(d); fora = false; });
+  d.addEventListener('touchstart', e => {
+    if (innerWidth > 599 || d.scrollTop > 0 || e.touches[0].clientY - d.getBoundingClientRect().top > 56) return;
+    y0 = e.touches[0].clientY; dy = 0; d.style.transition = 'none';
+  }, { passive: true });
+  d.addEventListener('touchmove', e => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); d.style.transform = `translateY(${dy}px)`; }, { passive: true });
+  d.addEventListener('touchend', () => {
+    if (y0 === null) return;
+    y0 = null; d.style.transition = 'transform .25s cubic-bezier(.2,.8,.3,1)';
+    if (dy > 90) { d.style.transform = 'translateY(105%)'; setTimeout(() => { d.close(); d.style.transform = d.style.transition = ''; }, 240); }
+    else { d.style.transform = ''; setTimeout(() => d.style.transition = '', 260); }
+  });
+});
+
+// ---------- CABEÇALHO DE VIDRO AO ROLAR ----------
+addEventListener('scroll', () => document.querySelector('#app header').classList.toggle('rolado', scrollY > 8), { passive: true });
+
+// ---------- DESTAQUE QUE DESLIZA NAS OPÇÕES (Pix, Crédito...) ----------
+const moverSeg = el => { const b = el.querySelector('.sel'); el.style.setProperty('--iw', b ? b.offsetWidth + 'px' : '0px'); if (b) el.style.setProperty('--ix', b.offsetLeft + 'px'); };
+document.querySelectorAll('.chips.seg').forEach(el => {
+  new MutationObserver(() => moverSeg(el)).observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+  new ResizeObserver(() => moverSeg(el)).observe(el);
+});
+document.fonts.ready.then(() => document.querySelectorAll('.chips.seg').forEach(moverSeg));
+
+// ---------- LISTAS PRÓPRIAS (parcelas e conta) no lugar da lista do sistema ----------
+const valorSelect = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+let listaSel = null;
+document.querySelectorAll('select').forEach(sel => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'campo-select';
+  sel.after(b); sel.classList.add('data-oculta'); sel.tabIndex = -1;
+  const rotular = () => { const o = sel.options[sel.selectedIndex]; b.innerHTML = `<span>${esc(o?.text || 'Escolher')}</span>${svg('baixo')}`; b.disabled = sel.disabled; };
+  Object.defineProperty(sel, 'value', { get() { return valorSelect.get.call(this); }, set(v) { valorSelect.set.call(this, v); rotular(); } });
+  new MutationObserver(rotular).observe(sel, { childList: true, attributes: true, attributeFilter: ['disabled'] });
+  sel.addEventListener('change', rotular);
+  rotular();
+  b.onclick = () => abrirLista(sel);
+});
+function abrirLista(sel) {
+  listaSel = sel;
+  const parc = sel.id === 'gParcelas', v = parc ? num($('gValor').value) || 0 : 0;
+  $('lTitulo').textContent = sel.dataset.titulo || 'Escolha uma opção';
+  $('lOpcoes').className = parc ? 'lista-opcoes grade4' : 'lista-opcoes';
+  $('lOpcoes').innerHTML = [...sel.options].map(o => {
+    const n = Number(o.value), extra = parc && v ? (valorEh === 'parcela' ? 'total ' + brl(v * n) : brl(v / n)) : '';
+    return `<button type="button" data-v="${esc(o.value)}" class="${o.value === sel.value ? 'sel' : ''}"><b>${esc(o.text)}</b>${extra ? `<small>${extra}</small>` : ''}</button>`;
+  }).join('');
+  $('dlgLista').showModal();
+  $('lOpcoes').querySelector('.sel')?.scrollIntoView({ block: 'center' });
+}
+$('lOpcoes').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  listaSel.value = b.dataset.v;
+  listaSel.dispatchEvent(new Event('input', { bubbles: true }));
+  listaSel.dispatchEvent(new Event('change', { bubbles: true }));
+  $('lOpcoes').querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
+  b.classList.add('sel', 'pop');
+  setTimeout(() => fecharSuave($('dlgLista')), 160);
+};
 </script>
 </body>
 </html>
