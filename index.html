@@ -34,7 +34,7 @@ button.texto{background:none;color:var(--pri);padding:4px 0;font-size:14px}
 #app{max-width:600px;margin:0 auto}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 header button{background:none;padding:8px 14px;font-size:22px;color:var(--txt)}
-header.sem-mes button{visibility:hidden}
+header::before{content:'';width:38px;flex-shrink:0}
 #mes{font-size:18px;font-weight:600}
 .resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
 .resumo div{background:var(--card);border-radius:12px;padding:12px;min-width:0}
@@ -98,7 +98,6 @@ summary{color:var(--muted);font-size:13px;cursor:pointer;margin-bottom:8px}
 .nav button{flex:1;max-width:120px;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;padding:6px 2px}
 .nav button.ativa{color:var(--pri)}
 .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#sair{display:block;background:none;color:var(--muted);font-size:14px;margin:8px auto 0}
 dialog{background:var(--card);color:var(--txt);border:0;border-radius:16px;padding:20px;width:calc(100% - 32px);max-width:420px;margin:auto;max-height:90dvh}
 dialog::backdrop{background:#000a}
 #dlgPergunta{max-width:360px}
@@ -106,24 +105,77 @@ dialog::backdrop{background:#000a}
 .del{background:none;color:var(--err);margin-top:8px}
 #toast{inset:auto;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);margin:0;border:0;background:#2c313a;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:90vw;box-shadow:0 4px 16px #0008}
 #toast.erro{background:#7a2626}
+header .mesnav{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
+header .mesnav button{padding:8px 12px}
+#tituloAba{flex:1;text-align:center;font-size:18px;font-weight:600}
+#perfilBtn{width:38px;height:38px;border-radius:50%;padding:0;background:var(--pri);font-size:16px;font-weight:700;flex-shrink:0}
+.marca{text-align:center;margin-bottom:20px}
+.marca div{width:56px;height:56px;border-radius:16px;background:var(--pri);display:grid;place-items:center;font-size:28px;font-weight:800;margin:0 auto 10px}
+.alternar{display:block;margin:14px auto 0;background:none;color:var(--pri);font-size:14px;font-weight:500;padding:6px}
+.carteira{position:relative;margin:0 auto 16px;max-width:380px;perspective:1200px}
+.cc{position:relative;height:220px;border-radius:18px;cursor:pointer;transition:transform .45s,margin .3s;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.pilha .cc+.cc{margin-top:-158px}
+.pilha .cc:hover{transform:translateY(-6px)}
+.cc.virado{transform:rotateY(180deg)}
+.cc .lado{position:absolute;inset:0;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 -2px 14px #0007,inset 0 1px 0 #ffffff30;overflow:hidden}
+.cc .lado::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0,#ffffff26,transparent 60%);pointer-events:none}
+.cc .verso{transform:rotateY(180deg);justify-content:flex-start;gap:6px}
+.cc-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;height:24px}
+.cc-banco{font-size:19px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-chip{width:44px;height:33px;border-radius:7px;background:linear-gradient(135deg,#f2d27a,#b8913a);position:relative;opacity:.95}
+.cc-chip::before{content:'';position:absolute;inset:8px 0;border-top:1px solid #0004;border-bottom:1px solid #0004}
+.cc-chip::after{content:'';position:absolute;inset:0 15px;border-left:1px solid #0004;border-right:1px solid #0004}
+.cc-baixo{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.cc-baixo small,.cc-linha small{opacity:.8;font-size:12px;display:block}
+.cc-valor{font-size:22px;font-weight:800;white-space:nowrap}
+.cc-linha{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;border-bottom:1px solid #ffffff22}
+.cc-status{font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px;background:#0000004d;white-space:nowrap}
+.cc-status.vencido{background:#ff6b6b;color:#fff}.cc-status.proximo{background:#f5a524;color:#111}.cc-status.pago{background:#3ecf8e;color:#0b2a1c}
+.cc-trilho{height:6px;border-radius:3px;background:#0000004d;overflow:hidden;margin-top:4px}
+.cc-trilho div{height:100%;background:currentColor}
+.acoes{display:flex;gap:8px;margin:12px 0}
+.acoes button{flex:1;padding:12px 8px;font-size:14px}
+.subir{animation:subir .35s ease}
+@keyframes subir{from{transform:translateY(40px);opacity:.4}}
+.passos{counter-reset:p;margin:0;padding:0;list-style:none}
+.passos li{counter-increment:p;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);padding:6px 0}
+.passos li::before{content:counter(p);width:22px;height:22px;border-radius:50%;background:var(--pri);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.perfil-topo{text-align:center;margin:8px 0 20px}
+.perfil-topo .av{width:72px;height:72px;border-radius:50%;font-size:30px;margin:0 auto 10px}
+.perfil-topo small{color:var(--muted)}
+.campo{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}
+.campo:last-child{border:0}
+.campo span{color:var(--muted)}
+.campo b .vencido{color:var(--err)}
+.campo b{font-weight:500;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dica{font-size:14px;padding:8px 0;border-top:1px solid var(--line)}
+.dica:first-of-type{border:0}
 </style>
 </head>
 <body>
 <div id="login" class="hidden">
-  <h1>Entrar</h1>
+  <div class="marca"><div>$</div><h1 id="lTitulo" style="margin:0">Entrar</h1></div>
   <form id="formLogin">
+    <input id="lNome" placeholder="Seu nome" maxlength="60" autocomplete="name">
     <input id="email" type="email" placeholder="Email" autocomplete="email" required>
     <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
+    <input id="lSenha2" type="password" placeholder="Repita a senha" autocomplete="new-password">
     <button id="btnLogin" class="full">Entrar</button>
     <p id="msgLogin" class="msg"></p>
   </form>
+  <button type="button" id="lEsqueci" class="alternar">Esqueci minha senha</button>
+  <button type="button" id="lAlternar" class="alternar">Não tem conta? <b>Criar conta</b></button>
 </div>
 
 <main id="app" class="hidden">
   <header>
-    <button id="ant" aria-label="Mês anterior">‹</button>
-    <span id="mes"></span>
-    <button id="prox" aria-label="Próximo mês">›</button>
+    <div class="mesnav">
+      <button id="ant" aria-label="Mês anterior">‹</button>
+      <span id="mes"></span>
+      <button id="prox" aria-label="Próximo mês">›</button>
+    </div>
+    <span id="tituloAba" class="hidden"></span>
+    <button id="perfilBtn" aria-label="Perfil"></button>
   </header>
   <div id="conteudo"></div>
   <button id="novo"></button>
@@ -132,7 +184,7 @@ dialog::backdrop{background:#000a}
     <button data-aba="contas"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Contas</button>
     <button data-aba="gastos"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Gastos</button>
     <button data-aba="cartoes"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Cartões</button>
-    <button data-aba="amigos"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Amigos</button>
+    <button data-aba="amigos"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Divisões</button>
   </nav>
 </main>
 
@@ -198,7 +250,7 @@ dialog::backdrop{background:#000a}
     <p class="rotulo">Relacionar a uma conta (opcional)</p>
     <select id="gConta"></select>
     <div id="gDivBloco">
-      <div class="chips"><button type="button" id="gDividir">👥 Dividir com amigos</button></div>
+      <div class="chips"><button type="button" id="gDividir">👥 Dividir com alguém</button></div>
       <div id="gDivisao" class="hidden">
         <p class="rotulo">Com quem?</p>
         <div class="chips" id="gPessoas"></div>
@@ -221,14 +273,19 @@ dialog::backdrop{background:#000a}
 <dialog id="dlgCartao">
   <form id="formCartao">
     <h1 id="kTitulo">Novo cartão</h1>
-    <input id="kNome" placeholder="Nome (ex.: Nubank)" maxlength="40" required>
+    <p class="rotulo">Banco</p>
+    <div class="chips" id="kBancos"></div>
+    <input id="kNome" placeholder="Apelido (ex.: Nubank, Itaú Platinum)" maxlength="40" required>
     <div class="linha">
       <input id="kFecha" type="number" placeholder="Dia fechamento" min="1" max="31" inputmode="numeric" required>
       <input id="kVence" type="number" placeholder="Dia vencimento" min="1" max="31" inputmode="numeric" required>
     </div>
+    <input id="kLimite" placeholder="Limite (opcional)" inputmode="decimal">
     <p class="nota">Só isso. O app nunca pede número, CVV nem senha do cartão.</p>
-    <p class="rotulo">Cor</p>
-    <div class="chips cores" id="kCores"></div>
+    <div id="kCorBloco">
+      <p class="rotulo">Cor</p>
+      <div class="chips cores" id="kCores"></div>
+    </div>
     <div class="linha">
       <button type="button" class="sec fechar">Cancelar</button>
       <button id="kSalvar">Salvar</button>
@@ -289,6 +346,43 @@ dialog::backdrop{background:#000a}
   </form>
 </dialog>
 
+<dialog id="dlgPerfil">
+  <form id="formPerfil">
+    <h1>Seus dados</h1>
+    <p class="rotulo">Nome</p>
+    <input id="fNome" maxlength="60" placeholder="Como quer ser chamado">
+    <p class="rotulo">Data de nascimento</p>
+    <input id="fNasc" type="date" min="1900-01-01">
+    <p class="rotulo">Salário líquido por mês</p>
+    <input id="fSalario" placeholder="R$ 0,00" inputmode="decimal">
+    <p class="rotulo">Dia em que recebe</p>
+    <input id="fDia" type="number" min="1" max="31" inputmode="numeric" placeholder="Ex.: 5">
+    <p class="rotulo">Chave Pix (vai junto nas cobranças)</p>
+    <input id="fPix" maxlength="100" placeholder="Email, celular, CPF ou aleatória">
+    <p class="nota">Com o salário, o Resumo mostra quanto dele vai para cada tipo de gasto e quanto sobra.</p>
+    <div class="linha">
+      <button type="button" class="sec fechar">Cancelar</button>
+      <button id="fSalvar">Salvar</button>
+    </div>
+    <p id="msgPerfil" class="msg"></p>
+  </form>
+</dialog>
+
+<dialog id="dlgSenha">
+  <form id="formSenha">
+    <h1 id="sTitulo">Trocar senha</h1>
+    <input id="sAtual" type="password" placeholder="Senha atual" autocomplete="current-password">
+    <input id="sNova" type="password" placeholder="Nova senha (mínimo 8)" autocomplete="new-password" required>
+    <input id="sNova2" type="password" placeholder="Repita a nova senha" autocomplete="new-password" required>
+    <div class="linha">
+      <button type="button" class="sec fechar">Cancelar</button>
+      <button id="sSalvar">Salvar</button>
+    </div>
+    <button type="button" id="sEsqueci" class="alternar">Não sei minha senha atual</button>
+    <p id="msgSenha" class="msg"></p>
+  </form>
+</dialog>
+
 <div id="toast" popover="manual"></div>
 
 <script>
@@ -304,8 +398,8 @@ const brl = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency
 const brlCurto = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', notation: 'compact', maximumFractionDigits: 1 });
 const curto = v => Number(v).toLocaleString('pt-BR', { notation: 'compact', maximumFractionDigits: 1 });
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-// Aceita "1.234,56", "99,90", "99.90" e "R$ 10"
-const num = s => { s = String(s).replace(/[R$\s]/g, ''); return Number(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s); };
+// Aceita "1.234,56", "99,90", "99.90", "3.000" e "R$ 10"
+const num = s => { s = String(s).replace(/[R$\s]/g, ''); return Number(s.includes(',') || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, '').replace(',', '.') : s); };
 const virgula = v => Number(v).toFixed(2).replace('.', ',');
 const isoLocal = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const parseData = s => new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
@@ -323,6 +417,23 @@ const FORMAS = { pix: 'Pix', credito: 'Crédito', debito: 'Débito', dinheiro: '
 const TIPOS = { recorrente: 'Recorrente', temporaria: 'Temporária', unica: 'Única' };
 const FREQ = { semanal: 'Semanal', mensal: 'Mensal', bimestral: 'Bimestral', trimestral: 'Trimestral', semestral: 'Semestral', anual: 'Anual' };
 const PASSO = { mensal: 1, bimestral: 2, trimestral: 3, semestral: 6, anual: 12 };
+// Cores aproximadas de cada banco: [nome, cor 1, cor 2, cor do texto]. Só visual, sem logos nem dados do cartão
+const BANCOS = {
+  nubank: ['Nubank', '#9b2ee6', '#4f0880'], itau: ['Itaú', '#ff8a00', '#cf4f00'], santander: ['Santander', '#ff2a2a', '#9e0000'],
+  bradesco: ['Bradesco', '#e3123f', '#6e0820'], bb: ['Banco do Brasil', '#fff35c', '#f2c500', '#0d3a8c'], caixa: ['Caixa', '#1a75c9', '#003b70'],
+  inter: ['Inter', '#ff8c3a', '#ff5a00'], c6: ['C6 Bank', '#3a3a3a', '#050505'], picpay: ['PicPay', '#2fd673', '#0e8a40'],
+  mercadopago: ['Mercado Pago', '#27c4f5', '#0072b8'], xp: ['XP', '#2b2b2b', '#000', '#f7d117'], btg: ['BTG Pactual', '#1c4a7a', '#0a1e36'],
+  neon: ['Neon', '#29f0ff', '#00a2c7', '#062b33'], pan: ['Pan', '#29b6f6', '#0060a8'], sicredi: ['Sicredi', '#5dbb2a', '#2c7a0e'],
+  sicoob: ['Sicoob', '#0f6a74', '#003641'], outro: ['Outro']
+};
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const detectarBanco = nome => Object.keys(BANCOS).find(b => b !== 'outro' && [b, semAcento(BANCOS[b][0])].some(x => semAcento(nome).includes(x))) || null;
+const bancoDe = k => BANCOS[k.banco] ? k.banco : detectarBanco(k.nome) || 'outro';
+function estiloCartao(k) {
+  const [, c1, c2, txt] = BANCOS[bancoDe(k)], cor = esc(k.cor);
+  return c1 ? `background:linear-gradient(135deg,${c1},${c2});color:${txt || '#fff'}`
+    : `background:${cor};background:linear-gradient(135deg,${cor},color-mix(in srgb,${cor} 45%,#000));color:#fff`;
+}
 const CATEGORIAS_PADRAO = [
   ['Mercado', '#3ecf8e'], ['Alimentação', '#f5a524'], ['Transporte', '#4f8cff'], ['Lazer', '#c084fc'],
   ['Casa', '#f472b6'], ['Saúde', '#ff6b6b'], ['Compras', '#22d3ee'], ['Assinaturas', '#8b5cf6'], ['Outros', '#9aa0a6']
@@ -341,13 +452,14 @@ if (!$('toast').showPopover) $('toast').style.display = 'none';
 const msgErro = e => toast('Erro: ' + e.message, true);
 
 // Pergunta dentro do app. Retorna true (sem campo), o texto digitado (com campo), 'extra' ou null (cancelou)
-function perguntar({ titulo, texto = '', campo = null, ok = 'Confirmar', perigo = false, extra = null }) {
+function perguntar({ titulo, texto = '', campo = null, ok = 'Confirmar', perigo = false, extra = null, teclado = 'decimal' }) {
   return new Promise(resolve => {
     const dlg = $('dlgPergunta');
     $('qTitulo').textContent = titulo;
     $('qTexto').textContent = texto;
     $('qCampo').classList.toggle('hidden', campo === null);
     $('qCampo').value = campo ?? '';
+    $('qCampo').inputMode = teclado;
     $('qOk').textContent = ok;
     $('qOk').className = perigo ? 'perigo' : '';
     $('qExtra').textContent = extra || '';
@@ -375,7 +487,7 @@ const hoje = new Date();
 hoje.setHours(0, 0, 0, 0);
 let ano = hoje.getFullYear(), mes = hoje.getMonth(), aba = 'resumo', filtroContas = 'todas';
 let D = { contas: [], pagamentos: [], lanc: [], cartoes: [], faturas: [], categorias: [], pessoas: [], receber: [] };
-let pix = '';
+let perfil = {}, usuario = null, cartaoAberto = null, virado = false, animar = false, modoLogin = 'entrar';
 const inicioMes = (d = 0) => isoLocal(new Date(ano, mes + d, 1));
 const ehMesAtual = () => ano === hoje.getFullYear() && mes === hoje.getMonth();
 const doMes = () => D.lanc.filter(l => l.mes_ref === inicioMes());
@@ -516,18 +628,77 @@ function calcularMes() {
 sb.auth.onAuthStateChange((evento, sessao) => {
   $('login').classList.toggle('hidden', !!sessao);
   $('app').classList.toggle('hidden', !sessao);
-  pix = sessao?.user?.user_metadata?.pix || '';
+  usuario = sessao?.user || null;
+  if (!sessao) { perfil = {}; aba = 'resumo'; cartaoAberto = null; modoLogin = 'entrar'; desenharLogin(); }
   // setTimeout evita travar o cliente ao chamar o Supabase dentro deste evento
   if (sessao && (evento === 'INITIAL_SESSION' || evento === 'SIGNED_IN')) setTimeout(carregar);
+  // Veio pelo link "esqueci minha senha" do email
+  if (evento === 'PASSWORD_RECOVERY') setTimeout(() => abrirSenha(true), 300);
 });
+
+const urlDoApp = () => location.origin + location.pathname;
+
+function desenharLogin() {
+  const criar = modoLogin === 'criar';
+  $('lTitulo').textContent = $('btnLogin').textContent = criar ? 'Criar conta' : 'Entrar';
+  ['lNome', 'lSenha2'].forEach(id => { $(id).classList.toggle('hidden', !criar); $(id).required = criar; });
+  $('senha').autocomplete = criar ? 'new-password' : 'current-password';
+  $('senha').placeholder = criar ? 'Senha (mínimo 8 caracteres)' : 'Senha';
+  $('lEsqueci').classList.toggle('hidden', criar);
+  $('lAlternar').innerHTML = criar ? 'Já tem conta? <b>Entrar</b>' : 'Não tem conta? <b>Criar conta</b>';
+  $('msgLogin').textContent = '';
+}
+desenharLogin();
+$('lAlternar').onclick = () => { modoLogin = modoLogin === 'criar' ? 'entrar' : 'criar'; desenharLogin(); };
+
+const ERROS_AUTH = {
+  signup_disabled: 'O cadastro está fechado no momento. Peça acesso a quem te convidou.',
+  user_already_exists: 'Esse email já tem conta. Toque em Entrar.',
+  email_exists: 'Esse email já tem conta. Toque em Entrar.',
+  weak_password: 'Senha fraca. Misture letras e números.',
+  email_not_confirmed: 'Confirme seu email pelo link que enviamos antes de entrar.',
+  email_address_not_authorized: 'O envio de emails ainda não está liberado no app. Fale com quem te convidou.',
+  over_email_send_rate_limit: 'Muitos emails enviados. Tente de novo em alguns minutos.',
+  over_request_rate_limit: 'Muitas tentativas. Espere alguns minutos.',
+  same_password: 'A nova senha precisa ser diferente da atual.'
+};
+const erroAuth = (e, padrao) => ERROS_AUTH[e.code] || padrao || 'Erro: ' + e.message;
 
 $('formLogin').onsubmit = async e => {
   e.preventDefault();
+  const email = $('email').value.trim(), senha = $('senha').value, m = $('msgLogin');
+  m.className = 'msg';
+  m.textContent = '';
+  if (modoLogin === 'criar') {
+    if (senha.length < 8) return m.textContent = 'A senha precisa ter pelo menos 8 caracteres.';
+    if (senha !== $('lSenha2').value) return m.textContent = 'As senhas não são iguais.';
+  }
   $('btnLogin').disabled = true;
-  $('msgLogin').textContent = '';
-  const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('senha').value });
-  if (error) $('msgLogin').textContent = 'Email ou senha inválidos.';
+  if (modoLogin === 'entrar') {
+    const { error } = await sb.auth.signInWithPassword({ email, password: senha });
+    if (error) m.textContent = erroAuth(error, error.code === 'email_not_confirmed' ? null : 'Email ou senha inválidos.');
+  } else {
+    const { data, error } = await sb.auth.signUp({ email, password: senha, options: { data: { nome: $('lNome').value.trim() }, emailRedirectTo: urlDoApp() } });
+    if (error) m.textContent = erroAuth(error);
+    else if (!data.session) {
+      modoLogin = 'entrar';
+      desenharLogin();
+      m.className = 'msg pago';
+      m.textContent = `Conta criada! Abra o link que enviamos para ${email} e depois entre aqui.`;
+    }
+  }
   $('btnLogin').disabled = false;
+};
+
+async function enviarRecuperacao(email) {
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: urlDoApp() });
+  if (error) { toast(erroAuth(error, 'Não foi possível enviar: ' + error.message), true); return false; }
+  toast('Link enviado para ' + email + '. Veja também o spam.');
+  return true;
+}
+$('lEsqueci').onclick = async () => {
+  const email = await perguntar({ titulo: 'Esqueci minha senha', texto: 'Digite o email da conta. Vamos mandar um link para você criar uma senha nova.', campo: $('email').value.trim(), ok: 'Enviar link', teclado: 'email' });
+  if (email?.trim()) enviarRecuperacao(email.trim());
 };
 
 // ---------- CARGA DE DADOS ----------
@@ -542,11 +713,18 @@ async function carregar() {
     sb.from('faturas_pagas').select('*').eq('competencia', ini),
     sb.from('categorias').select('*').order('nome'),
     sb.from('pessoas').select('*').order('nome'),
-    sb.from('a_receber').select('*').order('data', { ascending: false }).order('created_at', { ascending: false })
+    sb.from('a_receber').select('*').order('data', { ascending: false }).order('created_at', { ascending: false }),
+    sb.from('perfis').select('*').maybeSingle()
   ]);
   const falha = r.find(x => x.error);
   if (falha) return msgErro(falha.error);
-  [D.contas, D.pagamentos, D.lanc, D.cartoes, D.faturas, D.categorias, D.pessoas, D.receber] = r.map(x => x.data);
+  [D.contas, D.pagamentos, D.lanc, D.cartoes, D.faturas, D.categorias, D.pessoas, D.receber, perfil] = r.map(x => x.data);
+  if (!perfil) {
+    // Primeiro acesso: cria o perfil com o nome do cadastro e a chave Pix antiga, se houver
+    const meta = usuario?.user_metadata || {};
+    perfil = { user_id: usuario.id, nome: meta.nome || null, pix: meta.pix || null };
+    await sb.from('perfis').upsert(perfil);
+  }
   if (!D.categorias.length) {
     await sb.from('categorias').insert(CATEGORIAS_PADRAO.map(([nome, cor]) => ({ nome, cor })));
     D.categorias = (await sb.from('categorias').select('*').order('nome')).data || [];
@@ -555,11 +733,17 @@ async function carregar() {
 }
 
 function desenhar() {
-  $('mes').textContent = aba === 'amigos' ? 'Amigos e divisões' : nomeMes(new Date(ano, mes), { month: 'long', year: 'numeric' });
-  document.querySelector('header').classList.toggle('sem-mes', aba === 'amigos');
-  $('novo').textContent = { resumo: '+ Gasto', contas: '+ Conta', gastos: '+ Gasto', cartoes: '+ Cartão', amigos: '+ Pessoa' }[aba];
+  const titulo = { amigos: 'Divisões', perfil: 'Perfil' }[aba];
+  document.querySelector('.mesnav').classList.toggle('hidden', !!titulo);
+  $('tituloAba').classList.toggle('hidden', !titulo);
+  $('tituloAba').textContent = titulo || '';
+  $('mes').textContent = nomeMes(new Date(ano, mes), { month: 'long', year: 'numeric' });
+  $('perfilBtn').textContent = ((perfil.nome || usuario?.email || '?').trim()[0] || '?').toUpperCase();
+  $('novo').classList.toggle('hidden', aba === 'perfil');
+  $('novo').textContent = { resumo: '+ Gasto', contas: '+ Conta', gastos: '+ Gasto', cartoes: '+ Cartão', amigos: '+ Dividir gasto' }[aba] || '';
   document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('ativa', b.dataset.aba === aba));
-  $('conteudo').innerHTML = { resumo: telaResumo, contas: telaContas, gastos: telaGastos, cartoes: telaCartoes, amigos: telaAmigos }[aba]();
+  $('conteudo').innerHTML = { resumo: telaResumo, contas: telaContas, gastos: telaGastos, cartoes: telaCartoes, amigos: telaAmigos, perfil: telaPerfil }[aba]();
+  animar = false;
   if ($('dlgCategorias').open) desenharListaCats();
 }
 
@@ -613,6 +797,7 @@ function telaResumo() {
         return `<div class="item">${avatar(u.nome.replace('Fatura ', ''), u.cor)}<div class="info"><div class="nome">${esc(u.nome)} · ${brl(u.valor)}</div><small class="${st}">${txt}</small></div>
           <button data-acao="${u.acao}" data-id="${u.id}">Pagar</button></div>`;
       }).join('')}</div>` : '')
+    + painelSalario()
     + `<div class="painel"><h2>Contas fixas x gastos do dia a dia</h2>
         <div class="dupla"><div style="width:${totA ? atual.fixas / totA * 100 : 0}%;background:var(--pri)"></div><div style="flex:1;background:var(--warn)"></div></div>
         <div class="legenda-dupla"><span><i class="bolinha" style="background:var(--pri)"></i>Fixas ${brl(atual.fixas)}</span><span><i class="bolinha" style="background:var(--warn)"></i>Dia a dia ${brl(atual.variaveis)}</span></div>
@@ -626,8 +811,53 @@ function telaResumo() {
       </div>` : '<p class="nota">Nada lançado neste mês ainda.</p>'}</div>`
     + `<div class="painel"><h2>Próximos 6 meses</h2><div class="barras">${meses.map((m, i) =>
         `<div class="barra ${i ? '' : 'atual'}"><b>${curto(m.v)}</b><div style="height:${m.v / max * 100}%"></div>${m.nome}</div>`).join('')}</div>
-      <p class="nota" style="margin:12px 0 0">Em reais. Contas + parcelas e gastos já lançados.</p></div>`
-    + `<button id="sair" data-acao="sair">Sair da conta</button>`;
+      <p class="nota" style="margin:12px 0 0">Em reais. Contas + parcelas e gastos já lançados.</p></div>`;
+}
+
+// ---------- SALÁRIO: para onde vai cada real ----------
+const GRUPOS = [['servicos', 'Contas e assinaturas', '#4f8cff'], ['parcelas', 'Parcelamentos', '#c084fc'], ['unicas', 'Contas únicas', '#22d3ee'], ['diaadia', 'Gastos do dia a dia', '#f5a524']];
+
+function painelSalario() {
+  const sal = Number(perfil.salario) || 0;
+  if (!sal) return `<div class="painel link" data-acao="editarPerfil"><h2>Seu salário</h2>
+    <p class="nota" style="margin:0">Informe seu salário no Perfil para ver quanto dele vai para contas, parcelas e dia a dia, e quanto sobra. ›</p></div>`;
+  const div = partesDivididas(), g = { servicos: 0, parcelas: 0, unicas: 0, diaadia: 0 }, fins = [];
+  contasDoMes().forEach(x => {
+    if (!x.cs.length) return;
+    g[{ recorrente: 'servicos', temporaria: 'parcelas', unica: 'unicas' }[x.ct.tipo]] += x.valor;
+    if (x.ct.tipo === 'temporaria') { const u = ultima(x.ct); fins.push({ nome: x.ct.nome, fim: new Date(u.getFullYear(), u.getMonth(), 1), v: Number(x.ct.valor) }); }
+  });
+  doMes().forEach(l => {
+    g[l.parcelas > 1 ? 'parcelas' : 'diaadia'] += valorMeu(l, div);
+    if (l.parcelas > 1) fins.push({ nome: l.descricao, fim: new Date(ano, mes + l.parcelas - l.parcela, 1), v: valorMeu(l, div) });
+  });
+  const usado = Object.values(g).reduce((a, b) => a + b, 0), sobra = sal - usado, pct = v => Math.round(v / sal * 100);
+  const fatias = GRUPOS.filter(([k]) => g[k] > 0).sort((a, b) => g[b[0]] - g[a[0]]);
+  const fixas = g.servicos + g.parcelas + g.unicas, dicas = [];
+
+  if (fatias.length) dicas.push(`<b>${fatias[0][1]}</b> é o que mais pesa: ${pct(g[fatias[0][0]])}% do salário.`);
+  dicas.push(pct(fixas) <= 50 ? `✓ Contas fixas e parcelas usam ${pct(fixas)}% do salário (o recomendado é até 50%).`
+    : `⚠ Contas fixas e parcelas usam ${pct(fixas)}% do salário. O recomendado é até 50%.`);
+  dicas.push(sobra >= 0 ? `Sobram <b>${brl(sobra)}</b> (${pct(sobra)}%). ${pct(sobra) >= 20 ? '✓ Dá para guardar os 20% recomendados.' : `Guardar 20% seria ${brl(sal * 0.2)}.`}`
+    : `<span class="vencido">⚠ Os gastos passaram o salário em ${brl(-sobra)}.</span>`);
+  // Próximo parcelamento que termina e quanto libera por mês
+  const prox = fins.sort((a, b) => a.fim - b.fim)[0];
+  if (prox) {
+    const juntos = fins.filter(f => +f.fim === +prox.fim);
+    dicas.push(`Última parcela de ${juntos.map(f => esc(f.nome)).join(', ')} em ${mesMinusc(prox.fim, { month: 'long', year: 'numeric' })}: depois disso, ${brl(soma(juntos, 'v'))} por mês ficam livres.`);
+  }
+  if (perfil.dia_salario && ehMesAtual()) {
+    let pag = vencimento(perfil.dia_salario, hoje.getFullYear(), hoje.getMonth());
+    if (pag < hoje) pag = vencimento(perfil.dia_salario, hoje.getFullYear(), hoje.getMonth() + 1);
+    const dias = Math.round((pag - hoje) / 864e5);
+    const ate = [...contasDoMes().filter(x => x.cs.length && !x.k && !x.pago), ...faturasDoMes().filter(f => !f.pago && f.total > 0)].filter(x => x.venc < pag);
+    dicas.push(dias === 0 ? 'Hoje é dia de salário 🎉' : `Faltam ${dias} dia${dias > 1 ? 's' : ''} para o salário${ate.length ? `. Até lá: <b>${brl(soma(ate))}</b> em contas para pagar.` : ' e nada vence até lá.'}`);
+  }
+  return `<div class="painel"><h2>Seu salário <small>${brl(sal)}</small></h2>
+    <div class="dupla">${fatias.map(([k, , c]) => `<div style="width:${g[k] / Math.max(sal, usado) * 100}%;background:${c}"></div>`).join('')}</div>
+    ${fatias.map(([k, t, c]) => `<div class="orc-topo"><span><i class="bolinha" style="background:${c}"></i>${t}</span><span>${brl(g[k])} <small>${pct(g[k])}%</small></span></div>`).join('')}
+    <div class="orc-topo"><span><i class="bolinha" style="background:var(--line)"></i>${sobra >= 0 ? 'Sobra' : 'Falta'}</span><span class="${sobra >= 0 ? 'pago' : 'vencido'}">${brl(Math.abs(sobra))} <small>${pct(Math.abs(sobra))}%</small></span></div>
+    <div style="margin-top:10px">${dicas.map(d => `<p class="dica">${d}</p>`).join('')}</div></div>`;
 }
 
 // ---------- TELA: CONTAS ----------
@@ -692,51 +922,132 @@ function telaGastos() {
     + (lanc.map(itemGasto).join('') || '<p class="vazio">Nenhum gasto neste mês.<br>Toque em <b>+ Gasto</b>.</p>');
 }
 
-// ---------- TELA: CARTÕES ----------
-function telaCartoes() {
-  const fats = faturasDoMes(), tot = soma(fats), pago = soma(fats.filter(f => f.pago));
-  return cards([['Faturas do mês', brl(tot)], ['Pago', brl(pago), 'pago'], ['Falta', brl(tot - pago), 'pendente']])
-    + (fats.map(f => {
-      const [st, txt] = f.implicito ? ['pago', 'Paga antes do app'] : f.total > 0 || f.pago ? statusDe(f.venc, f.pago) : ['futuro', `Vence ${dataBR(f.venc)}`];
-      const qtd = f.gastos.length + f.contas.length;
-      return `<div class="painel cartao" style="border-color:${esc(f.k.cor)}">
-        <div class="item">${avatar(f.k.nome, f.k.cor)}
-          <div class="info" data-acao="detalheCartao" data-id="${f.k.id}"><div class="nome">${esc(f.k.nome)} ›</div><small class="${st}">${txt}</small></div>
-          <div class="valor">${brl(f.valor)}</div>${!f.implicito && (f.total > 0 || f.pago) ? botaoPagar('pagarFatura', f.k.id, f.pago, 'desfazerFatura') : ''}
-        </div>
-        ${qtd ? `<details><summary>${qtd} ${qtd > 1 ? 'itens' : 'item'} nesta fatura</summary>
-          ${f.contas.map(x => `<div class="item">${avatar(x.ct.nome, corDoNome(x.ct.nome))}<div class="info" data-acao="editarConta" data-id="${x.ct.id}">
-            <div class="nome">${esc(x.ct.nome)}</div><small>Conta · ${x.ct.tipo === 'temporaria' ? `${x.cs[0].n}/${x.ct.parcelas}` : FREQ[x.ct.frequencia]}</small></div><div class="valor">${brl(x.valor)}</div></div>`).join('')}
-          ${f.gastos.map(itemGasto).join('')}</details>` : ''}
-      </div>`;
-    }).join('') || '<p class="vazio">Nenhum cartão cadastrado.<br>Toque em <b>+ Cartão</b>.</p>');
+// ---------- TELA: CARTÕES (carteira) ----------
+function statusFatura(f) {
+  if (f.implicito) return ['pago', 'Paga antes do app', 'Paga'];
+  if (!(f.total > 0 || f.pago)) return ['futuro', `Vence ${dataBR(f.venc)}`, 'Sem compras'];
+  const [st, txt] = statusDe(f.venc, f.pago);
+  return [st, txt, { pago: 'Paga', vencido: 'Vencida', proximo: txt, futuro: 'Aberta' }[st]];
 }
 
-// ---------- TELA: AMIGOS ----------
+function cartaoVisual(f, aberto) {
+  const k = f.k, banco = bancoDe(k), titulo = banco === 'outro' ? k.nome : BANCOS[banco][0], [st, , curtoSt] = statusFatura(f);
+  return `<div class="cc ${aberto && virado ? 'virado' : ''} ${aberto && animar ? 'subir' : ''}" data-acao="${aberto ? 'virarCartao' : 'selecionarCartao'}" data-id="${k.id}">
+    <div class="lado" style="${estiloCartao(k)}">
+      <div class="cc-topo"><span class="cc-banco">${esc(titulo)}</span><span class="cc-status ${st}">${curtoSt}</span></div>
+      <div class="cc-chip"></div>
+      <div class="cc-baixo"><div><small>${titulo !== k.nome ? esc(k.nome) + ' · ' : ''}Fatura de ${mesMinusc(new Date(ano, mes), { month: 'long' })}</small>
+        <div class="cc-valor">${brl(f.valor)}</div></div><small>vence dia ${k.dia_vencimento}</small></div>
+    </div>
+    <div class="lado verso" style="${estiloCartao(k)}">
+      <div class="cc-topo"><span class="cc-banco">${esc(k.nome)}</span><small>toque para voltar</small></div>
+      <div class="cc-linha"><span>Fecha dia</span><b>${k.dia_fechamento}</b></div>
+      <div class="cc-linha"><span>Vence dia</span><b>${k.dia_vencimento}</b></div>
+      <div class="cc-linha"><span>Melhor dia para comprar</span><b>${k.dia_fechamento}</b></div>
+      ${k.limite ? `<div class="cc-linha"><span>Limite</span><b>${brl(k.limite)}</b></div>
+        <div class="cc-linha" style="border:0"><span>Disponível</span><b id="disp">…</b></div><div class="cc-trilho"><div id="dispBarra" style="width:0"></div></div>`
+        : '<small style="opacity:.8;margin-top:8px">Sem limite cadastrado. Toque em Editar para informar.</small>'}
+    </div>
+  </div>`;
+}
+
+function painelFatura(f) {
+  const k = f.k, [st, txt] = statusFatura(f), qtd = f.gastos.length + f.contas.length;
+  const pagar = f.implicito || !(f.total > 0 || f.pago) ? ''
+    : f.pago ? `<button class="sec" data-acao="desfazerFatura" data-id="${k.id}">✓ Paga · desfazer</button>`
+    : `<button data-acao="pagarFatura" data-id="${k.id}">Pagar ${brl(f.total)}</button>`;
+  return `<p class="nota ${st}" style="text-align:center">${txt} · toque no cartão para ver os detalhes</p>
+    <div class="acoes">${pagar}<button class="sec" data-acao="detalheCartao" data-id="${k.id}">Faturas</button><button class="sec" data-acao="editarCartao" data-id="${k.id}">Editar</button></div>
+    <div class="painel"><h2>${qtd ? `${qtd} ${qtd > 1 ? 'itens' : 'item'} nesta fatura` : 'Nenhuma compra nesta fatura'}</h2>
+      ${f.contas.map(x => `<div class="item">${avatar(x.ct.nome, corDoNome(x.ct.nome))}<div class="info" data-acao="editarConta" data-id="${x.ct.id}">
+        <div class="nome">${esc(x.ct.nome)}</div><small>Conta · ${x.ct.tipo === 'temporaria' ? `${x.cs[0].n}/${x.ct.parcelas}` : FREQ[x.ct.frequencia]}</small></div><div class="valor">${brl(x.valor)}</div></div>`).join('')}
+      ${f.gastos.map(itemGasto).join('')}</div>`;
+}
+
+function telaCartoes() {
+  const fats = faturasDoMes(), tot = soma(fats), pago = soma(fats.filter(f => f.pago));
+  const topo = cards([['Faturas do mês', brl(tot)], ['Pago', brl(pago), 'pago'], ['Falta', brl(tot - pago), 'pendente']]);
+  if (!fats.length) return topo + '<p class="vazio">Nenhum cartão cadastrado.<br>Toque em <b>+ Cartão</b>.</p>';
+  const aberto = fats.find(f => f.k.id === cartaoAberto) || (fats.length === 1 ? fats[0] : null), outros = fats.filter(f => f !== aberto);
+  if (!aberto) return topo + `<p class="nota" style="text-align:center">Toque em um cartão para abrir a fatura</p>
+    <div class="carteira pilha">${fats.map(f => cartaoVisual(f, false)).join('')}</div>`;
+  return topo + `<div class="carteira">${cartaoVisual(aberto, true)}</div>` + painelFatura(aberto)
+    + (outros.length ? `<h2>Outros cartões</h2><div class="carteira pilha">${outros.map(f => cartaoVisual(f, false)).join('')}</div>` : '');
+}
+
+// Limite disponível: compras ainda não pagas (de hoje em diante) + parcelas futuras das contas no cartão
+async function atualizarDisponivel(k) {
+  if (!k.limite || !$('disp')) return;
+  const desde = new Date(hoje.getFullYear(), hoje.getMonth() + (ehMesAtual() && D.faturas.some(f => f.cartao_id === k.id) ? 1 : 0), 1);
+  const { data, error } = await sb.from('lancamentos').select('valor').eq('cartao_id', k.id).gte('mes_ref', isoLocal(desde));
+  if (error || !$('disp')) return;
+  const contas = D.contas.filter(c => c.cartao_id === k.id).reduce((s, c) => {
+    let n = 0;
+    for (let i = 0; i < (c.tipo === 'recorrente' ? 1 : 121); i++) { const d = new Date(desde.getFullYear(), desde.getMonth() + i, 1); n += cobrancas(c, d.getFullYear(), d.getMonth()).length; }
+    return s + n * c.valor;
+  }, 0);
+  const usado = soma(data) + contas, disp = k.limite - usado;
+  $('disp').textContent = brl(disp);
+  $('dispBarra').style.width = Math.min(Math.max(usado / k.limite * 100, 0), 100) + '%';
+}
+
+// ---------- TELA: DIVISÕES ----------
 function telaAmigos() {
   const pend = D.receber.filter(r => !r.recebido_em), nomes = porId(D.pessoas), mesAtual = isoLocal(hoje).slice(0, 7);
   const grupos = D.pessoas.map(p => ({ p, itens: pend.filter(r => r.pessoa_id === p.id) }))
     .filter(x => x.itens.length).sort((a, b) => soma(b.itens) - soma(a.itens));
-  const semPend = D.pessoas.filter(p => !pend.some(r => r.pessoa_id === p.id));
   const recebidos = D.receber.filter(r => r.recebido_em).slice(0, 15);
   const pessoa = p => `${avatar(p.nome, corDoNome(p.nome))}<div class="info" data-acao="editarPessoa" data-id="${p.id}"><div class="nome">${esc(p.nome)}</div>`;
-  return cards([['A receber', brl(soma(pend)), 'pendente'], ['Pessoas', grupos.length], ['Recebido', brl(soma(D.receber.filter(r => r.recebido_em?.startsWith(mesAtual)))), 'pago']])
-    + `<div class="item"><div class="info" data-acao="pix"><div class="nome">Sua chave Pix</div><small>${pix ? esc(pix) : 'Toque para cadastrar (vai junto na cobrança)'}</small></div></div>`
+  const passos = `<ol class="passos">
+    <li><span>Pagou algo para mais de uma pessoa? Toque em <b>+ Dividir gasto</b>, ou em "Dividir com alguém" ao lançar um gasto.</span></li>
+    <li><span>Escolha quem participou. A parte de cada um fica aqui como valor que te devem.</span></li>
+    <li><span>Toque em <b>Cobrar</b> para mandar a lista no WhatsApp com seu Pix, e em <b>Recebi</b> quando a pessoa pagar.</span></li></ol>`;
+  return cards([['Te devem', brl(soma(pend)), 'pendente'], ['Pessoas devendo', grupos.length], ['Recebido no mês', brl(soma(D.receber.filter(r => r.recebido_em?.startsWith(mesAtual)))), 'pago']])
+    + (D.receber.length ? `<details class="painel"><summary>Como funciona</summary>${passos}</details>` : `<div class="painel"><h2>Como funciona</h2>${passos}</div>`)
+    + (pend.length && !perfil.pix ? '<div class="alerta aviso link" data-acao="editarPerfil">Cadastre sua chave Pix no Perfil para ela ir junto na cobrança ›</div>' : '')
+    + (grupos.length ? '<h2>Quem te deve</h2>' : D.receber.length ? '<p class="vazio">Ninguém te deve nada agora 🎉</p>' : '')
     + grupos.map(({ p, itens }) => `<div class="painel">
-        <div class="item" style="background:none;padding:0 0 8px">${pessoa(p)}<small>${itens.length} pendência${itens.length > 1 ? 's' : ''}</small></div>
+        <div class="item" style="background:none;padding:0 0 8px">${pessoa(p)}<small>${itens.length} ${itens.length > 1 ? 'valores' : 'valor'} em aberto</small></div>
           <div class="valor pendente">${brl(soma(itens))}</div></div>
         ${itens.map(r => `<div class="item">
           <div class="info" data-acao="editarReceber" data-id="${r.id}"><div class="nome">${esc(r.descricao)}</div><small>${dataCurta(r.data)}</small></div>
           <div class="valor">${brl(r.valor)}</div><button class="feito" data-acao="receber" data-id="${r.id}">Recebi</button></div>`).join('')}
         <div class="linha" style="margin-top:8px">
-          <button class="sec" data-acao="cobrar" data-id="${p.id}">Cobrar</button>
+          <button class="sec" data-acao="cobrar" data-id="${p.id}">Cobrar no WhatsApp</button>
           <button data-acao="receberTudo" data-id="${p.id}">Recebi tudo</button>
         </div></div>`).join('')
-    + (D.pessoas.length ? '' : '<p class="vazio">Nenhuma pessoa ainda.<br>Divida um gasto ou toque em <b>+ Pessoa</b>.</p>')
-    + (semPend.length ? `<div class="painel"><h2>Sem pendências</h2>${semPend.map(p => `<div class="item">${pessoa(p)}</div></div>`).join('')}</div>` : '')
+    + `<div class="painel"><h2>Pessoas <button class="texto" data-acao="novaPessoa">+ Adicionar</button></h2>
+        ${D.pessoas.map(p => `<div class="item">${pessoa(p)}<small>${p.telefone ? 'WhatsApp cadastrado' : 'Sem WhatsApp'}</small></div></div>`).join('')
+          || '<p class="nota" style="margin:0">Ninguém ainda. Dá para cadastrar aqui ou na hora de dividir.</p>'}</div>`
     + (recebidos.length ? `<details class="painel"><summary>Recebidos recentemente</summary>${recebidos.map(r => `<div class="item">
         <div class="info"><div class="nome">${esc(nomes[r.pessoa_id]?.nome || '')} · ${esc(r.descricao)}</div><small>Recebido em ${dataCurta(r.recebido_em)}</small></div>
         <div class="valor pago">${brl(r.valor)}</div><button class="feito" data-acao="desfazerReceber" data-id="${r.id}" aria-label="Desfazer">↺</button></div>`).join('')}</details>` : '');
+}
+
+// ---------- TELA: PERFIL ----------
+function idade(iso) {
+  const n = parseData(iso);
+  return hoje.getFullYear() - n.getFullYear() - (hoje < new Date(hoje.getFullYear(), n.getMonth(), n.getDate()) ? 1 : 0);
+}
+
+function telaPerfil() {
+  const nome = perfil.nome || usuario?.email?.split('@')[0] || '';
+  const campo = (rotulo, valor, acao = 'editarPerfil') => `<div class="campo" data-acao="${acao}"><span>${rotulo}</span><b>${valor}</b></div>`;
+  const vazio = '<span class="futuro">Informar ›</span>';
+  return `<div class="perfil-topo">${avatar(nome, '#4f8cff')}<h1 style="margin:0">${esc(nome)}</h1><small>${esc(usuario?.email || '')}</small></div>
+    <div class="painel"><h2>Seus dados <button class="texto" data-acao="editarPerfil">Editar</button></h2>
+      ${campo('Nome', perfil.nome ? esc(perfil.nome) : vazio)}
+      ${campo('Email', esc(usuario?.email || ''))}
+      ${campo('Nascimento', perfil.nascimento ? `${dataCurta(perfil.nascimento)}/${perfil.nascimento.slice(0, 4)} · ${idade(perfil.nascimento)} anos` : vazio)}
+      ${campo('Salário líquido', perfil.salario ? brl(perfil.salario) : vazio)}
+      ${campo('Dia do salário', perfil.dia_salario ? 'Todo dia ' + perfil.dia_salario : vazio)}
+      ${campo('Chave Pix', perfil.pix ? esc(perfil.pix) : vazio)}
+    </div>
+    <div class="painel"><h2>Segurança</h2>
+      ${campo('Senha', 'Trocar senha ›', 'trocarSenha')}
+      ${campo('Sessão', '<span class="vencido">Sair da conta</span>', 'sair')}
+    </div>
+    <p class="nota" style="text-align:center">Seus dados ficam só na sua conta. O app nunca pede número, CVV ou senha de cartão.</p>`;
 }
 
 // ---------- AÇÕES DAS LISTAS ----------
@@ -749,7 +1060,17 @@ async function executar(consulta, sucesso) {
 const ACOES = {
   sair: async () => await confirmar('Sair da conta?') && sb.auth.signOut(),
   filtro: id => { filtroContas = id; desenhar(); },
-  irAmigos: () => { aba = 'amigos'; desenhar(); scrollTo(0, 0); },
+  irAmigos: () => irPara('amigos'),
+  editarPerfil: abrirPerfil,
+  trocarSenha: () => abrirSenha(false),
+  novaPessoa: () => abrirPessoa(),
+  selecionarCartao: id => { cartaoAberto = id; virado = false; animar = true; desenhar(); scrollTo({ top: 0, behavior: 'smooth' }); },
+  virarCartao: id => {
+    virado = !virado;
+    document.querySelector('.carteira:not(.pilha) .cc').classList.toggle('virado', virado);
+    if (virado) atualizarDisponivel(D.cartoes.find(k => k.id === id));
+  },
+  editarCartao: id => abrirCartao(D.cartoes.find(k => k.id === id)),
   categorias: () => { desenharListaCats(); $('dlgCategorias').showModal(); },
   editarCategoria: id => abrirCategoria(D.categorias.find(c => c.id === id)),
   editarConta: id => abrirConta(D.contas.find(c => c.id === id)),
@@ -786,17 +1107,9 @@ const ACOES = {
   cobrar: id => {
     const p = D.pessoas.find(x => x.id === id), itens = D.receber.filter(r => r.pessoa_id === id && !r.recebido_em);
     const msg = [`Oi, ${p.nome}! Segue o que ficou comigo:`, ...itens.map(r => `• ${r.descricao} (${dataCurta(r.data)}): ${brl(r.valor)}`),
-      `Total: ${brl(soma(itens))}`, pix && `Pix: ${pix}`].filter(Boolean).join('\n');
+      `Total: ${brl(soma(itens))}`, perfil.pix && `Pix: ${perfil.pix}`].filter(Boolean).join('\n');
     const tel = p.telefone ? (p.telefone.length <= 11 ? '55' + p.telefone : p.telefone) : '';
     window.open(`https://wa.me/${tel}?text=${encodeURIComponent(msg)}`, '_blank');
-  },
-  pix: async () => {
-    const resp = await perguntar({ titulo: 'Sua chave Pix', texto: 'Vai junto na mensagem de cobrança.', campo: pix, ok: 'Salvar' });
-    if (resp === null) return;
-    const { error } = await sb.auth.updateUser({ data: { pix: resp.trim().slice(0, 100) } });
-    if (error) return msgErro(error);
-    pix = resp.trim().slice(0, 100);
-    desenhar();
   }
 };
 
@@ -1000,7 +1313,7 @@ aoTocar($('gCats'), v => tocarCategoria(v, id => { catSel = id; desenharCats(); 
 aoTocar($('gFormas'), v => { formaSel = v; desenharPagamento(); });
 aoTocar($('gCartoes'), v => { cartaoSel = v; desenharPagamento(); });
 
-function abrirGasto(g = null) {
+function abrirGasto(g = null, comDivisao = false) {
   edGasto = g;
   const parcelado = g?.parcelas > 1;
   catSel = g?.categoria_id ?? null;
@@ -1018,7 +1331,7 @@ function abrirGasto(g = null) {
   $('gExcluir').textContent = parcelado ? 'Excluir compra (todas as parcelas)' : 'Excluir gasto';
   $('gExcluir').classList.toggle('hidden', !g);
   $('msgGasto').textContent = '';
-  dividir = false; pessoasSel = []; modoDiv = 'igual'; euIncluso = true;
+  dividir = comDivisao && !g; pessoasSel = []; modoDiv = 'igual'; euIncluso = true;
   $('gValores').innerHTML = '';
   $('gDivBloco').classList.toggle('hidden', !!g);
   desenharCats();
@@ -1084,25 +1397,45 @@ $('gExcluir').onclick = async () => {
 };
 
 // ---------- FORMULÁRIO: CARTÃO ----------
-let edCartao = null, corCartao = CORES[0];
-aoTocar($('kCores'), v => { corCartao = v; chips($('kCores'), CORES.map(c => [c, '', c]), corCartao); });
+let edCartao = null, corCartao = CORES[0], bancoSel = 'outro', bancoTocado = false;
+
+function desenharBancos() {
+  chips($('kBancos'), Object.entries(BANCOS).map(([v, [nome, cor]]) => [v, nome, cor || corCartao]), bancoSel);
+  chips($('kCores'), CORES.map(c => [c, '', c]), corCartao);
+  $('kCorBloco').classList.toggle('hidden', bancoSel !== 'outro');
+}
+aoTocar($('kCores'), v => { corCartao = v; desenharBancos(); });
+aoTocar($('kBancos'), v => {
+  const anterior = BANCOS[bancoSel][0];
+  bancoSel = v; bancoTocado = true;
+  if (v !== 'outro' && (!$('kNome').value.trim() || $('kNome').value === anterior)) $('kNome').value = BANCOS[v][0];
+  desenharBancos();
+});
+// Ao digitar o nome, reconhece o banco sozinho (ex.: "nubank" → roxo)
+$('kNome').addEventListener('input', () => { if (!bancoTocado) { bancoSel = detectarBanco($('kNome').value) || 'outro'; desenharBancos(); } });
 
 function abrirCartao(k = null) {
   edCartao = k;
   corCartao = k?.cor ?? CORES[D.cartoes.length % 8];
+  bancoSel = k ? bancoDe(k) : 'outro';
+  bancoTocado = !!k?.banco;
   $('kTitulo').textContent = k ? 'Editar cartão' : 'Novo cartão';
   $('kNome').value = k?.nome ?? '';
   $('kFecha').value = k?.dia_fechamento ?? '';
   $('kVence').value = k?.dia_vencimento ?? '';
+  $('kLimite').value = k?.limite ? virgula(k.limite) : '';
   $('kExcluir').classList.toggle('hidden', !k);
   $('msgCartao').textContent = '';
-  chips($('kCores'), CORES.map(c => [c, '', c]), corCartao);
+  desenharBancos();
   $('dlgCartao').showModal();
 }
 
 $('formCartao').onsubmit = e => {
   e.preventDefault();
-  const dados = { nome: $('kNome').value.trim(), cor: corCartao, dia_fechamento: Number($('kFecha').value), dia_vencimento: Number($('kVence').value) };
+  const limite = $('kLimite').value.trim() ? num($('kLimite').value) : null;
+  if (limite !== null && !(limite > 0)) return $('msgCartao').textContent = 'Limite inválido.';
+  const dados = { nome: $('kNome').value.trim(), banco: bancoSel, cor: BANCOS[bancoSel][1] || corCartao, limite,
+    dia_fechamento: Number($('kFecha').value), dia_vencimento: Number($('kVence').value) };
   salvar('dlgCartao', 'msgCartao', 'kSalvar', edCartao
     ? sb.from('cartoes').update(dados).eq('id', edCartao.id)
     : sb.from('cartoes').insert(dados));
@@ -1211,13 +1544,75 @@ $('formPessoa').onsubmit = async e => {
 $('pExcluir').onclick = async () => await confirmar(`Excluir ${edPessoa.nome}?`, 'As pendências dessa pessoa também serão apagadas.', 'Excluir', true)
   && salvar('dlgPessoa', 'msgPessoa', 'pSalvar', sb.from('pessoas').delete().eq('id', edPessoa.id));
 
+// ---------- FORMULÁRIO: PERFIL ----------
+function abrirPerfil() {
+  $('fNome').value = perfil.nome ?? '';
+  $('fNasc').value = perfil.nascimento ?? '';
+  $('fNasc').max = isoLocal(hoje);
+  $('fSalario').value = perfil.salario ? virgula(perfil.salario) : '';
+  $('fDia').value = perfil.dia_salario ?? '';
+  $('fPix').value = perfil.pix ?? '';
+  $('msgPerfil').textContent = '';
+  $('dlgPerfil').showModal();
+}
+
+$('formPerfil').onsubmit = e => {
+  e.preventDefault();
+  const salario = $('fSalario').value.trim() ? num($('fSalario').value) : null, dia = $('fDia').value ? Number($('fDia').value) : null;
+  if (salario !== null && !(salario >= 0)) return $('msgPerfil').textContent = 'Salário inválido.';
+  if (dia !== null && !(dia >= 1 && dia <= 31)) return $('msgPerfil').textContent = 'Dia do salário entre 1 e 31.';
+  salvar('dlgPerfil', 'msgPerfil', 'fSalvar', sb.from('perfis').upsert({
+    user_id: usuario.id, nome: $('fNome').value.trim() || null, nascimento: $('fNasc').value || null,
+    salario, dia_salario: dia, pix: $('fPix').value.trim() || null
+  }));
+};
+
+// ---------- FORMULÁRIO: SENHA ----------
+let recuperando = false;
+
+function abrirSenha(recuperacao) {
+  recuperando = recuperacao;
+  $('sTitulo').textContent = recuperacao ? 'Crie sua nova senha' : 'Trocar senha';
+  $('sAtual').classList.toggle('hidden', recuperacao);
+  $('sAtual').required = !recuperacao;
+  $('sEsqueci').classList.toggle('hidden', recuperacao);
+  ['sAtual', 'sNova', 'sNova2'].forEach(id => $(id).value = '');
+  $('msgSenha').textContent = '';
+  $('dlgSenha').showModal();
+}
+
+$('formSenha').onsubmit = async e => {
+  e.preventDefault();
+  const atual = $('sAtual').value, nova = $('sNova').value, m = $('msgSenha');
+  if (nova.length < 8) return m.textContent = 'A nova senha precisa ter pelo menos 8 caracteres.';
+  if (nova !== $('sNova2').value) return m.textContent = 'As duas senhas novas não são iguais.';
+  if (!recuperando && nova === atual) return m.textContent = 'A nova senha precisa ser diferente da atual.';
+  $('sSalvar').disabled = true;
+  // Confere a senha atual entrando de novo com ela antes de trocar
+  const conf = recuperando ? {} : await sb.auth.signInWithPassword({ email: usuario.email, password: atual });
+  const { error } = conf.error ? conf : await sb.auth.updateUser({ password: nova });
+  $('sSalvar').disabled = false;
+  if (conf.error) return m.textContent = 'Senha atual incorreta.';
+  if (error) return m.textContent = erroAuth(error);
+  $('dlgSenha').close();
+  recuperando = false;
+  toast('Senha alterada ✓');
+};
+
+$('sEsqueci').onclick = async () => {
+  if (await confirmar('Trocar pelo email?', `Vamos mandar um link para ${usuario.email}. Abra o link, crie a senha nova e pronto.`, 'Enviar link')
+    && await enviarRecuperacao(usuario.email)) $('dlgSenha').close();
+};
+
 // ---------- NAVEGAÇÃO ----------
+const irPara = nova => { aba = nova; desenhar(); scrollTo(0, 0); };
 document.querySelectorAll('.fechar').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelector('.nav').onclick = e => {
   const b = e.target.closest('button');
-  if (b && b.dataset.aba !== aba) { aba = b.dataset.aba; desenhar(); scrollTo(0, 0); }
+  if (b && b.dataset.aba !== aba) irPara(b.dataset.aba);
 };
-$('novo').onclick = () => ({ contas: abrirConta, cartoes: abrirCartao, amigos: abrirPessoa }[aba] || abrirGasto)();
+$('perfilBtn').onclick = () => irPara('perfil');
+$('novo').onclick = () => ({ contas: () => abrirConta(), cartoes: () => abrirCartao(), amigos: () => abrirGasto(null, true) }[aba] || (() => abrirGasto()))();
 const mudarMes = d => { const n = new Date(ano, mes + d); ano = n.getFullYear(); mes = n.getMonth(); carregar(); };
 $('ant').onclick = () => mudarMes(-1);
 $('prox').onclick = () => mudarMes(1);
