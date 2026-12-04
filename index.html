@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Pei!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <script>(() => { const t = localStorage.getItem('tema'); document.documentElement.dataset.tema = t && t !== 'auto' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro'; })();</script>
 <style>
 :root{--bg:#0f1115;--card:#1a1d24;--fundo:#12141a;--line:#2c313a;--txt:#e8eaed;--muted:#9aa0a6;--pri:#4f8cff;--ok:#3ecf8e;--warn:#f5a524;--err:#ff6b6b}
@@ -194,11 +194,6 @@ dialog[open]::backdrop{animation:esmaecer .25s}
   .resumo b{font-size:18px}
   #conteudo.tela-resumo{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}
   .tela-resumo>.ola,.tela-resumo>.hero,.tela-resumo>.alerta,.tela-resumo>.atalhos{grid-column:1/-1}
-  .cartao-aberto{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
-  .cartao-aberto .carteira{margin:0;position:sticky;top:24px}
-  .cartao-aberto .acoes{margin-top:0}
-  #conteudo .pilha{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;max-width:none}
-  #conteudo .pilha .cc+.cc{margin-top:0}
   #novo{position:static;width:auto;height:38px;border-radius:19px;padding:0 18px;font-size:15px;font-weight:600;margin-right:12px;box-shadow:none}
   #novo span{display:inline}
   #novo.aberto{transform:none}
@@ -229,14 +224,6 @@ header .mesnav button{padding:8px 12px}
 .forca{display:flex;gap:4px;margin:-4px 0 6px}.forca span{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
 #lForcaTxt{font-size:12px;color:var(--muted);margin-bottom:12px}
 .alternar{display:block;margin:14px auto 0;background:none;color:var(--pri);font-size:14px;font-weight:500;padding:6px}
-.carteira{position:relative;margin:0 auto 16px;max-width:380px;perspective:1200px}
-.cc{position:relative;height:220px;border-radius:18px;cursor:pointer;transition:transform .45s,margin .3s;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
-.pilha .cc+.cc{margin-top:-158px}
-.pilha .cc:hover{transform:translateY(-6px)}
-.cc.virado{transform:rotateY(180deg)}
-.cc .lado{position:absolute;inset:0;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 -2px 14px #0007,inset 0 1px 0 #ffffff30;overflow:hidden}
-.cc .lado::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0,#ffffff26,transparent 60%);pointer-events:none}
-.cc .verso{transform:rotateY(180deg);justify-content:flex-start;gap:6px}
 .cc-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;height:24px}
 .cc-banco{font-size:19px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-chip{width:44px;height:33px;border-radius:7px;background:linear-gradient(135deg,#f2d27a,#b8913a);position:relative;opacity:.95}
@@ -428,7 +415,6 @@ header button{color:var(--txt)}
 .mao{display:inline-block;transform-origin:70% 75%;animation:acenar 1.6s .5s ease-in-out 2}
 @keyframes acenar{15%,45%{transform:rotate(16deg)}30%,60%{transform:rotate(-10deg)}75%{transform:none}}
 .alerta{display:flex;align-items:center;gap:4px}
-.cc .lado{border:1px solid #ffffff2e}
 /* animações de entrada dos gráficos (troca de aba/mês) */
 .animar .trilho div,.animar .cc-trilho div,.animar .dupla div{animation:encher 1s cubic-bezier(.2,.8,.3,1) both;transform-origin:left}
 .animar .barra div{animation:crescer .8s cubic-bezier(.2,.8,.3,1) both;transform-origin:bottom}
@@ -548,7 +534,13 @@ dialog.fechando{animation:sair2 .19s ease-in forwards}
 .animar .prazo i{animation:encher 1s .15s cubic-bezier(.2,.8,.3,1) both;transform-origin:left}
 /* telas vazias ilustradas */
 .vazio{display:flex;flex-direction:column;align-items:center;gap:4px;margin:30px auto;max-width:300px}
-.vazio::before{content:'';width:150px;height:120px;margin-bottom:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='75' cy='110' rx='46' ry='6' fill='%235b8cff' opacity='.18'/%3E%3Crect x='28' y='32' width='70' height='52' rx='10' fill='url%28%23a%29' opacity='.35' transform='rotate%28-10 63 58%29'/%3E%3Cg transform='rotate%286 80 49%29'%3E%3Crect x='44' y='22' width='72' height='54' rx='10' fill='url%28%23a%29'/%3E%3Crect x='52' y='33' width='30' height='5' rx='2.5' fill='%23fff' opacity='.85'/%3E%3Crect x='52' y='43' width='20' height='5' rx='2.5' fill='%23fff' opacity='.5'/%3E%3Cpath d='M52 64v6M56 64v6M59 64v6M63 64v6M67 64v6' stroke='%23fff' stroke-width='1.6' opacity='.6'/%3E%3C/g%3E%3Ccircle cx='108' cy='82' r='14' fill='%23fde047' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M102 82l4 4 8-8' fill='none' stroke='%237c2d12' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23a855f7' opacity='.75'/%3E%3Cpath d='M128 16l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%235b8cff' opacity='.75'/%3E%3C/svg%3E") center/contain no-repeat;animation:flutuar 5s ease-in-out infinite}
+.vazio::before{content:'';width:150px;height:120px;margin-bottom:6px;background:var(--ilu) center/contain no-repeat;animation:flutuar 5s ease-in-out infinite}
+.vazio{--ilu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%235b8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='75' cy='111' rx='44' ry='6' fill='%235b8cff' opacity='.18'/%3E%3Crect x='28' y='32' width='70' height='52' rx='10' fill='url(%23g)' opacity='.35' transform='rotate(-10 63 58)'/%3E%3Cg transform='rotate(6 80 49)'%3E%3Crect x='44' y='22' width='72' height='54' rx='10' fill='url(%23g)'/%3E%3Crect x='52' y='33' width='30' height='5' rx='2.5' fill='%23fff' opacity='.85'/%3E%3Crect x='52' y='43' width='20' height='5' rx='2.5' fill='%23fff' opacity='.5'/%3E%3Cpath d='M52 64v6M56 64v6M59 64v6M63 64v6M67 64v6' stroke='%23fff' stroke-width='1.6' opacity='.6'/%3E%3C/g%3E%3Ccircle cx='108' cy='82' r='14' fill='%23fde047' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M102 82l4 4 8-8' fill='none' stroke='%237c2d12' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23a855f7' opacity='.75'/%3E%3Cpath d='M128 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%235b8cff' opacity='.75'/%3E%3C/svg%3E")}
+.v-contas{--ilu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%235b8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='75' cy='111' rx='44' ry='6' fill='%235b8cff' opacity='.18'/%3E%3Crect x='36' y='22' width='78' height='76' rx='12' fill='url(%23g)'/%3E%3Crect x='36' y='22' width='78' height='20' rx='12' fill='%233b34b5' opacity='.5'/%3E%3Cpath d='M56 16v14M94 16v14' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='47' y='51' width='9' height='7' rx='2' fill='%23fff' opacity='0.8'/%3E%3Crect x='47' y='64' width='9' height='7' rx='2' fill='%23fff' opacity='0.8'/%3E%3Crect x='47' y='77' width='9' height='7' rx='2' fill='%23fff' opacity='0.8'/%3E%3Crect x='62' y='51' width='9' height='7' rx='2' fill='%23fff' opacity='0.8'/%3E%3Crect x='62' y='64' width='9' height='7' rx='2' fill='%23fff' opacity='0.8'/%3E%3Crect x='62' y='77' width='9' height='7' rx='2' fill='%23fff' opacity='0.8'/%3E%3Crect x='77' y='51' width='9' height='7' rx='2' fill='%23fff' opacity='0.8'/%3E%3Crect x='77' y='64' width='9' height='7' rx='2' fill='%23fde047' opacity='1'/%3E%3Crect x='77' y='77' width='9' height='7' rx='2' fill='%23fff' opacity='0.8'/%3E%3Crect x='92' y='51' width='9' height='7' rx='2' fill='%23fff' opacity='0.8'/%3E%3Crect x='92' y='64' width='9' height='7' rx='2' fill='%23fff' opacity='0.8'/%3E%3Crect x='92' y='77' width='9' height='7' rx='2' fill='%23fff' opacity='0.8'/%3E%3Ccircle cx='112' cy='88' r='14' fill='%23fde047' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M106 88l4 4 8-8' fill='none' stroke='%237c2d12' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23a855f7' opacity='.75'/%3E%3Cpath d='M128 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%235b8cff' opacity='.75'/%3E%3C/svg%3E")}
+.v-gastos{--ilu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%235b8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='75' cy='111' rx='44' ry='6' fill='%235b8cff' opacity='.18'/%3E%3Cpath d='M40 18h56v80l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5z' fill='%23fff' stroke='%235b8cff' stroke-width='2' opacity='.95'/%3E%3Cpath d='M50 34h36M50 46h26M50 58h32' stroke='%23a1a9c4' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M50 74h20' stroke='%238b5cf6' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M84 52h34l-4 46H88z' fill='url(%23g)'/%3E%3Cpath d='M93 54v-6a8 8 0 0 1 16 0v6' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='101' cy='76' r='8' fill='%23fde047'/%3E%3Cpath d='M101 71v10M98.5 73.5h4a1.6 1.6 0 0 1 0 3.2h-3a1.6 1.6 0 0 0 0 3.2h4' fill='none' stroke='%237c2d12' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M22 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23a855f7' opacity='.75'/%3E%3Cpath d='M128 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%235b8cff' opacity='.75'/%3E%3C/svg%3E")}
+.v-divisoes{--ilu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%235b8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='75' cy='111' rx='44' ry='6' fill='%235b8cff' opacity='.18'/%3E%3Ccircle cx='45' cy='44' r='13' fill='url(%23h)'/%3E%3Cpath d='M24 92a21 21 0 0 1 42 0z' fill='url(%23h)'/%3E%3Ccircle cx='105' cy='44' r='13' fill='url(%23g)'/%3E%3Cpath d='M84 92a21 21 0 0 1 42 0z' fill='url(%23g)'/%3E%3Cpath d='M73 47a17 17 0 0 0 0 34z' fill='%23fde047' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M79 45a17 17 0 0 1 0 34z' fill='%23fb923c' stroke='%23fff' stroke-width='3' stroke-linejoin='round' transform='rotate(8 79 62)'/%3E%3Cpath d='M66 58v10M63.5 60.5h4a1.6 1.6 0 0 1 0 3.2h-3a1.6 1.6 0 0 0 0 3.2h4' fill='none' stroke='%237c2d12' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M22 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23a855f7' opacity='.75'/%3E%3Cpath d='M128 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%235b8cff' opacity='.75'/%3E%3C/svg%3E")}
+.v-inicio{--ilu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%235b8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='75' cy='111' rx='44' ry='6' fill='%235b8cff' opacity='.18'/%3E%3Crect x='26' y='22' width='98' height='72' rx='12' fill='url(%23g)' opacity='.2'/%3E%3Cpath d='M38 80V62M56 80V50M74 80V58M92 80V40M110 80V48' stroke='url(%23g)' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M34 68l22-14 18 6 20-20 18 8' fill='none' stroke='%23fde047' stroke-width='3' stroke-dasharray='5 5' stroke-linecap='round'/%3E%3Cpath d='M22 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23a855f7' opacity='.75'/%3E%3Cpath d='M128 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%235b8cff' opacity='.75'/%3E%3C/svg%3E")}
+.v-busca{--ilu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%235b8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='75' cy='111' rx='44' ry='6' fill='%235b8cff' opacity='.18'/%3E%3Ccircle cx='66' cy='54' r='26' fill='url(%23g)' opacity='.9'/%3E%3Ccircle cx='66' cy='54' r='17' fill='%23fff' opacity='.9'/%3E%3Cpath d='M85 73l20 20' stroke='url(%23g)' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M60 50q6-6 12 0M60 60q6 4 12 0' stroke='%238b5cf6' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M22 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23a855f7' opacity='.75'/%3E%3Cpath d='M128 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%235b8cff' opacity='.75'/%3E%3C/svg%3E")}
 .vazio .cta{margin-top:12px;padding:13px 22px}
 /* opções com destaque que desliza */
 .chips.seg{flex-wrap:nowrap;overflow-x:auto;position:relative;isolation:isolate;background:var(--tinta);border:1px solid var(--line);border-radius:16px;padding:4px;gap:2px;scrollbar-width:none}
@@ -587,6 +579,72 @@ dialog.fechando{animation:sair2 .19s ease-in forwards}
 [data-tema=oled] .hero{animation:none;background:linear-gradient(140deg,#1a1d3a,#0b0b14 70%);border-color:#5b8cff40;box-shadow:inset 0 1px 0 #ffffff1f,0 0 40px -18px #5b8cff99}
 [data-tema=oled] .hero .grande{background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
 [data-tema=oled] .hero .grande.negativo{background:none;color:var(--err)}
+
+/* ===== Cartões: frente com a logo do banco, verso caprichado ===== */
+.cc{container-type:inline-size;aspect-ratio:1.586;perspective:1100px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.cc-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.2,.4,1)}
+.cc.virado .cc-in{transform:rotateY(180deg)}
+.cc .lado{position:absolute;inset:0;border-radius:5.7cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--kbg);color:var(--ktx,#fff);border:1px solid #ffffff2e;box-shadow:0 18px 34px -14px #000a,inset 0 1px 0 #ffffff40;padding:5.7cqw 6.4cqw;display:flex;flex-direction:column;justify-content:space-between}
+.cc .lado::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0,#ffffff30,transparent 55%),repeating-linear-gradient(115deg,#ffffff07 0 2px,transparent 2px 9px);pointer-events:none}
+.cc .lado::after{content:'';position:absolute;inset:-50%;background:linear-gradient(105deg,transparent 42%,#ffffff40 50%,transparent 58%);transform:translateX(-60%);transition:transform .9s;pointer-events:none}
+@media (hover:hover){.cc:hover .lado::after{transform:translateX(60%)}}
+.cc .verso{transform:rotateY(180deg);padding:0;display:block}
+.k-top,.k-baixo{display:flex;justify-content:space-between;gap:3cqw;position:relative}
+.k-top{align-items:flex-start}.k-baixo{align-items:flex-end}
+.k-logo{height:10cqw;display:flex;align-items:center}.k-logo svg{height:100%;width:auto;display:block;overflow:visible}
+.k-logo.selo{height:13cqw}.k-logo.selo svg{filter:drop-shadow(0 1px 3px #0005)}
+.k-nome{font-size:6.8cqw;font-weight:800;letter-spacing:-.02em;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc .cc-status{font-size:3.9cqw;padding:1cqw 3.2cqw;border-radius:3.6cqw;background:#0000003d;color:inherit}
+.cc .cc-status.vencido{background:#ff6b6b;color:#fff}.cc .cc-status.proximo{background:#f5a524;color:#111}.cc .cc-status.pago{background:#3ecf8e;color:#0b2a1c}
+.k-meio{display:flex;align-items:center;gap:3.6cqw;position:relative}
+.k-chip{width:15cqw;height:11cqw;border-radius:2.5cqw;background:linear-gradient(135deg,#f6dc8e,#c49a3c 60%,#e9c46a);position:relative;box-shadow:inset 0 0 0 1px #0002}
+.k-chip::before{content:'';position:absolute;inset:3.2cqw 0;border-block:1px solid #0004}.k-chip::after{content:'';position:absolute;inset:0 5cqw;border-inline:1px solid #0004}
+.k-nfc{width:7cqw;height:7cqw;opacity:.8;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.k-baixo small{display:block;font-size:3.9cqw;opacity:.85}
+.cc .cc-valor{font-size:7.5cqw;line-height:1.2}
+.k-titular{display:block;font-size:3.6cqw;letter-spacing:.12em;opacity:.85;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60cqw}
+.k-faixa{height:10.7cqw;margin-top:5cqw;background:linear-gradient(#111,#2a2a2a 50%,#111)}
+.k-assin{display:flex;align-items:center;gap:2.8cqw;margin:3.2cqw 5.7cqw 0}
+.k-assin span{flex:1;height:10cqw;border-radius:1.4cqw;background:repeating-linear-gradient(-45deg,#fff 0 5px,#e8ebf3 5px 10px);color:#1d2340;font:600 6.8cqw/10cqw Caveat,cursive;padding-left:3.5cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-cvv{background:#fff;color:#1d2340;font-weight:800;border-radius:1.4cqw;padding:1cqw 2.8cqw;font-size:4.3cqw;line-height:1.1;text-align:center}.k-cvv small{display:block;font-size:2.9cqw;font-weight:600;opacity:.6}
+.k-dados{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1.8cqw 2.8cqw;margin:2.8cqw 5.7cqw 0;font-size:3.75cqw;line-height:1.25;position:relative}
+.k-dados b{display:block;font-size:4.8cqw}
+.k-barra{grid-column:1/-1;height:1.4cqw;border-radius:1cqw;background:#0000004d;overflow:hidden;margin-top:.7cqw}.k-barra i{display:block;height:100%;background:currentColor;transition:width .8s cubic-bezier(.2,.8,.3,1)}
+.k-fino{position:absolute;left:5.7cqw;right:22cqw;bottom:2.8cqw;font-size:2.9cqw;line-height:1.25;opacity:.75;margin:0}
+.k-holo{position:absolute;right:5cqw;bottom:3.5cqw;width:13.5cqw;height:9.3cqw;border-radius:1.8cqw;background:conic-gradient(from 0deg,#ffd6e8,#c7f0ff,#e3d4ff,#fff6c2,#ffd6e8);opacity:.85;animation:holo 6s linear infinite}
+@keyframes holo{to{filter:hue-rotate(360deg)}}
+.privado .cc .cc-valor{filter:blur(7px)}
+/* celular: carteira com abas largas */
+.dica-carteira{text-align:center}
+.carteira{position:relative;max-width:400px;margin:0 auto 18px;clip-path:inset(-40px -40px 0 -40px);transition:height .45s ease}
+.carteira .cc{position:absolute;left:0;top:0;width:100%;transition:transform .55s cubic-bezier(.3,1.25,.45,1);will-change:transform}
+.carteira .cc.sel .lado{box-shadow:0 24px 40px -14px #000c,inset 0 1px 0 #ffffff50}
+.carteira.sem-anim,.carteira.sem-anim .cc{transition:none}
+/* PC: carrossel 3D que gira com o mouse */
+.carro{position:relative;height:300px;perspective:1400px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;outline:0}
+.carro.arr{cursor:grabbing}
+.carro .cc{position:absolute;left:50%;top:36px;width:340px;margin-left:-170px;will-change:transform}
+.carro .cc .lado{transition:filter .2s}
+.carro-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 18px}
+.carro-nav button{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center}
+.carro-nav .ico{margin:0}
+.carro-pontos{display:flex;gap:6px}.carro-pontos i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .3s,background .3s;cursor:pointer}.carro-pontos i.on{width:22px;background:var(--grad)}
+#painelCartao.troca{animation:cair .35s cubic-bezier(.2,.9,.3,1)}
+/* pagar: o botão se transforma no check verde */
+button.transf{position:relative;overflow:hidden;white-space:nowrap;pointer-events:none;--tecla:#3b34b5;transition:width .5s cubic-bezier(.65,0,.25,1),border-radius .5s cubic-bezier(.65,0,.25,1),padding .5s,box-shadow .45s,transform .12s;flex:none!important}
+button.transf::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#34d399,#059669);opacity:0;transition:opacity .5s}
+button.transf .barra{position:absolute;inset:0;background:linear-gradient(90deg,#10b981,#34d399);transform:scaleX(0);transform-origin:left}
+button.transf.enche .barra{transition:transform .9s cubic-bezier(.5,0,.3,1);transform:scaleX(1)}
+button.transf .rot{position:relative;display:inline-block;color:#fff;transition:opacity .3s,transform .45s,filter .45s}
+button.transf.morf{padding:0;border-radius:50%;border-color:transparent;--tecla:#047857;box-shadow:0 4px 0 var(--tecla),0 12px 26px -8px #10b981aa}
+button.transf.morf::before{opacity:1}
+button.transf.morf .rot{opacity:0;transform:scale(.4) rotate(-10deg);filter:blur(6px)}
+button.transf .ck{position:absolute;inset:0;margin:auto;width:22px;height:22px;stroke:#fff;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .5s .1s cubic-bezier(.6,0,.3,1)}
+button.transf.ok .ck{stroke-dashoffset:0}
+button.transf.ok{animation:pop2 .6s cubic-bezier(.3,1.6,.5,1),anelV 1.1s ease-out}
+@keyframes pop2{35%{transform:scale(1.22)}65%{transform:scale(.94)}}
+@keyframes anelV{from{box-shadow:0 4px 0 #047857,0 0 0 0 #34d399b3}to{box-shadow:0 4px 0 #047857,0 0 0 26px #34d39900}}
+.moeda{position:fixed;z-index:60;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c2,#fbbf24 55%,#b45309);box-shadow:0 0 6px #fbbf2499;pointer-events:none}
 </style>
 </head>
 <body>
@@ -998,10 +1056,20 @@ const BANCOS = {
 const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const detectarBanco = nome => Object.keys(BANCOS).find(b => b !== 'outro' && [b, semAcento(BANCOS[b][0])].some(x => semAcento(nome).includes(x))) || null;
 const bancoDe = k => BANCOS[k.banco] ? k.banco : detectarBanco(k.nome) || 'outro';
+// Logos oficiais (ícones publicados pelos bancos no Open Finance Brasil), via pacote logos-bancos-br (licença MIT)
+const LOGOS = {"nubank": "<svg viewBox=\"90 165 332 182\" xmlns=\"http://www.w3.org/2000/svg\" data-name=\"Layer 1\"><path d=\"M205.14 342.59H249c.01-.18.03-.35.05-.51.03-.33.06-.62.06-.91-.02-8.74-.03-17.48-.05-26.22-.04-24.28-.08-48.55-.19-72.83-.05-11.01-.65-21.96-3.62-32.64-3.73-13.42-10.18-25.15-21.45-33.75-21.25-16.22-53.32-13.8-72.68 5.39-.39.4-.86.72-1.38.94-.52.22-1.07.33-1.64.33-.57.04-1.15.07-1.72.11-3.32.2-6.64.41-9.89 1.02-24.13 4.53-42.88 24.4-45.61 48.8-.87 7.91-.87 15.95-.87 23.93-.06 20.68-.03 41.35 0 62.03l.03 22.01v2.25h43.95v-82.18c0-2.64-.04-5.28-.08-7.92-.06-4.31-.12-8.63-.03-12.94l.06-3.22c.14-7.23.28-14.5 1.04-21.67 1.23-11.65 5.7-22.06 13.75-30.77.63-.7 1.49-1.13 2.43-1.21 10.33.11 20.09 2.44 28.88 8.05 12.99 8.31 19.87 20.66 23.1 35.38 1.83 8.32 1.84 16.79 1.86 25.25v2.51c.09 20.61.1 41.23.1 61.84 0 8.24 0 16.49.02 24.74v2.2zm216.85-173.22h-43.91v22.67c.05 27.43.09 54.86.13 82.29v.24c.03 8.56.06 17.13-1.48 25.6-1.92 10.58-6.07 20.1-13.43 28.06-.57.65-1.37 1.07-2.23 1.18-11.18-.06-21.61-2.78-30.85-9.25-12-8.4-18.33-20.38-21.35-34.39-1.82-8.41-1.84-16.98-1.86-25.52v-2.24c-.09-20.8-.1-41.61-.11-62.42 0-8.05 0-16.11-.02-24.16v-2.01h-43.84c-.01.17-.03.33-.04.46-.03.29-.05.5-.05.72.03 9.56.05 19.12.07 28.68.05 25.34.11 50.68.3 76.01.06 10.48 1.26 20.88 4.58 30.91 4.4 13.33 11.63 24.65 23.64 32.38 21.32 13.7 51.11 10.37 69.34-7.7.39-.41.85-.74 1.37-.96.52-.22 1.08-.33 1.65-.32 2.86-.04 5.72-.24 8.55-.61 26.39-3.56 47.08-25.27 49.03-51.82.53-7.02.52-14.08.51-21.13V169.36z\" style=\"fill:#fff;fill-rule:evenodd;stroke-width:0\"/></svg>", "itau": "<svg viewBox=\"90 90 332 332\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\"> <g clip-path=\"url(#itau-clip0_25283_1048)\"> <path d=\"M133.103 410.302C114.679 406.298 105.061 395.241 101.698 378.897C94.8019 350.214 90 304.389 90 256C90 207.611 94.8019 161.786 101.698 133.103C105.061 116.603 114.679 105.702 133.103 101.542C163.068 94.1607 207.454 90 256 90C304.546 90 348.931 94.1607 378.897 101.542C397.321 105.702 406.939 116.603 410.302 133.103C417.198 161.786 422 207.454 422 256C422 304.546 417.198 350.214 410.302 378.897C406.939 395.241 397.321 406.298 378.897 410.302C348.931 417.839 304.546 422 256 422C207.454 422 163.068 417.839 133.103 410.302ZM138.874 258.722C147.366 258.722 153.294 252.951 153.294 244.786C153.294 236.621 147.366 230.851 138.874 230.851C130.381 230.851 124.454 236.621 124.454 244.786C124.454 252.951 130.381 258.722 138.874 258.722ZM151.057 350.542V267.385H126.705V350.542H151.057ZM172.53 286.293V321.859C172.53 342.049 183.102 352.138 201.854 352.138C208.58 352.138 214.194 351.34 216.915 350.527V331.947C215.148 332.431 211.942 332.901 208.266 332.901C200.415 332.901 196.895 329.054 196.895 320.248V286.279H218.041V267.371H196.895V242.207L172.544 246.524V267.356H160.375V286.265H172.544L172.53 286.293ZM254.247 352.636C264.022 352.636 271.075 348.632 276.034 341.907L276.347 350.556H299.103V301.682C299.103 277.972 285.809 265.305 262.084 265.305C249.916 265.305 239.813 267.228 230.038 270.919V290.468C239.656 286.778 249.26 284.541 258.237 284.541C269.451 284.541 275.706 289.67 275.706 298.647C273.783 298.49 270.577 298.334 267.527 298.334C241.894 298.334 225.707 308.906 225.707 327.017C225.707 342.719 236.764 352.65 254.233 352.65L254.247 352.636ZM269.793 313.38C271.717 313.38 274.766 313.537 275.877 313.708V320.277C275.877 329.097 269.95 335.181 261.457 335.181C253.92 335.181 249.275 331.819 249.275 325.093C249.275 317.399 256.641 313.395 269.779 313.395L269.793 313.38ZM339.171 352.636C349.259 352.636 356.156 348.946 361.599 341.579L361.912 350.556H385.309V267.399H360.958V316.43C360.958 326.518 355.985 332.93 347.82 332.93C339.655 332.93 335.481 327.487 335.481 317.384V267.399H311.129V321.403C311.129 340.468 322.03 352.65 339.171 352.65V352.636ZM369.778 256.171V235.026L329.239 242.236V256.171H369.778Z\" fill=\"#000066\"/> <path d=\"M138.865 258.746C147.358 258.746 153.285 252.975 153.285 244.81C153.285 236.646 147.358 230.875 138.865 230.875C130.373 230.875 124.445 236.646 124.445 244.81C124.445 252.975 130.373 258.746 138.865 258.746Z\" fill=\"white\"/> <path d=\"M151.07 267.344H126.719V350.501H151.07V267.344Z\" fill=\"white\"/> <path d=\"M172.514 286.305V321.87C172.514 342.061 183.086 352.149 201.838 352.149C208.563 352.149 214.178 351.351 216.899 350.539V331.958C215.132 332.443 211.926 332.913 208.25 332.913C200.399 332.913 196.879 329.066 196.879 320.26V286.291H218.025V267.382H196.879V242.219L172.528 246.536V267.368H160.359V286.276H172.528L172.514 286.305Z\" fill=\"white\"/> <path d=\"M262.065 265.32C249.896 265.32 239.794 267.244 230.019 270.934V290.484C239.637 286.793 249.241 284.556 258.218 284.556C269.432 284.556 275.687 289.686 275.687 298.663C273.763 298.506 270.557 298.349 267.508 298.349C241.874 298.349 225.688 308.922 225.688 327.032C225.688 342.735 236.745 352.666 254.214 352.666C263.989 352.666 271.042 348.662 276 341.937L276.314 350.586H299.069V301.712C299.069 278.002 285.775 265.335 262.051 265.335L262.065 265.32ZM275.844 320.278C275.844 329.099 269.916 335.183 261.424 335.183C253.886 335.183 249.241 331.82 249.241 325.095C249.241 317.4 256.608 313.396 269.745 313.396C271.669 313.396 274.718 313.553 275.829 313.724V320.293L275.844 320.278Z\" fill=\"white\"/> <path d=\"M339.159 352.581C349.247 352.581 356.144 348.89 361.587 341.524L361.9 350.501H385.297V267.344H360.946V316.374C360.946 326.463 355.973 332.875 347.808 332.875C339.644 332.875 335.469 327.431 335.469 317.329V267.344H311.117V321.347C311.117 340.412 322.018 352.595 339.159 352.595V352.581Z\" fill=\"white\"/> <path d=\"M369.734 256.153V235.008L329.195 242.218V256.153H369.734Z\" fill=\"white\"/> </g> <defs> <clipPath id=\"itau-clip0_25283_1048\"> <rect width=\"332\" height=\"332\" fill=\"white\" transform=\"translate(90 90)\"/> </clipPath> </defs> </svg>", "santander": "<svg viewBox=\"90 98 332 316\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" version=\"1.1\"> <g id=\"santander-Artboard\" stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\"> <g id=\"santander-santander_chama\" transform=\"translate(90, 98)\" fill=\"#fff\" fill-rule=\"nonzero\"> <path d=\"M237.947972,144.708227 C237.435626,133.283893 234.28836,122.006025 228.359788,111.826651 L176.393298,21.7501738 C172.440917,14.8662804 169.659612,7.54298957 168.195767,0 L166,3.73487833 C153.118166,25.9976825 153.118166,53.4600232 166,75.7960603 L207.573192,147.857242 C220.455026,170.120046 220.455026,197.65562 207.573192,219.918424 L205.377425,223.653302 C203.840388,216.110313 201.132275,208.713789 197.179894,201.903129 L159.119929,135.920278 L134.820106,93.8113557 C130.867725,86.9274623 128.08642,79.6041715 126.622575,72.0611819 L124.426808,75.7960603 C111.618166,97.9856315 111.544974,125.374739 124.280423,147.637543 L124.280423,147.637543 L166,219.918424 C178.881834,242.181228 178.881834,269.643569 166,291.979606 L163.804233,295.714484 C162.267196,288.171495 159.559083,280.774971 155.606702,273.964311 L103.640212,183.887833 C96.6869489,171.804403 93.4664903,158.183082 94.0520282,144.708227 C38.4259259,159.281576 0,190.11263 0,225.923523 C0,275.648667 74.2901235,316 166,316 C257.636684,316 332,275.648667 332,225.923523 C332,190.11263 293.574074,159.281576 237.947972,144.708227\" id=\"santander-Path\"/> </g> </g> </svg>", "bb": "<svg viewBox=\"90 90 332 332\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\"> <path d=\"M320.844 200.667L287.125 178.188L90 311.334L256 422L422 311.334L352.833 265.511L269.833 321.709L306.146 345.053L256 375.313L161.76 311.334L320.844 200.667Z\" fill=\"#465EFF\"/> <path d=\"M159.167 376.177L124.583 352.833L90 376.177V422L159.167 376.177Z\" fill=\"#465EFF\"/> <path d=\"M422 200.667L256 90L90 200.667L159.167 246.49L242.167 190.292L205.854 166.948L256 136.687L350.24 200.667L191.156 311.333L224.874 333.813L422 200.667Z\" fill=\"#465EFF\"/> <path d=\"M422 135.823V90L352.833 135.823L387.416 159.167L422 135.823Z\" fill=\"#465EFF\"/> </svg>", "bradesco": "<svg viewBox=\"91 91 330 330\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" id=\"bradesco-a\"><defs><linearGradient id=\"bradesco-b\" x1=\"113.09\" y1=\"340.55\" x2=\"398.91\" y2=\"175.52\" gradientTransform=\"translate(0 514.03) scale(1 -1)\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#ba2389\"/><stop offset=\".35\" stop-color=\"#cd2375\"/><stop offset=\"1\" stop-color=\"#f92246\"/></linearGradient></defs><path d=\"m256,91c91.12,0,165,73.87,165,164.99s-73.88,165.01-165,165.01-165-73.88-165-165S164.88,91,256,91Z\" style=\"fill:url(#bradesco-b); fill-rule:evenodd; stroke-width:0px;\"/><path d=\"m363.06,259.39c0,24.02-28.37,43.89-65.82,55.99-2.67.87-4.99.18-5.71-1.9-.72-2.24-.18-3.81,4.99-6.05,21.41-9.34,39.41-23.33,39.41-37.33,0-27.65-54.77-48.74-119.69-48.74-9.99,0-19.09.53-27.47,1.22-4.17,9.41-6.3,19.6-6.25,29.9,0,20.92,8.91,42,24.96,56.17,2.13,1.91,2.31,3.64.89,5.54s-3.57,1.89-6.07.34c-25.33-15.73-41.73-44.42-41.03-74.66.03-4.54.52-9.06,1.46-13.49-8.39,1.73-16.42,3.64-24.26,5.91-2.5.66-4.28,0-5.18-1.89-.88-2.08,0-3.81,2.5-5.19,9.1-5.01,19.45-9.16,30.69-12.62,12.3-32.86,44.6-56.52,82.59-57.21,29.07-.51,53.69,12.49,70.46,31.64,1.97,2.24,2.13,3.94.35,5.7s-3.57,1.54-5.91-.35c-12.84-10.55-31.92-17.63-51.01-17.63-25.86,0-49.05,11.93-63.71,30.42,14.03-2.37,28.23-3.58,42.46-3.63,67.78,0,121.3,25.23,121.3,57.9l.05-.03Zm-93.76,111.65h-19.41v-65.59l18.07-10.24c2.18-1.22,4.8-.24,4.8,2.44v69.98c-.01,1.89-1.56,3.42-3.45,3.4h0Zm-39.17,0c-1.22,0-2.22-.97-2.23-2.19v-48.4c-.05-1.6.83-3.09,2.26-3.82l13.65-7.74v62.14h-13.67Z\" style=\"fill:#fff; stroke-width:0px;\"/></svg>", "caixa": "<svg viewBox=\"130 272.3 940 655.4\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" version=\"1.1\" id=\"caixa-Elemento_síntese\" x=\"0px\" y=\"0px\" style=\"enable-background:new 0 0 1200 1200;\" xml:space=\"preserve\"> <style type=\"text/css\"> .st0{fill-rule:evenodd;clip-rule:evenodd;fill:url(#caixa-Fundo_00000000939487831644181630000003594117832924292003_);} .st1{fill-rule:evenodd;clip-rule:evenodd;fill:url(#caixa-SVGID_1_);} .st2{fill-rule:evenodd;clip-rule:evenodd;fill:url(#caixa-SVGID_00000046304337903555079280000005892258433125875114_);} .st3{fill-rule:evenodd;clip-rule:evenodd;fill:url(#caixa-SVGID_00000031928693365053473490000015600989032242606015_);} .st4{fill-rule:evenodd;clip-rule:evenodd;fill:url(#caixa-SVGID_00000150103747200683841740000009536606115408647305_);} .st5{fill-rule:evenodd;clip-rule:evenodd;fill:url(#caixa-SVGID_00000132066982869902056210000013751318676889565884_);} </style> <linearGradient id=\"caixa-Fundo_00000094580406982042925050000004890586191654245804_\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"600\" x2=\"1200\" y2=\"600\"> <stop offset=\"0\" style=\"stop-color:#0066B3\"/> <stop offset=\"0.1465\" style=\"stop-color:#147EB1\"/> <stop offset=\"0.3642\" style=\"stop-color:#2C9BAF\"/> <stop offset=\"0.5809\" style=\"stop-color:#3EAFAE\"/> <stop offset=\"0.7942\" style=\"stop-color:#48BCAD\"/> <stop offset=\"1\" style=\"stop-color:#4CC0AD\"/> </linearGradient> <g id=\"caixa-X_00000021806585651733893900000017915488996506101687_\"> <linearGradient id=\"caixa-SVGID_1_\" gradientUnits=\"userSpaceOnUse\" x1=\"37412.3125\" y1=\"-29454.0312\" x2=\"37412.3125\" y2=\"-18450.8203\" gradientTransform=\"matrix(2.834607e-02 0 0 -2.834607e-02 -348.822 92.8289)\"> <stop offset=\"0\" style=\"stop-color:#DCDDDF\"/> <stop offset=\"1.176470e-02\" style=\"stop-color:#DCDDDF\"/> <stop offset=\"0.2\" style=\"stop-color:#E6E7E8\"/> <stop offset=\"1\" style=\"stop-color:#F1F1F2\"/> </linearGradient> <polygon class=\"st1\" points=\"726.5,615.8 537.9,804.3 600.8,927.7 605,927.7 885.4,927.7 \"/> <linearGradient id=\"caixa-SVGID_00000070799618322109899600000000083620128352095113_\" gradientUnits=\"userSpaceOnUse\" x1=\"31228.6602\" y1=\"-16343.4326\" x2=\"31228.6602\" y2=\"-7320.7998\" gradientTransform=\"matrix(2.834607e-02 0 0 -2.834607e-02 -348.822 92.8289)\"> <stop offset=\"0\" style=\"stop-color:#DCDDDF\"/> <stop offset=\"1.176470e-02\" style=\"stop-color:#DCDDDF\"/> <stop offset=\"0.2\" style=\"stop-color:#E6E7E8\"/> <stop offset=\"1\" style=\"stop-color:#F1F1F2\"/> </linearGradient> <polygon style=\"fill-rule:evenodd;clip-rule:evenodd;fill:url(#caixa-SVGID_00000070799618322109899600000000083620128352095113_);\" points=\" 473.6,584.2 758.1,584.2 662.1,395.7 662.1,395.7 599.2,272.3 314.7,272.3 \"/> <linearGradient id=\"caixa-SVGID_00000037667024450206656290000006644616175465018789_\" gradientUnits=\"userSpaceOnUse\" x1=\"27413.5781\" y1=\"-19661.3672\" x2=\"27413.5781\" y2=\"-28243.9688\" gradientTransform=\"matrix(2.834607e-02 0 0 -2.834607e-02 -348.822 92.8289)\"> <stop offset=\"0\" style=\"stop-color:#FAA831\"/> <stop offset=\"1.176470e-02\" style=\"stop-color:#FAA831\"/> <stop offset=\"0.9882\" style=\"stop-color:#F58634\"/> <stop offset=\"1\" style=\"stop-color:#F58634\"/> </linearGradient> <polygon style=\"fill-rule:evenodd;clip-rule:evenodd;fill:url(#caixa-SVGID_00000037667024450206656290000006644616175465018789_);\" points=\" 130,927.7 414.6,927.7 537.9,804.3 537.9,804.4 726.5,615.8 441.9,615.8 \"/> <linearGradient id=\"caixa-SVGID_00000078725332435080613690000011119818681680575617_\" gradientUnits=\"userSpaceOnUse\" x1=\"42858.9648\" y1=\"-8201.0557\" x2=\"42858.9648\" y2=\"-15463.2402\" gradientTransform=\"matrix(2.834607e-02 0 0 -2.834607e-02 -348.822 92.8289)\"> <stop offset=\"0\" style=\"stop-color:#FAA831\"/> <stop offset=\"1.176470e-02\" style=\"stop-color:#FAA831\"/> <stop offset=\"1\" style=\"stop-color:#F58634\"/> </linearGradient> <polygon style=\"fill-rule:evenodd;clip-rule:evenodd;fill:url(#caixa-SVGID_00000078725332435080613690000011119818681680575617_);\" points=\" 785.5,272.3 662.1,395.7 758.1,584.2 1070,272.3 \"/> <linearGradient id=\"caixa-SVGID_00000031915850795450811040000013866814796315281582_\" gradientUnits=\"userSpaceOnUse\" x1=\"31283.6133\" y1=\"-22511.5664\" x2=\"37934.3477\" y2=\"-22511.5664\" gradientTransform=\"matrix(2.834607e-02 0 0 -2.834607e-02 -348.822 92.8289)\"> <stop offset=\"0\" style=\"stop-color:#CECFD1\"/> <stop offset=\"0.651\" style=\"stop-color:#D6D7D9\"/> <stop offset=\"0.9882\" style=\"stop-color:#DCDDDF\"/> <stop offset=\"1\" style=\"stop-color:#DCDDDF\"/> </linearGradient> <polygon style=\"fill-rule:evenodd;clip-rule:evenodd;fill:url(#caixa-SVGID_00000031915850795450811040000013866814796315281582_);\" points=\" 726.5,615.8 537.9,804.3 559.2,846 \"/> </g> </svg>", "inter": "<svg viewBox=\"56.3 186.5 399.4 139.1\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\"> <g clip-path=\"url(#inter-clip0_7456_10788)\"> <path d=\"M243.737 299.079H266.58V323.666H247.596C227.615 323.666 215.353 316.757 215.353 291.423V236.524H201.784C199.419 236.524 198.174 233.66 199.792 231.918L239.068 187.351C240.749 185.546 243.799 186.728 243.799 189.218V211.937H266.456V236.524H243.799V299.079H243.737ZM162.321 210.132C148.69 210.132 138.481 217.975 133.502 230.299H132.568V211.875H105.492V323.666H133.938V237.022H152.922C161.201 237.022 164.251 238.765 164.251 247.603V323.666H192.696V242.063C192.634 219.593 181.866 210.132 162.321 210.132ZM56.3188 323.666H84.7645V211.875H56.3188V323.666ZM428.478 231.669H427.295V211.875H399.036V323.666H429.163V238.578H455.679V210.132H452.006C438.064 210.132 431.901 216.294 428.478 231.669ZM385.841 264.907V273.372H300.566C302.122 289.992 312.517 301.009 328.576 301.009C342.954 301.009 353.349 293.353 355.465 283.892H385.778C379.429 307.482 357.768 325.533 328.14 325.533C293.594 325.533 270.128 300.947 270.128 268.704C270.128 236.461 292.785 210.132 328.887 210.132C362.997 210.132 385.841 233.598 385.841 264.907ZM301.437 252.769H356.461C352.166 241.566 343.079 233.536 329.012 233.536C316.687 233.598 305.857 240.072 301.437 252.769Z\" fill=\"#fff\"/> </g> <defs> <clipPath id=\"inter-clip0_7456_10788\"> <rect width=\"512\" height=\"512\" fill=\"white\"/> </clipPath> </defs> </svg>", "c6": "<svg viewBox=\"109 178 294 155.4\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\"> <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M208.257 281.901C213.39 277.492 216.742 271.7 218.319 264.524H269.025C266.696 285.028 258.279 301.636 243.772 314.349C229.265 327.06 211.403 333.417 190.192 333.417C174.727 333.417 160.8 330.086 148.415 323.422C136.031 316.757 126.363 307.497 119.418 295.638C112.472 283.781 109 270.469 109 255.708C109 240.946 112.472 227.636 119.418 215.777C126.363 203.92 136.031 194.659 148.415 187.995C160.8 181.332 174.727 178 190.192 178C211.062 178 228.684 184.135 243.055 196.402C257.424 208.671 265.909 224.747 268.509 244.636H218.522C216.4 238.075 212.773 232.796 207.641 228.797C202.511 224.798 196.763 222.799 190.395 222.799C181.637 222.799 174.572 225.825 169.201 231.873C163.827 237.922 161.142 245.867 161.142 255.708C161.142 265.482 163.846 273.392 169.252 279.44C174.658 285.489 181.705 288.513 190.395 288.513C197.171 288.513 203.125 286.309 208.257 281.901ZM388.223 241.494C398.072 250.756 403 262.73 403 277.417C403 294.203 397.331 307.732 385.996 318.007C374.658 328.28 359.715 333.417 341.17 333.417C322.844 333.417 307.938 328.261 296.457 317.952C284.975 307.64 279.235 294.275 279.235 277.85C279.235 268.88 280.812 259.854 283.961 250.773C287.113 241.695 291.983 231.764 298.577 220.982L321.888 182.977L371.133 182.966L343.561 227.82C346.313 227.675 348.486 227.603 350.083 227.603C365.656 227.603 378.368 232.233 388.223 241.494ZM354.973 291.199C358.519 287.655 360.295 283.06 360.295 277.417C360.295 271.773 358.519 267.143 354.973 263.525C351.422 259.907 346.822 258.098 341.17 258.098C335.521 258.098 330.919 259.907 327.373 263.525C323.821 267.143 322.046 271.773 322.046 277.417C322.046 283.06 323.821 287.655 327.373 291.199C330.919 294.745 335.521 296.517 341.17 296.517C346.822 296.517 351.422 294.745 354.973 291.199Z\" fill=\"#fff\"/> </svg>", "picpay": "<svg viewBox=\"154.3 168 203.5 176\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\"> <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M216.452 199.601H186.197V226.466H214.802C232.945 226.466 243.252 235.273 243.252 251.343C243.252 267.825 232.945 276.839 214.802 276.839H186.197V226.466H154.269V344.004H186.197V303.708H216.452C253.151 303.708 274.18 283.795 274.18 250.212C274.18 218.279 253.151 199.601 216.452 199.601Z\" fill=\"#fff\"/> <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M293.609 232.072H357.731V167.996H293.609V232.072ZM304.308 221.396H347.059V178.68H304.308V221.396ZM336.348 210.72H314.973V189.36H336.348V210.72Z\" fill=\"#fff\"/> </svg>", "mercadopago": "<svg viewBox=\"90 129 332 254\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\"> <path d=\"M254.839 133.781C164.892 134.683 92.4993 186.979 93.137 250.594C93.7747 314.207 167.252 370.034 257.2 369.131C347.148 368.229 419.487 310.935 418.85 247.326C418.211 183.716 344.783 132.878 254.839 133.781Z\" fill=\"#00BCFF\"/> <path d=\"M202.646 213.889C202.566 214.065 200.993 215.902 202.04 217.354C204.592 220.886 212.392 222.847 220.238 220.816C224.911 219.607 230.861 214.266 236.625 209.107C242.122 203.477 248.446 198.923 255.327 195.641C259.727 193.809 264.551 193.622 269.061 195.107C273.645 196.936 277.91 199.626 281.666 203.06C292.674 212.025 337.002 253.951 344.663 261.197C367.866 250.246 391.917 241.622 416.524 235.429C413.097 213.715 401.058 193.104 382.745 176.996C357.563 188.997 324.656 196.36 294.263 180.345C283.939 175.308 272.805 172.627 261.53 172.465C237.553 173.323 227.278 184.9 216.406 197.157L202.646 213.889Z\" fill=\"white\"/> <path d=\"M342.925 265.824C342.403 265.318 290.803 216.393 279.127 206.889C275.053 202.962 270.052 200.401 264.711 199.506C262.415 199.327 260.107 199.596 257.896 200.3C251.087 203.215 244.804 207.445 239.338 212.794C232.924 218.56 226.874 223.988 221.22 225.449C214.387 227.073 207.25 225.961 201.08 222.311C199.634 221.354 198.463 219.965 197.702 218.302C197.279 217.028 197.209 215.642 197.5 214.325C197.791 213.007 198.431 211.816 199.336 210.903L213.272 193.897C214.896 192.073 216.525 190.244 218.202 188.448C213.86 189.214 209.574 190.326 205.378 191.777C200.546 193.606 195.511 194.697 190.411 195.019C185.263 194.495 180.144 193.664 175.075 192.527C159.961 188.768 145.189 183.471 130.951 176.705C111.066 193.408 98.2123 213.799 94.5654 236.563C97.4545 237.375 105.023 239.202 106.979 239.661C152.467 250.359 166.713 261.706 169.301 264.081C170.789 262.19 172.648 260.697 174.736 259.715C176.824 258.733 179.087 258.288 181.355 258.413C183.622 258.538 185.835 259.23 187.83 260.436C189.823 261.642 191.543 263.331 192.862 265.378C195.895 262.611 199.699 261.088 203.635 261.062C205.846 261.064 208.042 261.467 210.137 262.254C212.166 262.949 214.039 264.114 215.629 265.671C217.22 267.229 218.492 269.143 219.361 271.286C221.335 270.273 223.483 269.745 225.66 269.739C228.264 269.749 230.839 270.35 233.227 271.504C236.547 273.183 239.256 276.057 240.911 279.656C242.566 283.255 243.066 287.365 242.333 291.315C242.932 291.237 243.535 291.196 244.139 291.191C248.909 291.151 253.501 293.205 256.91 296.9C260.319 300.595 262.266 305.632 262.324 310.904C262.358 314.183 261.651 317.417 260.267 320.315C264.995 323.441 270.436 324.993 275.937 324.784C277.308 324.771 278.662 324.445 279.914 323.826C281.166 323.207 282.287 322.309 283.209 321.187C283.655 320.479 284.118 319.649 283.673 319.058L270.712 303.467C270.712 303.467 268.584 301.284 269.271 300.428C269.981 299.546 271.297 300.787 272.23 301.63C278.805 307.579 286.848 316.579 286.848 316.579C286.989 316.676 287.523 317.822 290.47 318.376C292.233 318.696 294.034 318.621 295.769 318.156C297.503 317.69 299.133 316.843 300.564 315.664C301.372 314.901 302.11 314.049 302.765 313.123C302.721 313.172 302.672 313.216 302.618 313.253C303.501 311.872 303.936 310.202 303.853 308.511C303.77 306.821 303.172 305.209 302.158 303.939L287.025 285.533C287.025 285.533 284.864 283.366 285.589 282.487C286.23 281.716 287.614 282.855 288.562 283.705C293.335 288.032 300.097 295.378 306.575 302.26C308.727 303.836 311.274 304.617 313.85 304.493C316.428 304.369 318.9 303.344 320.913 301.567C322.567 300.535 323.929 299.016 324.847 297.178C325.765 295.341 326.203 293.257 326.115 291.158C325.765 288.535 324.629 286.118 322.889 284.292L302.251 261.801C302.251 261.801 300.068 259.785 300.824 258.751C301.442 257.877 302.844 259.109 303.777 259.95C310.339 265.902 328.122 283.574 328.122 283.574C330.211 285.033 332.645 285.77 335.113 285.691C337.58 285.612 339.969 284.72 341.973 283.13C343.262 282.278 344.342 281.091 345.12 279.671C345.899 278.252 346.351 276.644 346.439 274.985C346.483 273.27 346.191 271.565 345.585 269.983C344.979 268.403 344.071 266.984 342.925 265.824Z\" fill=\"white\"/> <path d=\"M244.181 295.582C241.788 295.978 239.426 296.583 237.118 297.388C236.864 297.211 237.295 295.798 237.582 294.985C237.882 294.179 241.912 280.266 231.699 275.555C229.411 274.229 226.798 273.753 224.25 274.199C221.701 274.646 219.353 275.99 217.553 278.032C217.133 278.528 216.939 278.489 216.886 277.869C216.799 275.28 215.981 272.783 214.548 270.732C213.114 268.679 211.136 267.173 208.891 266.426C205.711 265.379 202.313 265.496 199.202 266.758C196.092 268.019 193.436 270.36 191.629 273.43C191.274 270.697 190.098 268.175 188.288 266.272C186.478 264.368 184.143 263.192 181.657 262.936C179.172 262.68 176.683 263.357 174.592 264.858C172.501 266.359 170.931 268.597 170.134 271.209C169.338 273.822 169.361 276.657 170.202 279.257C171.043 281.856 172.652 284.068 174.767 285.535C176.884 287.002 179.384 287.638 181.865 287.342C184.345 287.044 186.661 285.831 188.438 283.898C188.502 283.962 188.528 284.077 188.499 284.311C187.785 288.117 188.335 292.085 190.049 295.486C191.764 298.887 194.528 301.494 197.834 302.831C199.621 303.572 201.551 303.783 203.432 303.442C205.312 303.102 207.079 302.221 208.556 300.891C209.432 300.195 209.577 300.483 209.462 301.403C209.112 304.252 209.655 310.339 217.415 313.719C219.339 314.738 221.507 315.043 223.599 314.591C225.691 314.14 227.593 312.955 229.025 311.212C230.009 310.206 230.282 310.366 230.349 311.911C230.503 314.94 231.459 317.854 233.097 320.29C234.735 322.727 236.983 324.581 239.563 325.619C242.143 326.658 244.939 326.838 247.607 326.135C250.274 325.432 252.696 323.88 254.57 321.668C256.443 319.456 257.686 316.685 258.147 313.695C258.606 310.706 258.262 307.631 257.156 304.854C256.049 302.076 254.23 299.717 251.924 298.068C249.619 296.42 246.927 295.556 244.183 295.582H244.181Z\" fill=\"white\"/> <path d=\"M254.763 129.012C163.102 129.932 89.3414 184.575 90.0044 250.684C90.0215 252.393 90.0502 257.111 90.0562 257.71C90.7596 327.852 156.273 384 257.289 382.987C358.916 381.967 422.697 324.533 421.994 254.392L421.924 247.354C421.259 181.244 346.416 128.092 254.763 129.012ZM414.307 234.13C390.452 240.219 367.19 248.844 344.844 259.883C328.945 244.853 292.214 210.243 282.28 202.17C278.424 198.656 274.05 195.904 269.35 194.034C267.303 193.343 265.174 192.997 263.036 193.008C260.313 193.075 257.617 193.606 255.042 194.58C248.155 197.826 241.824 202.352 236.323 207.965L236.01 208.244C230.343 213.326 224.486 218.585 220.026 219.728C218.075 220.237 216.078 220.504 214.072 220.527C212.062 220.733 210.036 220.496 208.107 219.832C206.178 219.168 204.386 218.088 202.836 216.656C202.553 216.264 202.73 215.628 203.369 214.707L203.451 214.583L217.141 197.945C227.868 185.842 238.002 174.414 261.579 173.579C261.971 173.564 262.367 173.551 262.755 173.548C273.471 173.923 284.026 176.573 293.844 181.355C307.043 188.477 321.535 192.165 336.21 192.134C352.26 191.667 368.015 187.332 382.378 179.432C399.36 194.907 410.709 213.636 414.307 234.13ZM254.863 136.098C303.514 135.61 347.204 150.59 376.715 174.577C364.01 181.154 350.209 184.76 336.173 185.17C322.44 185.184 308.879 181.721 296.531 175.046C285.86 169.795 274.363 166.915 262.695 166.57C262.252 166.574 261.804 166.587 261.365 166.602C247.315 166.515 233.713 172.012 223.04 182.09C216.52 182.533 210.081 183.9 203.879 186.157C199.521 187.814 194.982 188.823 190.381 189.158C188.647 189.175 185.524 189.031 185.243 189.02C168.658 185.965 152.374 181.161 136.612 174.674C165.592 151.432 207.764 136.571 254.863 136.098ZM130.917 179.522C151.251 188.472 175.88 195.293 183.652 195.772C185.819 195.907 188.13 196.155 190.438 196.137C195.63 195.807 200.756 194.7 205.675 192.848C208.606 191.907 211.838 190.881 215.242 190.127C214.339 191.122 213.442 192.132 212.539 193.153L198.638 210.122C197.578 211.181 196.835 212.572 196.506 214.109C196.179 215.647 196.28 217.259 196.797 218.734C197.633 220.597 198.932 222.159 200.542 223.236C205.122 226.033 210.293 227.428 215.52 227.274C217.522 227.27 219.518 227.018 221.47 226.525C227.356 225.006 233.491 219.491 239.984 213.665C245.36 208.429 251.519 204.266 258.187 201.359C259.849 200.853 261.562 200.576 263.286 200.534C263.728 200.526 264.171 200.551 264.609 200.609C269.772 201.492 274.603 203.979 278.541 207.779C290.19 217.261 341.796 266.18 342.304 266.663C343.329 267.716 344.141 268.999 344.684 270.425C345.227 271.851 345.49 273.389 345.455 274.935C345.377 276.418 344.97 277.856 344.27 279.122C343.569 280.388 342.599 281.443 341.44 282.195C339.468 283.684 337.148 284.509 334.759 284.573C332.661 284.596 330.6 283.959 328.814 282.736C328.627 282.567 310.937 264.989 304.429 259.087C303.613 258.153 302.544 257.537 301.385 257.332C301.129 257.329 300.875 257.391 300.643 257.515C300.412 257.638 300.209 257.818 300.052 258.043C299.052 259.433 300.207 261.337 301.559 262.578L322.243 285.116C323.785 286.744 324.801 288.886 325.134 291.213C325.205 293.118 324.799 295.008 323.957 296.671C323.117 298.335 321.876 299.707 320.371 300.636C318.261 302.314 315.746 303.262 313.145 303.36C311.068 303.38 309.029 302.719 307.289 301.459L304.324 298.293C298.901 292.514 293.303 286.535 289.212 282.838C288.385 281.915 287.308 281.311 286.146 281.119C285.903 281.117 285.665 281.17 285.444 281.278C285.223 281.385 285.024 281.543 284.863 281.741C284.407 282.313 284.094 283.336 285.27 285.018C285.585 285.469 285.935 285.892 286.314 286.28L301.424 304.667C302.296 305.737 302.813 307.104 302.89 308.541C302.966 309.979 302.596 311.401 301.842 312.573L301.32 313.317C300.888 313.845 300.429 314.344 299.944 314.813C297.85 316.548 295.295 317.471 292.675 317.441C291.999 317.451 291.323 317.395 290.656 317.273C289.567 317.189 288.53 316.718 287.7 315.932L287.512 315.725C286.691 314.801 279.082 306.384 272.801 300.701C272.019 299.801 270.992 299.208 269.878 299.013C269.624 299.013 269.372 299.075 269.14 299.192C268.909 299.308 268.703 299.478 268.535 299.691C267.323 301.195 269.194 303.404 269.986 304.215L282.867 319.612C282.761 319.957 282.604 320.28 282.4 320.564C281.95 321.266 280.426 322.99 275.813 323.676C275.254 323.761 274.69 323.805 274.125 323.807C269.741 323.54 265.466 322.185 261.617 319.843C262.948 316.631 263.523 313.097 263.289 309.57C263.053 306.043 262.016 302.636 260.274 299.666C258.532 296.696 256.14 294.26 253.321 292.584C250.501 290.907 247.346 290.043 244.148 290.074C243.924 290.076 243.685 290.086 243.462 290.096C243.966 286.094 243.28 282.017 241.507 278.478C239.733 274.939 236.97 272.131 233.631 270.478C231.119 269.263 228.409 268.632 225.671 268.622C223.681 268.632 221.711 269.047 219.86 269.847C217.884 265.714 214.509 262.609 210.474 261.213C208.276 260.377 205.968 259.951 203.644 259.955C199.834 259.969 196.129 261.323 193.066 263.822C191.642 261.886 189.866 260.304 187.852 259.179C185.839 258.053 183.634 257.411 181.381 257.294C179.13 257.176 176.882 257.586 174.785 258.496C172.688 259.407 170.789 260.797 169.215 262.576C165.217 259.267 149.386 248.384 107.199 238.244C105.185 237.761 100.607 236.362 97.7243 235.46C101.463 214.538 113.274 195.347 130.918 179.522H130.917ZM210.186 299.837L209.727 299.391L209.267 299.396C208.794 299.439 208.346 299.645 207.986 299.984C206.193 301.54 204 302.428 201.721 302.522C200.519 302.523 199.327 302.279 198.203 301.803C195.102 300.56 192.513 298.115 190.916 294.924C189.319 291.732 188.823 288.011 189.52 284.45C189.568 284.192 189.552 283.923 189.474 283.673C189.397 283.423 189.26 283.2 189.079 283.027L188.384 282.412L187.747 283.097C185.892 285.129 183.392 286.279 180.779 286.304C178.829 286.332 176.913 285.738 175.26 284.592C173.606 283.446 172.285 281.798 171.458 279.844C170.629 277.891 170.328 275.716 170.59 273.581C170.853 271.446 171.667 269.44 172.935 267.806C174.204 266.174 175.874 264.98 177.743 264.371C179.613 263.762 181.602 263.762 183.472 264.372C185.344 264.982 187.017 266.177 188.291 267.812C189.565 269.446 190.386 271.452 190.654 273.587L191.034 276.59L192.502 274.03C194.157 271.125 196.636 268.908 199.552 267.727C202.469 266.546 205.659 266.467 208.625 267.5C210.674 268.188 212.478 269.568 213.782 271.446C215.086 273.324 215.827 275.605 215.899 277.97C216.023 279.427 216.963 279.489 217.145 279.487C217.372 279.467 217.592 279.395 217.793 279.277C217.993 279.158 218.169 278.995 218.31 278.796C219.261 277.676 220.41 276.783 221.687 276.171C222.962 275.561 224.339 275.244 225.73 275.243C227.659 275.27 229.563 275.724 231.331 276.58C240.911 281.007 236.722 294.447 236.673 294.584C235.872 296.812 235.849 297.794 236.625 298.351L237.004 298.543L237.283 298.54C237.918 298.455 238.538 298.269 239.125 297.988C240.742 297.261 242.455 296.825 244.197 296.695H244.202C245.911 296.678 247.606 297.034 249.191 297.741C250.776 298.448 252.22 299.494 253.441 300.817C254.662 302.141 255.635 303.716 256.307 305.455C256.977 307.193 257.332 309.06 257.35 310.948C257.369 312.837 257.051 314.709 256.414 316.46C255.778 318.211 254.835 319.806 253.64 321.153C252.446 322.501 251.022 323.574 249.451 324.312C247.88 325.05 246.192 325.438 244.484 325.454C241.134 325.51 237.892 324.124 235.445 321.589C232.997 319.052 231.536 315.566 231.37 311.866C231.344 311.208 231.264 309.459 229.921 309.472C229.311 309.556 228.753 309.889 228.354 310.407C226.714 312.377 224.432 313.544 222.01 313.654C220.563 313.635 219.132 313.307 217.796 312.688C210.356 309.438 210.198 303.816 210.475 301.552C210.545 301.261 210.555 300.955 210.506 300.659C210.455 300.362 210.347 300.081 210.186 299.837ZM257.126 361.82C168.991 362.705 97.0403 312.89 96.4153 250.56C96.4037 248.069 96.507 245.578 96.7251 243.099C97.4303 243.278 104.448 245.057 105.901 245.403C148.993 255.528 163.307 266.361 165.728 268.413C164.735 271.128 164.364 274.075 164.648 276.991C164.932 279.906 165.864 282.7 167.359 285.125C168.853 287.549 170.866 289.53 173.218 290.89C175.57 292.25 178.188 292.948 180.839 292.921C181.83 292.913 182.819 292.802 183.791 292.589C184.461 296.112 185.947 299.383 188.105 302.082C190.262 304.782 193.016 306.815 196.096 307.986C197.933 308.76 199.882 309.156 201.847 309.152C203.083 309.147 204.314 308.966 205.509 308.614C207.019 312.034 209.354 314.928 212.255 316.978C215.156 319.028 218.511 320.153 221.951 320.23C223.628 320.213 225.289 319.868 226.858 319.211C228.081 322.424 230.01 325.25 232.469 327.434C234.928 329.619 237.839 331.091 240.94 331.721C244.041 332.349 247.233 332.114 250.227 331.036C253.223 329.959 255.925 328.072 258.092 325.547C263.026 328.656 268.558 330.421 274.227 330.695C275.041 330.684 275.852 330.619 276.659 330.5C278.75 330.409 280.799 329.826 282.669 328.79C284.538 327.754 286.186 326.289 287.502 324.493C287.75 324.107 287.971 323.701 288.163 323.279C289.839 323.825 291.576 324.106 293.323 324.117C297.096 323.996 300.729 322.518 303.671 319.906C306.78 317.601 308.946 314.038 309.703 309.982C309.709 309.937 309.714 309.893 309.716 309.847C310.863 310.093 312.029 310.211 313.198 310.199C317.013 310.109 320.714 308.769 323.835 306.35C326.212 304.793 328.163 302.554 329.485 299.872C330.805 297.189 331.447 294.161 331.342 291.106C332.503 291.361 333.686 291.484 334.871 291.475C338.43 291.397 341.89 290.18 344.834 287.973C346.79 286.622 348.429 284.778 349.617 282.591C350.805 280.405 351.507 277.938 351.667 275.392C351.868 271.849 351.06 268.323 349.357 265.309C370.702 255.419 392.764 247.531 415.312 241.731C415.46 243.596 415.551 245.473 415.57 247.362C416.195 309.688 345.259 360.936 257.127 361.821L257.126 361.82Z\" fill=\"#0A0080\"/> </svg>", "xp": "<svg viewBox=\"90 106 332 299\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:v=\"https://vecta.io/nano\" fill=\"none\"><path d=\"M165 263h257v86c0 30.928-25.072 56-56 56H165V263z\" fill=\"#fff\"/><path d=\"M331.593 336.962h37.568c14.05 0 23.823-6.407 23.823-19.526s-9.773-19.527-23.823-19.527h-37.568v39.053zm0 68.038h50.091C408.256 405 422 391.27 422 364.727v-27.765h-.916c-7.636 23.188-27.489 30.205-51.007 30.205h-37.262c-.916 0-1.222.305-1.222 1.221V405zm-70.553-87.564l38.483 37.222v-74.445l-38.483 37.223zM130.316 405h169.207v-8.543c0-14.95 5.193-23.493 17.104-28.069v-.916h-47.341c-2.443 0-3.36-.305-5.192-2.135l-24.74-25.629-25.656 25.934c-1.221 1.22-2.138 1.83-4.581 1.83h-38.179c-2.138 0-2.138-1.22-.916-2.44l48.869-47.291-49.785-48.206c-1.222-1.221-.916-2.441 1.222-2.441h38.483c2.138 0 3.055.305 4.276 1.83l26.878 26.849 25.351-26.849c1.221-1.22 2.138-1.83 3.97-1.83h100.486c23.212 0 43.676 7.627 51.312 30.815H422V146.273C422 119.73 408.256 106 381.684 106H130.316C103.744 106 90 119.73 90 146.273v218.759C90 391.27 103.744 405 130.316 405z\" fill=\"#121212\"/></svg>", "btg": "<svg viewBox=\"93 109 325.3 293.3\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\"> <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M377.196 226.272C348.91 226.272 335.926 238.284 335.926 265.736V269.949C335.926 295.997 347.209 308.633 373.795 308.633C382.297 308.633 390.798 307.073 396.827 302.237V305.357C396.827 320.019 390.489 324.855 375.65 324.855H366.768C361.686 324.945 359.38 325.853 356.316 330.917L356.301 330.911C330.814 371.613 286.566 396.482 238.346 396.482C161.408 396.482 98.8157 333.316 98.8157 255.674C98.8157 178.032 161.408 114.867 238.346 114.867C292.389 114.867 341.551 146.451 364.555 195.6H370.965C347.526 142.971 295.557 109 238.346 109C158.202 109 93 174.797 93 255.674C93 336.551 158.202 402.349 238.346 402.349C285.479 402.349 328.974 379.542 356.092 341.701H376.887C404.245 341.701 418.311 331.25 418.311 304.576V264.333C418.311 237.815 404.865 226.272 377.196 226.272ZM396.983 272.601C396.983 287.263 391.882 291.787 377.198 291.787C360.658 291.787 357.413 286.015 357.413 269.012V266.361C357.413 249.515 360.349 243.431 377.198 243.431C393.737 243.431 396.983 249.359 396.983 266.518V272.601ZM177.647 273.38V196.792L199.287 193.36V232.824C205.47 227.989 214.589 226.272 222.936 226.272C249.212 226.272 261.269 239.375 261.269 266.204V273.535C261.269 302.081 248.286 313.624 218.917 313.624C190.631 313.624 177.647 301.769 177.647 273.38ZM239.783 266.985C239.783 249.359 234.527 243.431 219.688 243.431C204.232 243.431 198.976 248.735 198.976 264.49V273.381C198.976 290.694 204.232 296.622 219.38 296.622C234.527 296.622 239.783 290.694 239.783 273.536V266.985ZM325.261 246.394L328.816 228.923H298.212V205.059L276.726 208.334V279.619C276.726 304.265 286.309 311.595 312.432 311.595H323.87L327.425 294.282H313.978C302.075 294.282 298.212 291.317 298.212 278.215V246.394H325.261Z\" fill=\"#fff\"/> </svg>", "neon": "<svg viewBox=\"105 137 301 238\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\"> <path d=\"M406 251.842L401.845 262.842C383.225 311.988 357.636 353.218 327.383 368.569C319.413 372.629 311.106 374.882 302.523 374.984C272.801 374.316 261.69 352.489 266.938 320.563L279.073 246.781C279.719 242.884 278.695 240.5 276.711 240.529C276.619 240.529 276.527 240.529 276.435 240.548C274.807 240.692 272.569 242.42 270.111 246.184H270.121C233.485 305.384 210.598 372.77 172.731 374.949C172.108 374.981 171.472 375 170.84 375C169.663 375 168.529 374.949 167.422 374.847C145.486 372.895 137.507 351.796 144.269 311.039L156.219 231.305C156.915 224.357 155.79 220.069 152.77 220.9C149.333 221.855 143.42 229.465 134.906 247.376L128.685 260.762H105L110.627 244.692C115.987 229.414 122.209 215.481 129.002 203.092C151.377 162.242 180.024 138 205 137.032C205.489 137.013 205.972 137 206.462 137C207.32 137 208.16 137.032 208.98 137.083C229.86 138.543 237.341 158.604 232.226 200.964L222.752 276.822L222.863 276.576L222.831 276.822L227.568 266.417C260.828 191.763 297.159 140.303 333.039 137.157C334.164 137.054 335.299 137.003 336.425 137.003C337.623 137.003 338.787 137.054 339.912 137.157C361.848 139.109 369.818 160.207 363.066 200.964L349.151 285.458C347.984 292.768 350.114 297.282 354.686 295.442H354.705C359.432 293.519 366.776 284.841 375.792 265.522L382.309 251.839H405.994L406 251.842Z\" fill=\"#fff\"/> <defs> <linearGradient id=\"neon-paint0_linear_5839_10826\" x1=\"0\" y1=\"256\" x2=\"512\" y2=\"256\" gradientUnits=\"userSpaceOnUse\"> <stop stop-color=\"#008FFF\"/> <stop offset=\"1\" stop-color=\"#00FFF2\"/> </linearGradient> </defs> </svg>", "pan": "<svg viewBox=\"181 121 150.3 249.9\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\"> <g clip-path=\"url(#pan-clip0)\"> <path d=\"M256 181.471C236.117 181.492 217.055 189.382 202.994 203.411C188.934 217.44 181.024 236.462 181 256.304V370.935H225.244V324.567L228.728 325.933C239.005 329.981 250.051 331.714 261.076 331.008C272.102 330.301 282.835 327.172 292.508 321.845C302.181 316.517 310.555 309.123 317.032 300.19C323.508 291.258 327.927 281.008 329.972 270.173C332.018 259.338 331.639 248.186 328.864 237.514C326.088 226.842 320.984 216.913 313.917 208.439C306.849 199.964 297.993 193.152 287.981 188.49C277.969 183.828 267.048 181.432 256 181.471V181.471ZM256 287.01C249.918 287.01 243.972 285.21 238.914 281.838C233.856 278.466 229.914 273.673 227.586 268.065C225.258 262.458 224.648 256.287 225.834 250.333C227.019 244.38 229.947 238.911 234.247 234.618C238.547 230.325 244.027 227.401 249.992 226.215C255.957 225.029 262.141 225.635 267.761 227.956C273.381 230.277 278.186 234.209 281.567 239.255C284.948 244.301 286.754 250.234 286.756 256.304C286.753 264.444 283.512 272.25 277.745 278.008C271.978 283.765 264.157 287.003 256 287.01V287.01Z\" fill=\"#fff\"/> <path d=\"M225.244 121H181V165.152H225.244V121Z\" fill=\"#fff\"/> </g> <defs> <clipPath id=\"pan-clip0\"> <rect width=\"150\" height=\"250\" fill=\"white\" transform=\"translate(181 121)\"/> </clipPath> </defs> </svg>", "sicredi": "<svg viewBox=\"90 86 332 339.9\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\"> <g clip-path=\"url(#sicredi-clip0_20712_48002)\"> <path d=\"M181.597 212.935C172.841 212.954 164.273 213.625 155.723 214.03C145.392 214.519 135.041 215.197 124.724 216.348C117.369 217.169 109.991 218.011 102.592 218.528C98.5803 218.809 94.5894 219.382 90.2947 219.823C90 218.034 90 216.245 90 214.158C91.1941 214.352 91.1427 213.456 91.3233 212.722C94.4675 199.946 99.2246 187.757 105.289 176.12C110.703 165.731 117.113 155.957 124.695 146.969C127.194 144.006 129.772 141.139 132.729 138.423C134.535 139.439 135.644 140.741 136.446 142.487C146.345 164.04 159.488 183.516 174.547 201.759C176.719 204.39 178.919 206.996 181.081 209.634C181.82 210.536 182.914 211.422 181.597 212.935Z\" fill=\"#fff\"/> <path d=\"M275.187 86C275.083 87.5428 276.417 87.1733 277.277 87.6783C277.791 89.9382 276.91 91.6887 275.958 93.4003C265.916 111.462 259.812 130.935 255.323 150.985C254.842 153.134 254.354 155.278 253.635 157.361C253.396 158.053 252.87 158.404 251.874 158.356C247.489 153.546 243.349 148.805 239.233 144.043C235.39 139.596 231.682 135.028 227.724 130.687C217.495 119.469 206.607 108.888 195.891 98.142C195.509 97.7584 195.179 97.322 194.692 96.7563C198.04 94.6157 201.779 93.7865 205.351 92.7576C214.18 90.2149 223.128 88.1181 232.314 87.2474C232.671 87.2136 232.989 86.7771 233.212 86.2641C247.024 86 260.95 86 275.187 86Z\" fill=\"#fff\"/> <path d=\"M258.725 354.07C261.864 363.16 264.637 372.208 267.736 381.144C272.159 393.9 277.111 406.462 282.265 418.941C284.006 423.156 283.708 423.318 279.146 423.976C276.322 424.383 273.301 423.791 270.757 425.585C261.572 425.856 252.284 425.856 242.684 425.856C242.8 424.294 241.568 424.604 240.811 424.553C227.565 423.659 214.719 420.736 201.864 416.75C200.807 414.026 202.913 412.991 204.293 411.819C209.844 407.106 215.104 402.098 220.289 396.987C233.048 384.411 244.046 370.356 254.955 356.215C255.831 355.078 256.431 353.302 258.725 354.07Z\" fill=\"#fff\"/> <path d=\"M91.5767 299.391C94.9951 294.695 99.8056 291.577 104.332 288.242C119.472 277.087 135.453 267.252 152.454 259.152C170.662 250.477 189.574 243.852 209.513 240.561C213.789 239.856 218.292 239.969 222.674 240.776C232.424 242.572 232.339 250.179 227.592 255.962C221.604 263.257 214.859 269.926 208.697 277.086C201.905 284.979 195.398 293.118 188.782 301.162C187.74 302.43 186.778 303.762 185.6 305.199C181.494 307.805 176.966 307.379 172.723 307.483C151.332 308.01 129.964 307.573 108.768 304.171C104.306 303.455 99.9082 302.388 95.47 301.538C94.0564 301.267 92.89 300.493 91.5767 299.391Z\" fill=\"#fff\"/> <path d=\"M181.73 213.139C178.002 207.819 173.509 203.396 169.63 198.475C155.104 180.048 142.237 160.622 133.013 138.685C142.812 140.135 152.313 143.114 161.766 146.265C185.318 154.116 207.578 164.628 228.137 178.614C236.135 184.056 243.796 189.924 250.403 197.052C253.038 199.895 255.261 202.979 256.402 206.765C257.947 211.892 255.126 216.219 249.789 216.467C243.527 216.757 237.294 216.338 231.085 215.347C228.063 214.865 224.945 214.779 221.908 214.667C214.659 214.399 207.435 213.565 200.154 213.813C194.115 214.018 188.1 212.784 181.73 213.139Z\" fill=\"#fff\"/> <path d=\"M258.945 353.901C253.877 360.515 248.832 366.885 243.737 373.215C231.499 388.423 218.187 402.588 203.059 414.985C202.637 415.331 202.277 415.754 201.786 416.347C200.023 415.953 200.651 414.498 200.678 413.433C200.828 407.638 200.449 401.855 200.525 396.052C200.804 374.953 204.18 354.388 210.05 334.177C213.363 322.767 217.588 311.706 223.24 301.252C225.841 296.442 228.716 291.715 233.533 288.634C239.259 284.971 244.485 286.645 246.294 293.249C247.792 298.716 248.67 304.371 249.546 309.985C251.763 324.182 255.141 338.116 258.737 352.006C258.874 352.533 258.879 353.095 258.945 353.901Z\" fill=\"#fff\"/> <path d=\"M251.724 158.494C253.832 149.691 255.875 141.037 258.294 132.489C262.692 116.941 268.624 102.013 277.252 88.0178C282.365 95.9514 285.965 104.671 289.376 113.454C294.341 126.24 298.14 139.382 300.967 152.815C304.175 168.056 305.268 183.459 304.537 198.976C304.364 202.642 303.441 206.325 301.438 209.617C298.873 213.834 294.139 214.654 290.543 211.325C288.201 209.157 286.155 206.765 284.412 204.041C274.839 189.077 264.348 174.768 253.312 160.853C252.77 160.169 252.321 159.413 251.724 158.494Z\" fill=\"#fff\"/> <path d=\"M91.3623 299.433C96.7627 300.159 102.132 301.285 107.544 302.137C116.093 303.484 124.668 304.698 133.315 305.233C143.978 305.892 154.654 306.161 165.336 305.931C171.827 305.792 178.314 305.494 185.112 305.3C180.167 312.877 175.014 320.494 169.634 327.947C163.034 337.09 157.238 346.744 151.3 356.307C147.134 363.015 143.076 369.794 139.129 376.633C138.15 378.331 137.562 378.345 136.263 377.085C125.48 366.629 116.482 354.8 108.948 341.829C101.955 329.789 96.3561 317.155 92.5774 303.735C92.1972 302.385 91.7605 301.051 91.3623 299.433Z\" fill=\"#fff\"/> <path d=\"M345.247 399.007C339.087 396.22 333.879 391.991 328.683 387.832C322.429 382.824 316.479 377.426 310.975 371.571C297.511 357.247 286.075 341.519 278.063 323.484C275.882 318.575 274.625 313.408 275.469 307.897C276.181 303.254 280.145 300.496 284.783 301.611C290.446 302.973 295.127 306.39 300.114 309.095C311.995 315.538 324.204 321.244 336.917 326.476C338.793 328.05 339.609 329.963 340.086 332.068C342.931 344.635 344.997 357.312 346.132 370.164C346.803 377.755 346.594 385.33 346.709 392.915C346.74 394.969 346.528 396.959 345.247 399.007Z\" fill=\"#fff\"/> <path d=\"M393.861 161.256C391.02 171.089 386.455 179.988 381.664 188.742C376.287 198.566 370.102 207.903 362.922 216.524C353.988 227.251 344.855 237.779 332.216 244.467C330.621 245.311 328.94 245.778 327.252 246.151C322.064 247.294 318.683 244.51 318.569 239.136C318.44 233.067 321.017 227.594 322.487 221.886C326.012 208.197 329.395 194.48 331.893 180.272C333.544 178.196 335.487 176.886 337.704 175.938C353.564 169.158 369.619 162.993 386.771 160.265C389.152 159.887 391.575 159.28 393.861 161.256Z\" fill=\"#fff\"/> <path d=\"M419.376 288.493C410.366 292.747 400.866 294.858 391.29 296.619C379.049 298.87 366.678 299.772 354.244 299.286C344.486 298.904 334.804 297.705 325.375 295.051C321.649 294.002 318.264 292.154 315.51 289.319C312.025 285.731 312.579 280.253 316.73 277.387C321.657 273.985 327.335 272.134 332.733 269.718C344.275 264.554 355.449 258.684 366.649 252.357C368.852 252.192 370.696 252.621 372.527 253.522C388.449 261.356 402.93 271.303 416.188 283.068C417.787 284.487 418.955 286.15 419.376 288.493Z\" fill=\"#fff\"/> <path d=\"M394.018 161.254C384.984 161.526 376.416 163.929 367.894 166.434C357.095 169.608 346.696 173.879 336.395 178.388C335.087 178.96 333.736 179.432 332.169 179.974C332.775 174.984 333.752 169.99 334.427 164.955C335.625 156.025 336.877 147.091 337.646 138.12C338.149 132.251 338.569 126.37 339.049 120.495C339.342 116.912 338.772 113.262 340.174 109.499C344.875 111.584 349.032 114.851 353.306 117.846C362.646 124.39 371.019 132.113 378.617 140.571C384.319 146.918 390.068 153.326 394.018 161.254Z\" fill=\"#fff\"/> <path d=\"M345.309 399.217C345.099 395.517 345.095 391.771 345.123 388.026C345.276 367.348 342.007 347.119 337.146 326.84C344.928 329.416 352.665 332.412 360.523 335.044C372.586 339.084 384.889 342.317 397.509 345.388C395.15 350.076 392.015 354.087 389.101 358.212C384.243 365.086 378.632 371.403 372.673 377.286C364.389 385.463 355.316 392.792 345.309 399.217Z\" fill=\"#fff\"/> <path d=\"M419.536 288.576C407.566 276.586 393.81 267.137 379.15 258.918C375.215 256.711 371.188 254.67 367.027 252.403C382.928 242.24 398.702 231.788 413.77 220.292C418.213 216.902 418.199 216.989 419.322 222.419C422.618 238.357 422.047 254.507 421.801 270.61C421.71 276.557 420.47 282.486 419.536 288.576Z\" fill=\"#fff\"/> </g> <defs> <clipPath id=\"sicredi-clip0_20712_48002\"> <rect width=\"512\" height=\"512\" fill=\"white\"/> </clipPath> </defs> </svg>", "sicoob": "<svg viewBox=\"90 132.1 332 292.4\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\"> <path d=\"M106.525 132.119C103.982 132.373 101.313 133.072 98.8983 134.471C93.1785 137.775 89.9374 143.813 90.0009 150.104C90.0009 152.837 90.5729 155.506 91.8439 158.176L180.5 312.163L209.225 262.465L256 181.69L227.338 132.119H106.525Z\" fill=\"#7DB61C\"/> <path d=\"M227.338 132.119L302.712 262.465H355.714H359.972L420.22 157.794C421.3 155.506 421.999 152.901 421.999 150.104C421.999 140.572 414.437 132.755 404.967 132.119H227.338V132.119Z\" fill=\"#00AE9D\"/> <path d=\"M355.714 262.463H209.226L180.5 312.161L241.129 416.641C242.591 418.802 244.497 420.708 246.912 422.107C249.709 423.759 252.823 424.522 255.937 424.522C261.784 424.522 267.567 421.535 270.999 416.323L359.972 262.463H355.714V262.463Z\" fill=\"#C9D200\"/> </svg>"};
+const SELO = ['itau', 'bradesco', 'bb', 'mercadopago', 'xp', 'sicoob'];
+const FUNDO_BANCO = {
+  nubank: 'linear-gradient(135deg,#a43cf0,#820ad1 45%,#4b0482)', itau: 'linear-gradient(135deg,#ffa133,#ec7000 55%,#c75400)', inter: 'linear-gradient(135deg,#ffa04d,#ff7a00 60%,#e85d00)',
+  c6: 'linear-gradient(135deg,#404040,#161616 55%,#000)', santander: 'linear-gradient(135deg,#ff3b3b,#ec0000 55%,#a80000)', bradesco: 'linear-gradient(135deg,#f0284f,#cc092f 55%,#7a0a26)',
+  bb: 'linear-gradient(135deg,#fff56b,#fce300 55%,#f2c500)', caixa: 'linear-gradient(135deg,#2a84d6,#005ca9 55%,#003b70)', picpay: 'linear-gradient(135deg,#3be07f,#11c76f 50%,#0b8a45)',
+  mercadopago: 'linear-gradient(135deg,#3fcdf7,#00a6e8 55%,#0072b8)', xp: 'linear-gradient(135deg,#3a3a3a,#141414 55%,#000)', btg: 'linear-gradient(135deg,#2b6fd0,#195ab4 55%,#0d2f63)',
+  neon: 'linear-gradient(135deg,#00e1ff,#0096f0 60%,#0060c0)', pan: 'linear-gradient(135deg,#33ccf0,#00bce7 55%,#0083a8)', sicredi: 'linear-gradient(135deg,#5dbb2a,#3fa110 55%,#2c7a0e)',
+  sicoob: 'linear-gradient(135deg,#0f6a74,#003641 60%,#00222a)'
+};
 function estiloCartao(k) {
-  const [, c1, c2, txt] = BANCOS[bancoDe(k)], cor = esc(k.cor);
-  return c1 ? `background:linear-gradient(135deg,${c1},${c2});color:${txt || '#fff'}`
-    : `background:${cor};background:linear-gradient(135deg,${cor},color-mix(in srgb,${cor} 45%,#000));color:#fff`;
+  const b = bancoDe(k), cor = esc(k.cor || '#6366f1');
+  return `--kbg:${FUNDO_BANCO[b] || `linear-gradient(135deg,${cor},color-mix(in srgb,${cor} 45%,#000))`};--ktx:${b === 'bb' ? '#1d3c8f' : '#fff'}`;
 }
 const CATEGORIAS_PADRAO = [
   ['Mercado', '#3ecf8e'], ['Alimentação', '#f5a524'], ['Transporte', '#4f8cff'], ['Lazer', '#c084fc'],
@@ -1411,6 +1479,7 @@ function desenhar() {
   });
   trans = null;
   animar = false;
+  montarCartoes();
   if ($('dlgCategorias').open) desenharListaCats();
 }
 
@@ -1485,7 +1554,7 @@ function telaResumo() {
           <text x="80" y="76" text-anchor="middle" fill="#9aa0a6" font-size="11">Total</text>
           <text x="80" y="94" text-anchor="middle" fill="#e8eaed" font-size="15" font-weight="700">${brlCurto(totCat)}</text></svg>
         <div class="legenda">${fatias.map(f => `<div><span><i class="bolinha" style="background:${esc(f.cor)}"></i>${esc(f.nome)}</span><b>${Math.round(f.v / totCat * 100)}%</b></div>`).join('')}</div>
-      </div>` : '<p class="nota">Nada lançado neste mês ainda.</p>'}</div>`
+      </div>` : '<p class="vazio v-inicio">Nada lançado neste mês ainda.<button class="cta" data-acao="novoGasto">Lançar um gasto</button></p>'}</div>`
     + `<div class="painel"><h2>Próximos 6 meses</h2><div class="barras">${meses.map((m, i) =>
         `<div class="barra ${i ? '' : 'atual'}"><b>${curto(m.v)}</b><div style="height:${m.v / max * 100}%"></div>${m.nome}</div>`).join('')}</div>
       <p class="nota" style="margin:12px 0 0">Em reais. Contas + parcelas e gastos já lançados.</p></div>`;
@@ -1570,7 +1639,7 @@ function telaContas() {
       return `<div class="item">${tileCor(iconeDe(ct.nome, c?.nome), c?.cor || corDoNome(ct.nome))}
         <div class="info" data-acao="editarConta" data-id="${ct.id}"><div class="nome">${esc(ct.nome)}</div>
           <small>${status}</small><small>${tipo}${c ? ' · ' + esc(c.nome) : ''}</small>${x.cs.length && !x.implicito ? barraPrazo(x.venc, x.pago) : ''}</div>${direita}</div>`;
-    }).join('') || `<p class="vazio">${filtroContas === 'todas' ? 'Nenhuma conta cadastrada ainda.<button class="cta" data-acao="novaConta">Cadastrar a primeira conta</button>' : 'Nenhuma conta neste filtro.'}</p>`);
+    }).join('') || (filtroContas === 'todas' ? '<p class="vazio v-contas">Nenhuma conta cadastrada ainda.<button class="cta" data-acao="novaConta">Cadastrar a primeira conta</button></p>' : '<p class="vazio v-busca">Nenhuma conta neste filtro.</p>'));
 }
 
 // Barrinha que enche conforme o vencimento chega (30 dias antes → cheia no dia)
@@ -1605,7 +1674,7 @@ function telaGastos() {
   return '<p class="nota explica">' + svg('gasto') + 'Tudo o que você comprou, à vista ou parcelado. Compras no crédito entram sozinhas na fatura do cartão.</p>'
     + cards([['Gasto no mês', brl(soma(lanc))], ['Lançamentos', lanc.length], ['Maior categoria', maior ? esc(cat[maior[0]]?.nome || 'Sem categoria') : '—']])
     + `<div class="painel"><h2>Por categoria <small>contas + gastos</small><button class="texto" data-acao="categorias">Gerenciar</button></h2>${orc || '<p class="nota" style="margin:0">Nada lançado neste mês.</p>'}</div>`
-    + (lanc.map(itemGasto).join('') || '<p class="vazio">Nenhum gasto neste mês.<button class="cta" data-acao="novoGasto">Lançar um gasto</button></p>');
+    + (lanc.map(itemGasto).join('') || '<p class="vazio v-gastos">Nenhum gasto neste mês.<button class="cta" data-acao="novoGasto">Lançar um gasto</button></p>');
 }
 
 // ---------- TELA: CARTÕES (carteira) ----------
@@ -1616,25 +1685,20 @@ function statusFatura(f) {
   return [st, txt, { pago: 'Paga', vencido: 'Vencida', proximo: txt, futuro: 'Aberta' }[st]];
 }
 
-function cartaoVisual(f, aberto) {
-  const k = f.k, banco = bancoDe(k), titulo = banco === 'outro' ? k.nome : BANCOS[banco][0], [st, , curtoSt] = statusFatura(f);
-  return `<div class="cc ${aberto && virado ? 'virado' : ''} ${aberto && animar ? 'subir' : ''}" data-acao="${aberto ? 'virarCartao' : 'selecionarCartao'}" data-id="${k.id}">
-    <div class="lado" style="${estiloCartao(k)}">
-      <div class="cc-topo"><span class="cc-banco">${esc(titulo)}</span><span class="cc-status ${st}">${curtoSt}</span></div>
-      <div class="cc-chip"></div>
-      <div class="cc-baixo"><div><small>${titulo !== k.nome ? esc(k.nome) + ' · ' : ''}Fatura de ${mesMinusc(new Date(ano, mes), { month: 'long' })}</small>
-        <div class="cc-valor">${brl(f.valor)}</div></div><small>vence dia ${k.dia_vencimento}</small></div>
-    </div>
-    <div class="lado verso" style="${estiloCartao(k)}">
-      <div class="cc-topo"><span class="cc-banco">${esc(k.nome)}</span><small>toque para voltar</small></div>
-      <div class="cc-linha"><span>Fecha dia</span><b>${k.dia_fechamento}</b></div>
-      <div class="cc-linha"><span>Vence dia</span><b>${k.dia_vencimento}</b></div>
-      <div class="cc-linha"><span>Melhor dia para comprar</span><b>${k.dia_fechamento}</b></div>
-      ${k.limite ? `<div class="cc-linha"><span>Limite</span><b>${brl(k.limite)}</b></div>
-        <div class="cc-linha" style="border:0"><span>Disponível</span><b id="disp">…</b></div><div class="cc-trilho"><div id="dispBarra" style="width:0"></div></div>`
-        : '<small style="opacity:.8;margin-top:8px">Sem limite cadastrado. Toque em Editar para informar.</small>'}
-    </div>
-  </div>`;
+const NFC = '<svg class="k-nfc" viewBox="0 0 24 24"><path d="M8.5 7.5a6.5 6.5 0 0 1 0 9M12 5a10 10 0 0 1 0 14M5 10a2.5 2.5 0 0 1 0 4"/></svg>';
+function cartaoVisual(f) {
+  const k = f.k, banco = bancoDe(k), [st, , curtoSt] = statusFatura(f), logo = LOGOS[banco], marca = BANCOS[banco][0];
+  const nome = (perfil.nome || '').trim(), virou = virado && k.id === cartaoAberto;
+  return `<div class="cc${virou ? ' virado' : ''}" data-acao="selecionarCartao" data-id="${k.id}" style="${estiloCartao(k)}"><div class="cc-in">
+    <div class="lado"><div class="k-top">${logo ? `<span class="k-logo${SELO.includes(banco) ? ' selo' : ''}" role="img" aria-label="${marca}">${logo}</span>` : `<span class="k-nome">${esc(k.nome)}</span>`}<span class="cc-status ${st}">${curtoSt}</span></div>
+      <div class="k-meio"><i class="k-chip"></i>${NFC}</div>
+      <div class="k-baixo"><div><small>${logo && marca !== k.nome ? esc(k.nome) + ' · ' : ''}Fatura de ${mesMinusc(new Date(ano, mes), { month: 'long' })}</small>
+        <div class="cc-valor">${brl(f.valor)}</div>${nome ? `<span class="k-titular">${esc(nome)}</span>` : ''}</div><small>vence dia ${k.dia_vencimento}</small></div></div>
+    <div class="lado verso"><div class="k-faixa"></div><div class="k-assin"><span>${esc(nome || 'Seu nome')}</span><div class="k-cvv"><small>CVV</small>PEI!</div></div>
+      <div class="k-dados"><div>Fecha<b>dia ${k.dia_fechamento}</b></div><div>Vence<b>dia ${k.dia_vencimento}</b></div><div>Melhor dia<b>dia ${k.dia_fechamento}</b></div>
+        <div>${k.limite ? 'Disponível<b class="k-disp">…</b>' : 'Limite<b>não informado</b>'}</div>${k.limite ? '<div class="k-barra"><i style="width:0"></i></div>' : ''}</div>
+      <p class="k-fino">4002 8922 PEI! 2026 · válido até o boleto acabar · cartão de enfeite: o Pei! não guarda número nem CVV.</p><i class="k-holo"></i></div>
+  </div></div>`;
 }
 
 function painelFatura(f) {
@@ -1642,7 +1706,7 @@ function painelFatura(f) {
   const pagar = f.implicito || !(f.total > 0 || f.pago) ? ''
     : f.pago ? `<button class="sec" data-acao="desfazerFatura" data-id="${k.id}">✓ Paga · desfazer</button>`
     : `<button data-acao="pagarFatura" data-id="${k.id}">Pagar ${brl(f.total)}</button>`;
-  return `<p class="nota ${st}" style="text-align:center">${txt} · toque no cartão para ver os detalhes</p>
+  return `<p class="nota ${st}" style="text-align:center">${txt}</p>
     <div class="acoes">${pagar}<button class="sec" data-acao="detalheCartao" data-id="${k.id}">Faturas</button><button class="sec" data-acao="editarCartao" data-id="${k.id}">Editar</button></div>
     <div class="painel"><h2>${qtd ? `${qtd} ${qtd > 1 ? 'itens' : 'item'} nesta fatura` : 'Nenhuma compra nesta fatura'}</h2>
       ${f.contas.map(x => `<div class="item">${tileCor(iconeDe(x.ct.nome), corDoNome(x.ct.nome))}<div class="info" data-acao="editarConta" data-id="${x.ct.id}">
@@ -1650,31 +1714,128 @@ function painelFatura(f) {
       ${f.gastos.map(itemGasto).join('')}</div>`;
 }
 
+const PC = matchMedia('(min-width: 900px)');
 function telaCartoes() {
   const fats = faturasDoMes(), tot = soma(fats), pago = soma(fats.filter(f => f.pago));
   const topo = cards([['Faturas do mês', brl(tot)], ['Pago', brl(pago), 'pago'], ['Falta', brl(tot - pago), 'pendente']]);
-  if (!fats.length) return topo + '<p class="vazio">Nenhum cartão cadastrado.<button class="cta" data-acao="novoCartao">Cadastrar um cartão</button></p>';
-  const aberto = fats.find(f => f.k.id === cartaoAberto) || (fats.length === 1 ? fats[0] : null), outros = fats.filter(f => f !== aberto);
-  if (!aberto) return topo + `<p class="nota" style="text-align:center">Toque em um cartão para abrir a fatura</p>
-    <div class="carteira pilha">${fats.map(f => cartaoVisual(f, false)).join('')}</div>`;
-  return topo + `<div class="cartao-aberto"><div class="carteira">${cartaoVisual(aberto, true)}</div><div>${painelFatura(aberto)}</div></div>`
-    + (outros.length ? `<h2>Outros cartões</h2><div class="carteira pilha">${outros.map(f => cartaoVisual(f, false)).join('')}</div>` : '');
+  if (!fats.length) return topo + '<p class="vazio v-cartoes">Nenhum cartão cadastrado.<button class="cta" data-acao="novoCartao">Cadastrar um cartão</button></p>';
+  // No PC o carrossel abre no cartão com a maior fatura; no celular a carteira abre fechada (ou no único cartão)
+  if (!fats.some(f => f.k.id === cartaoAberto)) { virado = false; cartaoAberto = PC.matches ? fats.reduce((a, f) => f.valor > a.valor ? f : a).k.id : fats.length === 1 ? fats[0].k.id : null; }
+  const aberto = fats.find(f => f.k.id === cartaoAberto);
+  return topo + (PC.matches
+    ? `<div class="carro" id="carro" tabindex="0" aria-label="Seus cartões: arraste para girar">${fats.map(cartaoVisual).join('')}</div>
+      <div class="carro-nav"><button class="sec" id="cAnt" aria-label="Cartão anterior">${svg('esq')}</button><div class="carro-pontos" id="cPontos">${fats.map(() => '<i></i>').join('')}</div><button class="sec" id="cProx" aria-label="Próximo cartão">${svg('dir')}</button></div>`
+    : `<p class="nota dica-carteira" id="dicaCarteira">${aberto ? 'Toque no cartão para virar · toque numa aba para trocar' : 'Toque em um cartão para abrir a fatura'}</p><div class="carteira sem-anim" id="carteira">${fats.map(cartaoVisual).join('')}</div>`)
+    + `<div id="painelCartao">${aberto ? painelFatura(aberto) : ''}</div>`;
 }
 
+// Celular: o escolhido sobe; os outros ficam embaixo como abas largas, fáceis de tocar
+function posCarteira() {
+  const el = $('carteira'); if (!el) return;
+  const cs = [...el.children], w = el.clientWidth, h = w / 1.586, aba = Math.round(Math.max(58, w * .19)), i0 = cs.findIndex(c => c.dataset.id === cartaoAberto);
+  let j = 0;
+  cs.forEach((c, i) => {
+    const y = i0 < 0 ? i * aba : i === i0 ? 0 : h + 16 + j * aba;
+    c.style.transitionDelay = i0 < 0 || i === i0 ? '0ms' : j * 35 + 'ms';
+    if (i0 >= 0 && i !== i0) j++;
+    c.style.transform = `translateY(${y}px)`; c.style.zIndex = i === i0 ? 50 : i; c.classList.toggle('sel', i === i0);
+  });
+  el.style.height = (i0 < 0 ? (cs.length - 1) * aba + h : h + 16 + (cs.length - 1) * aba) + 'px';
+}
+function trocarPainel() {
+  const f = faturasDoMes().find(x => x.k.id === cartaoAberto), p = $('painelCartao');
+  if (!p) return;
+  p.innerHTML = f ? painelFatura(f) : '';
+  p.classList.remove('troca'); void p.offsetWidth; p.classList.add('troca');
+  if ($('dicaCarteira')) $('dicaCarteira').textContent = f ? 'Toque no cartão para virar · toque numa aba para trocar' : 'Toque em um cartão para abrir a fatura';
+}
+function virarCartao(id) {
+  virado = !virado;
+  const el = document.querySelector(`#conteudo .cc[data-id="${id}"]`);
+  el?.classList.toggle('virado', virado);
+  if (virado && el) atualizarDisponivel(D.cartoes.find(k => k.id === id), el);
+}
+
+// PC: carrossel 3D. Arraste para girar; arraste rápido leva até o fim; um tic marca cada cartão que passa pelo centro
+let carro = null;
+function montarCarro() {
+  const el = $('carro'); if (!el) return carro = null;
+  const cs = [...el.children], ids = cs.map(c => c.dataset.id), n = cs.length - 1;
+  const c = carro = { el, ids, pos: Math.max(0, ids.indexOf(cartaoAberto)), anim: 0, idx: 0, arr: null, engolir: false };
+  c.idx = Math.round(c.pos);
+  const passo = () => Math.min(260, el.clientWidth / 3.6);
+  c.render = () => {
+    const s = passo();
+    cs.forEach((k, i) => {
+      const d = i - c.pos, a = Math.abs(d), dc = Math.max(-2.2, Math.min(2.2, d));
+      k.style.transform = `translateX(${dc * s + (d - dc) * 40}px) translateZ(${-Math.min(a, 3) * 140}px) rotateY(${-dc * 26}deg)`;
+      k.style.zIndex = 100 - Math.round(a * 10); k.style.opacity = a > 3.2 ? 0 : 1;
+      k.querySelector('.lado').style.filter = a > .05 ? `brightness(${1 - Math.min(a, 2) * .22})` : '';
+    });
+    const r = Math.round(Math.max(0, Math.min(n, c.pos)));
+    if (r !== c.idx) { c.idx = r; somDetente(); }
+    $('cPontos')?.querySelectorAll('i').forEach((p, i) => p.classList.toggle('on', i === r));
+  };
+  c.ir = (alvo, dur) => {
+    cancelAnimationFrame(c.anim); alvo = Math.max(0, Math.min(n, alvo));
+    const de = c.pos, t0 = performance.now(), D = dur || Math.min(900, 260 + Math.abs(alvo - de) * 110);
+    const quadro = agora => {
+      const t = Math.min(1, (agora - t0) / D); c.pos = de + (alvo - de) * (1 - Math.pow(1 - t, 4)); c.render();
+      if (t < 1) return c.anim = requestAnimationFrame(quadro);
+      if (Math.abs(de - alvo) > .2) somAssentar();
+      if (ids[alvo] !== cartaoAberto) { if (virado) { virado = false; el.querySelectorAll('.virado').forEach(x => x.classList.remove('virado')); } cartaoAberto = ids[alvo]; trocarPainel(); }
+    };
+    c.anim = requestAnimationFrame(quadro);
+  };
+  el.addEventListener('pointerdown', e => { if (e.button) return; cancelAnimationFrame(c.anim); c.arr = { x0: e.clientX, p0: c.pos, pts: [[performance.now(), e.clientX]], moveu: false }; });
+  el.addEventListener('pointermove', e => {
+    const a = c.arr; if (!a) return;
+    const dx = e.clientX - a.x0;
+    if (!a.moveu) { if (Math.abs(dx) < 6) return; a.moveu = true; el.setPointerCapture(e.pointerId); el.classList.add('arr'); }
+    let p = a.p0 - dx / passo();
+    if (p < 0) p = -Math.pow(-p, .7) * .35; if (p > n) p = n + Math.pow(p - n, .7) * .35;
+    c.pos = p; a.pts.push([performance.now(), e.clientX]); if (a.pts.length > 6) a.pts.shift(); c.render();
+  });
+  const soltar = () => {
+    const a = c.arr; c.arr = null; if (!a) return;
+    if (!a.moveu) { if (Math.abs(c.pos - Math.round(c.pos)) > .01) c.ir(Math.round(c.pos)); return; }
+    el.classList.remove('arr'); c.engolir = true;
+    const [t1, x1] = a.pts[0], [t2, x2] = a.pts[a.pts.length - 1], v = (x2 - x1) / Math.max(16, t2 - t1);
+    if (Math.abs(v) > 1.1) c.ir(v < 0 ? n : 0, 750); else c.ir(Math.round(c.pos - v * 160 / passo()));
+  };
+  el.addEventListener('pointerup', soltar); el.addEventListener('pointercancel', soltar);
+  el.addEventListener('click', e => { if (c.engolir) { c.engolir = false; e.stopPropagation(); } }, true);
+  let roda = 0;
+  el.addEventListener('wheel', e => { const d = e.deltaX || e.deltaY; if (!d) return; e.preventDefault(); const agora = performance.now(); if (agora - roda < 220) return; roda = agora; c.ir(Math.round(c.pos) + Math.sign(d)); }, { passive: false });
+  el.addEventListener('keydown', e => { if (e.key === 'ArrowRight') c.ir(c.idx + 1); if (e.key === 'ArrowLeft') c.ir(c.idx - 1); });
+  $('cAnt').onclick = () => c.ir(c.idx - 1); $('cProx').onclick = () => c.ir(c.idx + 1);
+  $('cPontos').onclick = e => { const i = [...$('cPontos').children].indexOf(e.target); if (i >= 0) c.ir(i); };
+  c.render();
+}
+function montarCartoes() {
+  if (aba !== 'cartoes') return carro = null;
+  montarCarro();
+  if ($('carteira')) { posCarteira(); requestAnimationFrame(() => requestAnimationFrame(() => $('carteira')?.classList.remove('sem-anim'))); }
+  const aberto = virado && document.querySelector(`#conteudo .cc[data-id="${cartaoAberto}"]`);
+  if (aberto) atualizarDisponivel(D.cartoes.find(k => k.id === cartaoAberto), aberto);
+}
+addEventListener('resize', () => { if (aba === 'cartoes') { posCarteira(); carro?.render(); } });
+PC.addEventListener('change', () => { if (aba === 'cartoes' && D.carregado) desenhar(); });
+
 // Limite disponível: compras ainda não pagas (de hoje em diante) + parcelas futuras das contas no cartão
-async function atualizarDisponivel(k) {
-  if (!k.limite || !$('disp')) return;
+async function atualizarDisponivel(k, el) {
+  if (!k?.limite || !el) return;
   const desde = new Date(hoje.getFullYear(), hoje.getMonth() + (ehMesAtual() && D.faturas.some(f => f.cartao_id === k.id) ? 1 : 0), 1);
   const { data, error } = await sb.from('lancamentos').select('valor').eq('cartao_id', k.id).gte('mes_ref', isoLocal(desde));
-  if (error || !$('disp')) return;
+  if (error || !el.isConnected) return;
   const contas = D.contas.filter(c => c.cartao_id === k.id).reduce((s, c) => {
     let n = 0;
     for (let i = 0; i < (c.tipo === 'recorrente' ? 1 : 121); i++) { const d = new Date(desde.getFullYear(), desde.getMonth() + i, 1); n += cobrancas(c, d.getFullYear(), d.getMonth()).length; }
     return s + n * c.valor;
   }, 0);
   const usado = soma(data) + contas, disp = k.limite - usado;
-  $('disp').textContent = brl(disp);
-  $('dispBarra').style.width = Math.min(Math.max(usado / k.limite * 100, 0), 100) + '%';
+  el.querySelector('.k-disp').textContent = brl(disp);
+  el.querySelector('.k-barra i').style.width = Math.min(Math.max(disp / k.limite * 100, 0), 100) + '%';
 }
 
 // ---------- TELA: DIVISÕES ----------
@@ -1691,7 +1852,7 @@ function telaAmigos() {
   return cards([['Te devem', brl(soma(pend)), 'pendente'], ['Pessoas devendo', grupos.length], ['Recebido no mês', brl(soma(D.receber.filter(r => r.recebido_em?.startsWith(mesAtual)))), 'pago']])
     + (D.receber.length ? `<details class="painel"><summary>Como funciona</summary>${passos}</details>` : `<div class="painel"><h2>Como funciona</h2>${passos}</div>`)
     + (pend.length && !perfil.pix ? '<div class="alerta aviso link" data-acao="editarPerfil">Cadastre sua chave Pix no Perfil para ela ir junto na cobrança ›</div>' : '')
-    + (grupos.length ? '<h2>Quem te deve</h2>' : D.receber.length ? '<p class="vazio">Ninguém te deve nada agora ' + svg('festa') + '</p>' : '')
+    + (grupos.length ? '<h2>Quem te deve</h2>' : `<p class="vazio v-divisoes">${D.receber.length ? 'Ninguém te deve nada agora.' : 'Nenhuma divisão ainda.'}<button class="cta" data-acao="novaDivisao">Dividir um gasto</button></p>`)
     + grupos.map(({ p, itens }) => `<div class="painel">
         <div class="item" style="background:none;padding:0 0 8px">${pessoa(p)}<small>${itens.length} ${itens.length > 1 ? 'valores' : 'valor'} em aberto</small></div>
           <div class="valor pendente">${brl(soma(itens))}</div></div>
@@ -1732,6 +1893,7 @@ function telaPerfil() {
     </div>
     <div class="painel"><h2>Aparência</h2>
       ${campo('Tema', TEMAS[temaEscolhido()] + ' ›', 'aparencia')}
+      ${campo('Sons e vibração', (somLigado() ? 'Ligados' : 'Desligados') + ' ›', 'sons')}
     </div>
     <div class="painel"><h2>Segurança</h2>
       ${campo('Senha', 'Trocar senha ›', 'trocarSenha')}
@@ -1759,12 +1921,14 @@ const ACOES = {
   editarPerfil: abrirPerfil,
   trocarSenha: () => abrirSenha(false),
   novaPessoa: () => abrirPessoa(),
-  selecionarCartao: id => { cartaoAberto = id; virado = false; animar = true; desenhar(); scrollTo({ top: 0, behavior: 'smooth' }); },
-  virarCartao: id => {
-    virado = !virado;
-    document.querySelector('.carteira:not(.pilha) .cc').classList.toggle('virado', virado);
-    if (virado) atualizarDisponivel(D.cartoes.find(k => k.id === id));
+  selecionarCartao: id => {
+    if (carro) { const i = carro.ids.indexOf(id); return i === carro.idx ? virarCartao(id) : carro.ir(i); }
+    if (id === cartaoAberto) return virarCartao(id);
+    if (virado) { virado = false; document.querySelectorAll('#carteira .virado').forEach(x => x.classList.remove('virado')); }
+    cartaoAberto = id; posCarteira(); trocarPainel();
+    const r = $('carteira').getBoundingClientRect(); if (r.top < 70) scrollBy({ top: r.top - 90, behavior: 'smooth' });
   },
+  virarCartao,
   editarCartao: id => abrirCartao(D.cartoes.find(k => k.id === id)),
   categorias: () => { desenharListaCats(); $('dlgCategorias').showModal(); },
   editarCategoria: id => abrirCategoria(D.categorias.find(c => c.id === id)),
@@ -1772,6 +1936,7 @@ const ACOES = {
   editarGasto: id => abrirGasto(D.lanc.find(g => g.id === id)),
   editarPessoa: id => abrirPessoa(D.pessoas.find(p => p.id === id)),
   detalheCartao: id => abrirCartaoDet(D.cartoes.find(k => k.id === id)),
+  sons: () => menu('Sons e vibração', [['Ligados', () => { localStorage.setItem('sons', '1'); desenhar(); somMoedas(); }], ['Desligados', () => { localStorage.setItem('sons', '0'); desenhar(); }]]),
   aparencia: () => menu('Tema do aplicativo', Object.entries(TEMAS).map(([t, nome]) => [nome, () => mudarTema(t)])),
   privacidade: () => {
     const on = document.body.classList.toggle('privado');
@@ -1779,20 +1944,20 @@ const ACOES = {
     document.querySelectorAll('.olho').forEach(b => b.innerHTML = OLHO[on ? 1 : 0]);
   },
   pagarConta: async id => {
-    const x = contasDoMes().find(y => y.ct.id === id);
+    const btn = botaoAtual, x = contasDoMes().find(y => y.ct.id === id);
     const v = await pedirValor(`Pagar ${x.ct.nome}`, x.valor, 'Confirme o valor pago neste mês.');
-    if (v) executar(sb.from('pagamentos').insert({ conta_id: id, competencia: inicioMes(), valor_pago: v }), `${x.ct.nome} paga ✓`, true);
+    if (v) pagarAnimado(btn, sb.from('pagamentos').insert({ conta_id: id, competencia: inicioMes(), valor_pago: v }), `${x.ct.nome} paga`);
   },
   desfazerConta: async id => await confirmar('Desfazer pagamento?', 'A conta volta a ficar pendente neste mês.', 'Desfazer')
     && executar(sb.from('pagamentos').delete().eq('conta_id', id).eq('competencia', inicioMes())),
   pagarFatura: async id => {
-    const f = faturasDoMes().find(y => y.k.id === id);
+    const btn = botaoAtual, f = faturasDoMes().find(y => y.k.id === id);
     const v = await pedirValor(`Pagar fatura ${f.k.nome}`, f.total, f.contas.length ? `As ${f.contas.length} conta(s) deste cartão também ficam pagas.` : '');
-    if (v) executar(sb.from('faturas_pagas').insert({ cartao_id: id, competencia: inicioMes(), valor_pago: v }), `Fatura ${f.k.nome} paga ✓`, true);
+    if (v) pagarAnimado(btn, sb.from('faturas_pagas').insert({ cartao_id: id, competencia: inicioMes(), valor_pago: v }), `Fatura ${f.k.nome} paga`);
   },
   desfazerFatura: async id => await confirmar('Desfazer pagamento da fatura?', '', 'Desfazer')
     && executar(sb.from('faturas_pagas').delete().eq('cartao_id', id).eq('competencia', inicioMes())),
-  receber: id => executar(sb.from('a_receber').update({ recebido_em: isoLocal(new Date()) }).eq('id', id), 'Marcado como recebido ✓', true),
+  receber: id => pagarAnimado(botaoAtual, sb.from('a_receber').update({ recebido_em: isoLocal(new Date()) }).eq('id', id), 'Marcado como recebido', 'Recebendo…'),
   receberTudo: async id => await confirmar('Recebeu tudo?', `Marca todas as pendências de ${D.pessoas.find(p => p.id === id).nome} como recebidas.`)
     && executar(sb.from('a_receber').update({ recebido_em: isoLocal(new Date()) }).eq('pessoa_id', id).is('recebido_em', null), 'Tudo recebido ✓', true),
   desfazerReceber: id => executar(sb.from('a_receber').update({ recebido_em: null }).eq('id', id)),
@@ -1814,9 +1979,10 @@ const ACOES = {
   }
 };
 
+let botaoAtual = null;
 $('conteudo').onclick = e => {
   const el = e.target.closest('[data-acao]');
-  if (el && !el.disabled) ACOES[el.dataset.acao](el.dataset.id);
+  if (el && !el.disabled) { botaoAtual = el.tagName === 'BUTTON' ? el : null; ACOES[el.dataset.acao](el.dataset.id); }
 };
 ACOES.irHoje = () => { trans = Math.sign((hoje.getFullYear() - ano) * 12 + hoje.getMonth() - mes); ano = hoje.getFullYear(); mes = hoje.getMonth(); carregar(); };
 
@@ -2351,6 +2517,67 @@ function excluirCategoria(c) {
   });
 }
 
+
+// ---------- SONS (gerados na hora, sem arquivos) ----------
+let ac = null, mestre = null, eco = null;
+const somLigado = () => localStorage.getItem('sons') !== '0';
+function audio() {
+  if (!ac) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    ac = new C(); const k = ac.createDynamicsCompressor(); mestre = ac.createGain(); mestre.gain.value = .5; mestre.connect(k).connect(ac.destination);
+    // eco curto e macio: dá "ar" ao som
+    const sr = ac.sampleRate, L = sr * 1.2 | 0, ir = ac.createBuffer(2, L, sr);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / L) ** 3.2; }
+    const conv = ac.createConvolver(); conv.buffer = ir; eco = ac.createGain(); eco.gain.value = .28; eco.connect(conv).connect(k);
+  }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+document.addEventListener('pointerdown', () => { if (somLigado()) audio(); }, { passive: true });
+const tocar = fn => { if (!somLigado()) return; const c = audio(); if (c) fn(c.currentTime + .02); };
+const vibrar = p => { if (somLigado()) navigator.vibrate?.(p); };
+const rnd = (a, b) => a + Math.random() * (b - a);
+function envelope(t, vol, ataque, dur) { const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + ataque); g.gain.exponentialRampToValueAtTime(.0001, t + dur); return g; }
+function saida(no, molhado) { no.connect(mestre); if (molhado) { const g = ac.createGain(); g.gain.value = molhado; no.connect(g).connect(eco); } }
+function tom(f, t, dur, vol, tipo = 'sine', ataque = .002, molhado = 1) { const o = ac.createOscillator(), g = envelope(t, vol, ataque, dur); o.type = tipo; o.frequency.value = f; o.connect(g); saida(g, molhado); o.start(t); o.stop(t + dur + .05); }
+function chiado(t, dur, vol, f, q) { const b = ac.createBuffer(1, Math.ceil(ac.sampleRate * dur), ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = envelope(t, vol, dur * .2, dur); s.buffer = b; fl.type = 'bandpass'; fl.frequency.value = f; fl.Q.value = q; s.connect(fl).connect(g); saida(g, .04); s.start(t); }
+// tic de botão giratório: ataque de plástico + corpo curto
+function clique(t, vol = 1, alt = 1) { alt *= rnd(.97, 1.03); chiado(t, .01, .26 * vol, 3800 * alt, 3); tom(1750 * alt, t, .03, .055 * vol, 'triangle', .0008, .04); tom(380 * alt, t, .035, .06 * vol, 'sine', .001, 0); }
+let ultimoTic = 0;
+const somDetente = () => { const agora = performance.now(), dt = agora - ultimoTic; if (dt < 32) return; ultimoTic = agora; tocar(t => clique(t, Math.max(.4, Math.min(1, dt / 160)))); };
+const somAssentar = () => tocar(t => { clique(t, 1.05, .72); clique(t + .028, .45, .9); });
+let ultimaMoeda = 1;
+const somMoedas = () => tocar(t => { let v; do v = [1, 1.03, .97, 1.06][Math.random() * 4 | 0]; while (v === ultimaMoeda); ultimaMoeda = v;
+  [[0, 1], [.085, .75]].forEach(([d, a]) => [2093, 3326, 4699, 6272].forEach((f, i) => tom(f * v * rnd(.995, 1.005), t + d, .45 / (1 + i * .5), .17 * a / (1 + i), 'sine', .001))); });
+
+// ---------- PAGAR: "Pagando…" enche de verde, o botão vira a bola com o check, moedinhas saltam ----------
+const espera = ms => new Promise(r => setTimeout(r, ms));
+function moedinhas(btn) {
+  const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < 9; i++) {
+    const m = Object.assign(document.createElement('i'), { className: 'moeda' }); m.style.left = cx + 'px'; m.style.top = cy + 'px'; document.body.append(m);
+    const a = -Math.PI / 2 + (i - 4) * .38 + rnd(-.12, .12), d = rnd(36, 58), x = Math.cos(a) * d, y = Math.sin(a) * d;
+    m.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: `translate(${x}px,${y}px) scale(1)`, opacity: 1, offset: .5 }, { transform: `translate(${x * 1.25}px,${y + 34}px) scale(.5)`, opacity: 0 }],
+      { duration: 950, delay: i * 14, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'backwards' }).onfinish = () => m.remove();
+  }
+}
+async function pagarAnimado(btn, consulta, msg, rotulo = 'Pagando…') {
+  if (!btn?.isConnected || matchMedia('(prefers-reduced-motion: reduce)').matches) return executar(consulta, msg + ' ✓', true);
+  const w0 = btn.offsetWidth;
+  btn.innerHTML = `<i class="barra"></i><span class="rot">${rotulo}</span><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+  btn.classList.add('transf'); btn.style.width = '';
+  const w1 = Math.max(w0, btn.offsetWidth);
+  btn.style.width = w0 + 'px'; void btn.offsetWidth; btn.style.width = w1 + 'px'; btn.classList.add('enche');
+  const [{ error }] = await Promise.all([consulta, espera(900)]);
+  if (error) { msgErro(error); return carregar(); }
+  btn.classList.add('morf'); btn.style.width = btn.offsetHeight + 'px';
+  await espera(500);
+  btn.classList.add('ok'); somMoedas(); vibrar([16, 70, 26]); setTimeout(() => btn.isConnected && moedinhas(btn), 110);
+  await espera(1000);
+  toast(msg + ' ✓'); carregar();
+}
+
 // ---------- MENU DO ITEM: toque longo (celular) ou botão direito (PC) ----------
 function menu(titulo, opcoes) {
   $('mTitulo').textContent = titulo;
@@ -2391,7 +2618,7 @@ document.querySelectorAll('[data-gerenciar]').forEach(b => b.onclick = () => { d
 
 // ---------- NAVEGAÇÃO ----------
 const ORDEM = ['resumo', 'contas', 'gastos', 'cartoes', 'amigos', 'perfil'];
-const irPara = nova => { trans = Math.sign(ORDEM.indexOf(nova) - ORDEM.indexOf(aba)); aba = nova; desenhar(); scrollTo(0, 0); };
+const irPara = nova => { trans = Math.sign(ORDEM.indexOf(nova) - ORDEM.indexOf(aba)); if (nova === 'cartoes' && aba !== 'cartoes') { cartaoAberto = null; virado = false; } aba = nova; desenhar(); scrollTo(0, 0); };
 document.querySelectorAll('.fechar').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelector('.nav').onclick = e => {
   const b = e.target.closest('button');
