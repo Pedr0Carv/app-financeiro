@@ -267,7 +267,9 @@ header .mesnav button{padding:8px 12px}
   --dlg:linear-gradient(160deg,#fffffff2,#f3f4fff2);--navbg:#ffffffb3;--toast:#ffffffee;--opt:#fff;--ativa:#4f46e5;--pilula:linear-gradient(135deg,#5b8cff3d,#8b5cf633);
   --orbe:.6;--grade:.13;--tecla-sec:#1b1f4a29;color-scheme:light;--ok:#059669;--warn:#d97706;--err:#e11d48}
 *{font-family:'Outfit',system-ui,-apple-system,sans-serif}
-html{background:var(--bg)}
+html{background:var(--bg);overscroll-behavior-y:none}
+body{overscroll-behavior-y:none}
+dialog{overscroll-behavior:contain}
 body{background:transparent;letter-spacing:0}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 /* fundo: luzes coloridas que flutuam + gráficos bem suaves */
@@ -2063,7 +2065,7 @@ async function notificar(corpo, tag) {
   if (!podeNotificar()) return;
   try {
     const reg = await navigator.serviceWorker?.getRegistration();
-    if (reg) await reg.showNotification('Pei!', { body: corpo, icon: 'icon-192.png', badge: 'icon-192.png', tag, data: { aba: 'resumo' } });
+    if (reg) await reg.showNotification('Pei!', { body: corpo, icon: 'icon-192.png', badge: 'badge-96.png', tag, renotify: true, data: { aba: 'resumo' } });
     else new Notification('Pei!', { body: corpo, icon: 'icon-192.png', tag });
   } catch {}
 }
@@ -3485,7 +3487,7 @@ function abrirGasto(g = null, comDivisao = false) {
   $('msgGasto').textContent = '';
   dividir = comDivisao && !g; dono = dividir ? 'dividida' : 'eu'; pessoasSel = []; modoDiv = 'igual'; euIncluso = true; cobrarParcela = true;
   const rs = g ? receberDe(g) : [];
-  if (rs.length) $('gAviso').textContent = (valorMeu(g, partesDivididas()) < .01 ? `Compra de ${nomesDe(rs)}` : `Dividida com ${nomesDe(rs)}`) + '. O valor de cada pessoa se ajusta em Divisões. ' + $('gAviso').textContent;
+  if (rs.length) $('gAviso').textContent = (valorMeu(g, partesDivididas()) < .01 ? `Compra de ${nomesDe(rs)}` : `Dividida com ${nomesDe(rs)}`) + (parcelado ? '. As cobranças em aberto acompanham a descrição. ' : '. Ao mudar o valor, as cobranças em aberto se ajustam na mesma proporção. ') + $('gAviso').textContent;
   $('gValores').innerHTML = '';
   $('gDivBloco').classList.toggle('hidden', !!g);
   desenharCats();
@@ -3503,8 +3505,8 @@ $('formGasto').onsubmit = async e => {
   const conta_id = $('gConta').value || null, nota = notaGasto.ler();
   if (typeof nota === 'string') return $('msgGasto').textContent = nota;
   if (edGasto?.parcelas > 1) {
-    return salvar('dlgGasto', 'msgGasto', 'gSalvar',
-      sb.from('lancamentos').update({ descricao, categoria_id: catSel, conta_id, ...nota }).eq('compra_id', edGasto.compra_id));
+    return salvar('dlgGasto', 'msgGasto', 'gSalvar', emSequencia(
+      sb.from('lancamentos').update({ descricao, categoria_id: catSel, conta_id, ...nota }).eq('compra_id', edGasto.compra_id), ajustarCobrancas(edGasto, descricao)));
   }
   const valor = totalGasto(), data = $('gData').value;
   if (!(valor > 0)) return $('msgGasto').textContent = 'Valor inválido.';
@@ -3520,7 +3522,8 @@ $('formGasto').onsubmit = async e => {
   const base = { descricao, categoria_id: catSel, conta_id, forma_pagamento: formaSel, data, cartao_id: cartao?.id ?? null, cartao_debito_id: formaSel === 'debito' ? debitoSel : null, parcelas: n, ...nota };
   let consulta;
   if (edGasto) {
-    consulta = sb.from('lancamentos').update({ ...base, valor, parcela: 1, mes_ref: isoLocal(ref) }).eq('id', edGasto.id);
+    consulta = emSequencia(sb.from('lancamentos').update({ ...base, valor, parcela: 1, mes_ref: isoLocal(ref) }).eq('id', edGasto.id),
+      ajustarCobrancas(edGasto, descricao, Number(edGasto.valor) ? valor / Number(edGasto.valor) : 1, data));
   } else {
     // Divide em centavos; a diferença do arredondamento fica na 1ª parcela
     const centavos = Math.round(valor * 100), parcela = Math.floor(centavos / n), compra_id = n > 1 ? crypto.randomUUID() : null;
@@ -3812,12 +3815,30 @@ async function excluir(titulo, texto, consulta, dialogo, depois) {
   depois?.();
 }
 const apagar = (tabela, campo, valor) => () => sb.from(tabela).delete().eq(campo, valor);
-const excluirConta = ct => excluir(`Excluir ${ct.nome}?`, 'A conta e o histórico de pagamentos dela são apagados. Gastos relacionados continuam.', apagar('contas_recorrentes', 'id', ct.id), 'dlgConta');
+// Cobranças em aberto que nasceram de um gasto (ou de todas as parcelas da compra) ou de uma conta: saem junto quando a origem sai
+const abertasDe = g => D.receber.filter(r => !r.recebido_em && (r.lancamento_id === g.id || (g.compra_id && r.compra_id === g.compra_id)));
+const apagarAbertas = rs => rs.length && sb.from('a_receber').delete().in('id', rs.map(r => r.id));
+const avisoAbertas = rs => rs.length ? ` As cobranças em aberto em Divisões (${brl(soma(rs))}) também saem.` : '';
+const excluirConta = ct => { const rs = D.receber.filter(r => !r.recebido_em && r.conta_id === ct.id);
+  return excluir(`Excluir ${ct.nome}?`, 'A conta e o histórico de pagamentos dela são apagados. Gastos relacionados continuam.' + avisoAbertas(rs), () => emSequencia(apagarAbertas(rs), sb.from('contas_recorrentes').delete().eq('id', ct.id)), 'dlgConta'); };
 const excluirCartao = k => excluir(`Excluir ${k.nome}?`, 'O cartão e as faturas pagas dele são apagados. Compras e contas lançadas nele continuam, sem cartão.', apagar('cartoes', 'id', k.id), 'dlgCartao', () => { if (cartaoAberto === k.id) { cartaoAberto = null; desenhar(); } });
-const excluirPessoa = p => excluir(`Excluir ${p.nome}?`, 'O que essa pessoa te deve também é apagado.', apagar('pessoas', 'id', p.id), 'dlgPessoa');
-const excluirGasto = g => g.parcelas > 1
-  ? excluir('Excluir compra inteira?', `As ${g.parcelas} parcelas de "${g.descricao}" serão apagadas.`, apagar('lancamentos', 'compra_id', g.compra_id), 'dlgGasto')
-  : excluir(`Excluir ${g.descricao}?`, '', apagar('lancamentos', 'id', g.id), 'dlgGasto');
+const excluirPessoa = p => excluir(`Excluir ${p.nome}?`, 'O que essa pessoa te deve também é apagado. Compras divididas com ela passam a contar inteiras como suas, e as contas dela viram suas.', apagar('pessoas', 'id', p.id), 'dlgPessoa');
+// O gasto sai do mês, da fatura e do disponível do cartão; o que já foi recebido de alguém fica no histórico
+const excluirGasto = g => {
+  const rs = abertasDe(g), onde = g.cartao_id ? ' Sai também da fatura e libera o limite do cartão.' : '';
+  return g.parcelas > 1
+    ? excluir('Excluir compra inteira?', `As ${g.parcelas} parcelas de "${g.descricao}" serão apagadas.${onde}${avisoAbertas(rs)}`, () => emSequencia(apagarAbertas(rs), sb.from('lancamentos').delete().eq('compra_id', g.compra_id)), 'dlgGasto')
+    : excluir(`Excluir ${g.descricao}?`, `Sai dos gastos do mês.${onde}${avisoAbertas(rs)}`, () => emSequencia(apagarAbertas(rs), sb.from('lancamentos').delete().eq('id', g.id)), 'dlgGasto');
+};
+// Editou o gasto: as cobranças em aberto acompanham a descrição, a data e, no gasto à vista, o novo valor (na mesma proporção)
+const ajustarCobrancas = (g, descricao, fator = 1, data = null) => {
+  const rs = abertasDe(g);
+  return rs.length && emSequencia(...rs.map(r => sb.from('a_receber').update({
+    descricao: descricao.slice(0, 90) + (r.descricao.match(/ \(\d+\/\d+\)$/)?.[0] || ''),
+    ...(fator !== 1 && { valor: Math.max(.01, Math.round(r.valor * fator * 100) / 100) }),
+    ...(data && !r.compra_id && { data })
+  }).eq('id', r.id)));
+};
 function excluirCategoria(c) {
   if (D.categorias.length <= 1) return toast('Mantenha pelo menos uma categoria.', true);
   excluir(`Excluir "${c.nome}"?`, 'Gastos e contas dessa categoria ficam como "Sem categoria".', apagar('categorias', 'id', c.id), 'dlgCategoria', () => {
@@ -4131,21 +4152,38 @@ function fecharSuave(d) {
   d.classList.add('fechando');
   setTimeout(() => { d.classList.remove('fechando'); d.close(); }, 190);
 }
+// Algum bloco entre o dedo e a gaveta ainda pode rolar para cima? Então o gesto é rolagem, não fechar
+const rolouAte = (el, d) => { for (; el && el !== d; el = el.parentElement) if (el.scrollTop > 0) return true; return d.scrollTop > 0; };
 document.querySelectorAll('dialog:not(#toast)').forEach(d => {
-  let fora = false, y0 = null, dy = 0;
+  let fora = false, t = null;
   d.addEventListener('pointerdown', e => fora = e.target === d && foraDe(e, d));
   d.addEventListener('click', e => { if (fora && e.target === d && foraDe(e, d)) fecharSuave(d); fora = false; });
   d.addEventListener('touchstart', e => {
-    if (innerWidth > 599 || d.scrollTop > 0 || e.touches[0].clientY - d.getBoundingClientRect().top > 56) return;
-    y0 = e.touches[0].clientY; dy = 0; d.style.transition = 'none';
+    t = innerWidth > 599 || e.touches.length > 1 || e.target.closest('.carro,input[type=range]') || rolouAte(e.target, d) ? null
+      : { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0, arrasta: false, hist: [] };
   }, { passive: true });
-  d.addEventListener('touchmove', e => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); d.style.transform = `translateY(${dy}px)`; }, { passive: true });
-  d.addEventListener('touchend', () => {
-    if (y0 === null) return;
-    y0 = null; d.style.transition = 'transform .25s cubic-bezier(.2,.8,.3,1)';
-    if (dy > 90) { d.style.transform = 'translateY(105%)'; setTimeout(() => { d.close(); d.style.transform = d.style.transition = ''; }, 240); }
-    else { d.style.transform = ''; setTimeout(() => d.style.transition = '', 260); }
-  });
+  d.addEventListener('touchmove', e => {
+    if (!t) return;
+    const dx = e.touches[0].clientX - t.x, dy = e.touches[0].clientY - t.y;
+    if (!t.arrasta) {
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) return t = null;
+      if (dy < -4 || rolouAte(e.target, d)) return t = null;
+      if (dy < 8) return;
+      t.arrasta = true; t.y += 8; d.style.transition = 'none'; document.activeElement?.blur?.();
+    }
+    e.preventDefault();
+    t.dy = Math.max(0, e.touches[0].clientY - t.y);
+    t.hist.push([performance.now(), t.dy]); if (t.hist.length > 5) t.hist.shift();
+    d.style.transform = `translateY(${t.dy}px)`;
+  }, { passive: false });
+  const soltar = () => {
+    if (!t?.arrasta) return t = null;
+    const [a, b] = [t.hist[0], t.hist.at(-1)], vel = a && b && b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) : 0, dy = t.dy;
+    t = null; d.style.transition = 'transform .26s cubic-bezier(.2,.8,.3,1)';
+    if (dy > Math.min(140, d.offsetHeight * .28) || (vel > .55 && dy > 30)) { vibrar(8); d.style.transform = 'translateY(105%)'; setTimeout(() => { d.close(); d.style.transform = d.style.transition = ''; }, 250); }
+    else { d.style.transform = ''; setTimeout(() => d.style.transition = '', 270); }
+  };
+  d.addEventListener('touchend', soltar); d.addEventListener('touchcancel', soltar);
 });
 
 // ---------- CABEÇALHO DE VIDRO AO ROLAR ----------
