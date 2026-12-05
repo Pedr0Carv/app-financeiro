@@ -66,7 +66,7 @@ async function cifrar(texto, p256dh, auth) {
 async function enviar(insc, msg, v) {
   const r = await fetch(insc.endpoint, {
     method: 'POST',
-    headers: { Authorization: `vapid t=${await jwtVapid(insc.endpoint, v)}, k=${v.publica}`, 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '43200', Urgency: 'normal' },
+    headers: { Authorization: `vapid t=${await jwtVapid(insc.endpoint, v)}, k=${v.publica}`, 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '43200', Urgency: 'high' },
     body: await cifrar(JSON.stringify(msg), insc.p256dh, insc.auth)
   });
   await r.body?.cancel();
