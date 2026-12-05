@@ -199,7 +199,7 @@ dialog[open]::backdrop{animation:esmaecer .25s}
   #novo.aberto{transform:none}
   #login{margin-top:12vh}
 }
-@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.vazio::after{display:none}}
 header .mesnav{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
 header .mesnav button{padding:8px 12px}
 #tituloAba{flex:1;text-align:center;font-size:18px;font-weight:600}
@@ -451,6 +451,8 @@ header button{color:var(--txt)}
 #btnLogin::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-100%);animation:reflexo 4.5s 1.5s ease-in-out infinite}
 @keyframes entrar{from{opacity:0;transform:translateY(26px) scale(.96);filter:blur(6px)}}
 @keyframes flutuar{50%{transform:translateY(-8px)}}
+.vazio{position:relative}
+.vazio::after{content:'';position:absolute;top:-4px;left:50%;width:200px;height:124px;margin-left:-100px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 124'%3E%3Cpath d='M14 27L15.96 32.04L21 34L15.96 35.96L14 41L12.04 35.96L7 34L12.04 32.04Z' fill='%23a855f7'%3E%3Canimate attributeName='opacity' values='1%3B.12%3B1' dur='2.6s' begin='0s' repeatCount='indefinite'/%3E%3C/path%3E%3Cpath d='M186 10L187.68 14.32L192 16L187.68 17.68L186 22L184.32 17.68L180 16L184.32 14.32Z' fill='%235b8cff'%3E%3Canimate attributeName='opacity' values='1%3B.12%3B1' dur='2.6s' begin='0.9s' repeatCount='indefinite'/%3E%3C/path%3E%3Cpath d='M178 99L179.4 102.6L183 104L179.4 105.4L178 109L176.6 105.4L173 104L176.6 102.6Z' fill='%2322d3ee'%3E%3Canimate attributeName='opacity' values='1%3B.12%3B1' dur='2.6s' begin='1.7s' repeatCount='indefinite'/%3E%3C/path%3E%3Cpath d='M26 96L27.12 98.88L30 100L27.12 101.12L26 104L24.88 101.12L22 100L24.88 98.88Z' fill='%23f59e0b'%3E%3Canimate attributeName='opacity' values='1%3B.12%3B1' dur='2.6s' begin='0.5s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E") center/contain no-repeat}
 .vitrine{display:none}
 @media (min-width:900px){
   body:has(#login:not(.hidden)){padding:0}
@@ -686,6 +688,20 @@ button.transf.ok{animation:pop2 .6s cubic-bezier(.3,1.6,.5,1),anelV 1.1s ease-ou
 .p-sec summary .ic{width:38px;height:38px;border-radius:12px}
 .p-sec[open] summary{margin-bottom:6px}
 .p-sec .campo:last-child{border-bottom:0}
+.p-dado{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;-webkit-user-select:none;user-select:none}
+.p-sec summary+.p-dado{border-top:0}
+.p-dado:not([data-acao]){cursor:default}
+.p-dado .ic{width:36px;height:36px;border-radius:12px}
+.p-dado>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.p-dado small{color:var(--muted);font-size:12px}
+.p-dado b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-dado .seta{width:7px;height:7px;flex:none;margin-right:4px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);opacity:.7}
+.p-dado .add{font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;color:var(--pri);padding:5px 11px;border-radius:11px;border:1.5px dashed color-mix(in srgb,var(--pri) 55%,transparent);background:color-mix(in srgb,var(--pri) 10%,transparent)}
+.p-dado:active{opacity:.7}
+.ic svg .pix{fill:#fff;stroke:none}
+.p-sair{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0 14px;padding:14px;border-radius:16px;font-weight:700;color:var(--err);background:color-mix(in srgb,var(--err) 10%,transparent);border:1px solid color-mix(in srgb,var(--err) 35%,transparent);box-shadow:none}
+.p-sair .ico{margin:0}
+@media (hover:hover){.p-dado:hover b{color:var(--pri)}.p-sair:hover{background:color-mix(in srgb,var(--err) 16%,transparent)}}
 .p-temas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 6px}
 .p-temas button{min-height:0;padding:0;border:2px solid var(--line);border-radius:14px;background:none;box-shadow:none;color:var(--txt);font-size:12.5px;font-weight:600;overflow:hidden;display:flex;flex-direction:column}
 .p-temas button i{display:block;height:50px;position:relative}
@@ -756,10 +772,14 @@ dialog [autofocus]:focus{outline:none}
 .prox-parc>summary{font-size:14px;font-weight:700;color:var(--txt);padding:8px 2px;cursor:pointer}
 .prox-parc>summary small{color:var(--muted);font-weight:600;margin-left:6px}
 .prox-parc .item{opacity:.85}
+/* Botão +: some quando a tela já mostra o botão de cadastrar, e brota quando volta */
+#novo.oculto{display:none}
+#novo.brota{animation:brotar .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes brotar{from{transform:scale(0) rotate(-90deg);opacity:0}}
 /* Topo: marca do Pei! (o computador já tem a marca no menu lateral) */
 .marca-topo{display:none}
 @media (max-width:899px){
-  #app header{display:grid;grid-template-columns:1fr auto;grid-template-areas:"marca perfil" "mes mes";grid-template-rows:44px auto;align-items:center;row-gap:8px;top:-52px}
+  #app header{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"marca novo perfil" "mes mes mes";grid-template-rows:44px auto;align-items:center;row-gap:8px;top:-52px}
   #temaBtn{display:none}
   .marca-topo{grid-area:marca;justify-self:start;display:flex;align-items:center;gap:10px;background:none;padding:2px 8px 2px 0;border-radius:14px;box-shadow:none;color:var(--txt);transition:opacity .25s,transform .25s}
   .marca-topo img{width:40px;height:40px;filter:drop-shadow(0 6px 14px #8b5cf666);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
@@ -778,8 +798,10 @@ dialog [autofocus]:focus{outline:none}
   header .mesnav>button{width:40px;height:40px;padding:0;border-radius:15px;display:grid;place-items:center}
   header .mesnav>button .ico{margin:0}
   #tituloAba{display:none!important}
-  #app header.rolado :is(.marca-topo,#perfilBtn){opacity:0;pointer-events:none}
-  #app header.rolado #perfilBtn{transform:scale(.7)}
+  #novo{grid-area:novo;position:relative;inset:auto;width:42px;height:42px;margin-right:10px;border-radius:14px;font-size:27px;z-index:auto;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.3,1)}
+  #novo::after{content:none}
+  #app header.rolado :is(.marca-topo,#perfilBtn,#novo){opacity:0;pointer-events:none}
+  #app header.rolado :is(#perfilBtn,#novo){transform:scale(.7)}
   #app header.rolado .mesnav{transform:none}
 }
 </style>
@@ -795,6 +817,25 @@ dialog [autofocus]:focus{outline:none}
 :root[data-humor=estourou]{--h1:#e11d48;--h2:#9f1239;--h3:#7f1d1d;--hc:#e11d4842}
 .hero{background-image:linear-gradient(135deg,var(--h1),var(--h2) 55%,var(--h3));box-shadow:inset 0 1px 0 #ffffff66,0 22px 50px -14px color-mix(in srgb,var(--h2) 65%,transparent)}
 .ceu::before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(130% 75% at 50% -5%,var(--hc),transparent 70%)}
+/* Aurora: as manchas do fundo seguem o humor do mês e giram bem devagar */
+.ceu i:nth-child(1){background:radial-gradient(closest-side,color-mix(in srgb,var(--h1) 70%,transparent),transparent)}
+.ceu i:nth-child(2){background:radial-gradient(closest-side,color-mix(in srgb,var(--h2) 70%,transparent),transparent)}
+.ceu i:nth-child(4){background:radial-gradient(closest-side,color-mix(in srgb,var(--h3) 45%,transparent),transparent)}
+.ceu .aurora{width:150vmax;height:150vmax;left:50%;top:35%;margin:-75vmax 0 0 -75vmax;opacity:calc(var(--orbe) * .5);
+  background:radial-gradient(closest-side at 30% 36%,color-mix(in srgb,var(--h1) 50%,transparent),transparent),radial-gradient(closest-side at 70% 32%,color-mix(in srgb,var(--h3) 38%,transparent),transparent),radial-gradient(closest-side at 56% 70%,color-mix(in srgb,var(--h2) 45%,transparent),transparent);
+  animation:aurora 120s linear infinite}
+@keyframes aurora{to{transform:rotate(1turn)}}
+/* Anel do mês na foto do perfil */
+@property --anel{syntax:'<number>';inherits:false;initial-value:0}
+#perfilBtn{position:relative;overflow:visible}
+#perfilBtn .anel{position:absolute;inset:-5px;border-radius:50%;pointer-events:none;transition:--anel 1.4s cubic-bezier(.2,.8,.3,1),opacity .4s;
+  background:conic-gradient(var(--h1),var(--h2) calc(var(--anel) * 1%),color-mix(in srgb,var(--muted) 28%,transparent) 0);
+  -webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2.5px))}
+#perfilBtn .anel.sem{opacity:0}
+/* Reflexo que passa pelos cartões de vez em quando */
+.cc .lado::after{animation:reflexoCC 9s ease-in-out 2s infinite}
+.cc:nth-child(2n) .lado::after{animation-delay:5s}
+@keyframes reflexoCC{0%,78%{transform:translateX(-60%)}to{transform:translateX(60%)}}
 .listras{position:absolute;inset:0;z-index:0!important;pointer-events:none;opacity:0;transition:opacity .6s;background:repeating-linear-gradient(-45deg,#ffffff1f 0 10px,transparent 10px 20px);background-size:28.28px 28.28px}
 [data-humor=estourou] .listras{opacity:1;animation:listras 1.2s linear infinite}
 @keyframes listras{to{background-position:28.28px 0}}
@@ -851,9 +892,9 @@ dialog [autofocus]:focus{outline:none}
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
 .leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .leg i.ln{height:3px;border-radius:2px;background:var(--txt)}
-.dica{position:absolute;top:0;pointer-events:none;background:var(--sup);border:1px solid var(--borda);border-radius:12px;padding:8px 10px;font-size:13px;box-shadow:0 10px 24px -10px #0008;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5;min-width:180px}
-.dica b{display:block;margin-bottom:2px}.dica>span{display:flex;gap:12px;align-items:center;justify-content:space-between;font-variant-numeric:tabular-nums}
-.dica>span>span{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}.dica i{width:9px;height:9px;border-radius:2px;display:inline-block}
+div.dica{position:absolute;top:0;pointer-events:none;background:var(--sup);border:1px solid var(--borda);border-radius:12px;padding:8px 10px;font-size:13px;box-shadow:0 10px 24px -10px #0008;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5;min-width:180px}
+div.dica b{display:block;margin-bottom:2px}div.dica>span{display:flex;gap:12px;align-items:center;justify-content:space-between;font-variant-numeric:tabular-nums}
+div.dica>span>span{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}div.dica i{width:9px;height:9px;border-radius:2px;display:inline-block}
 .rel-det{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--tinta,#ffffff08);border:1px solid var(--line)}
 .rd-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.rd-topo small{color:var(--muted);font-size:12px}
 .rd-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rd-g small{display:block;color:var(--muted);font-size:12px}.rd-g b{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -957,7 +998,7 @@ dialog [autofocus]:focus{outline:none}
   a.onclick = () => { clearTimeout(t); a.classList.replace('play', 'pular'); setTimeout(() => a.remove(), 380); };
 })();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gTema" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs></svg>
-<div class="ceu" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="ceu" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="aurora"></i></div>
 <div id="login" class="hidden">
   <section class="vitrine" aria-hidden="true">
     <p class="vt-titulo">Seu dinheiro em ordem,<br><span>bonito de ver.</span></p>
@@ -1014,7 +1055,7 @@ dialog [autofocus]:focus{outline:none}
     </div>
     <span id="tituloAba" class="hidden"></span>
     <button id="novo" aria-label="Novo lançamento">+<span> Novo</span></button>
-    <button id="perfilBtn" aria-label="Perfil"></button>
+    <button id="perfilBtn" aria-label="Perfil"><span id="perfilLetra"></span><i id="anelMes" class="anel sem"></i></button>
   </header>
   <div id="conteudo"></div>
   <nav class="nav">
@@ -1375,6 +1416,11 @@ const ICONES = {
   info: '<circle class="d" cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/>',
   usuario: '<circle class="d" cx="12" cy="8" r="4"/><path class="d" d="M4 20.5a8 8 0 0 1 16 0z"/>',
   paleta: '<path class="d" d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2.5a3.5 3.5 0 0 0 3.5-3.5C21 6.8 17 3 12 3z"/><path d="M7.5 11h.01M10 7h.01M15 7h.01"/>',
+  email: '<rect class="d" x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/>',
+  celular: '<rect class="d" x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 18h3"/>',
+  bolo: '<path class="d" d="M4 20.5h16V13a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 15.5c1.6 1.3 3.4 1.3 5 0s3.4-1.3 5 0 3.4 1.3 5 0M12 11V7.5M12 3.5c.9.9.9 2 0 2.6-.9-.6-.9-1.7 0-2.6z"/>',
+  sair: '<path class="d" d="M14 3.5h3.5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H14"/><path d="M10 16.5 5.5 12 10 7.5M5.5 12H15"/>',
+  aparelhos: '<rect class="d" x="2.5" y="4" width="13" height="10" rx="2"/><path d="M6 18h6M9 14v4"/><rect class="d" x="16" y="8" width="6" height="12" rx="1.8"/>',
   cadeado: '<rect class="d" x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5V17"/>',
   carrinho: '<path class="d" d="M6.2 7.5h14.3l-2 8H7.8z"/><path d="M3 4h2.2l2.6 11.5M9.5 19.5h.01M17 19.5h.01"/>',
   talheres: '<path d="M7 3v8a3 3 0 0 0 3 3v7M7 3v5M10 3v5M17 21V3c-2.5 1.5-3 5-3 8h3"/>',
@@ -1944,12 +1990,20 @@ function desenhar() {
   if (mt.textContent !== nomeAba) { mt.textContent = nomeAba; mt.classList.remove('troca'); void mt.offsetWidth; mt.classList.add('troca'); }
   $('mesBtn').innerHTML = nomeMes(new Date(ano, mes), { month: 'long' }) + svg('baixo');
   $('anoBtn').innerHTML = ano + svg('baixo');
-  $('perfilBtn').textContent = ((perfil.nome || usuario?.email || '?').trim()[0] || '?').toUpperCase();
+  $('perfilLetra').textContent = ((perfil.nome || usuario?.email || '?').trim()[0] || '?').toUpperCase();
+  // Anel do mês em volta da foto: enche conforme o limite do mês é usado
+  const hm = humor(), pctAnel = Math.round(Math.min(hm.pct, 100));
+  $('anelMes').classList.toggle('sem', !hm.lim);
+  $('anelMes').style.setProperty('--anel', hm.lim ? Math.max(pctAnel, 2) : 0);
+  $('perfilBtn').setAttribute('aria-label', hm.lim ? `Perfil · ${Math.round(hm.pct)}% do limite do mês usado` : 'Perfil');
   document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('ativa', b.dataset.aba === aba));
   $('novo').querySelector('span').textContent = ' ' + (NOVO_ABA[aba]?.[1] || 'Novo');
   const c = $('conteudo');
   c.innerHTML = { resumo: telaResumo, contas: telaContas, gastos: telaGastos, cartoes: telaCartoes, relatorios: telaRelatorios, amigos: telaAmigos, perfil: telaPerfil }[aba]();
   c.className = 'tela-' + aba;
+  const semNovo = aba === 'perfil' || !!(NOVO_ABA[aba] && c.querySelector('.vazio .cta')), nv = $('novo');
+  if (nv.classList.contains('oculto') && !semNovo) { nv.classList.remove('brota'); void nv.offsetWidth; nv.classList.add('brota'); }
+  nv.classList.toggle('oculto', semNovo);
   if (!titulo && (ano !== hoje.getFullYear() || mes !== hoje.getMonth()))
     c.insertAdjacentHTML('afterbegin', `<button class="voltar-hoje" data-acao="irHoje">${svg('calendario')}Voltar para ${nomeMes(hoje, { month: 'long' })}</button>`);
   c.querySelectorAll('.painel > h2').forEach(t => {
@@ -1975,6 +2029,8 @@ function desenhar() {
   if ($('dlgCategorias').open) desenharListaCats();
 }
 
+// Valor que conta até o número final ao trocar de aba ou de mês
+const brlAnim = v => `<span data-contar="${v}">${brl(v)}</span>`;
 const cards = itens => `<section class="resumo">${itens.map(([t, v, cls = '']) => `<div><small>${t}</small><b class="${cls}">${v}</b></div>`).join('')}</section>`;
 const botaoPagar = (acao, id, pago, desfazer) => pago
   ? `<button class="feito" data-acao="${desfazer}" data-id="${id}" aria-label="Desfazer pagamento">✓</button>`
@@ -2407,7 +2463,7 @@ function telaContas() {
   const anual = D.contas.reduce((s, ct) => s + custo12(ct), 0);
 
   return '<p class="nota explica">' + svg('calendario') + 'Compromissos que se repetem ou têm vencimento: aluguel, luz, assinaturas, financiamento. Cada um tem o botão Pagar.</p>'
-    + cards([['Total do mês', brl(tot)], ['Pago', brl(pago), 'pago'], ['Falta', brl(tot - pago), 'pendente']])
+    + cards([['Total do mês', brlAnim(tot)], ['Pago', brlAnim(pago), 'pago'], ['Falta', brlAnim(tot - pago), 'pendente']])
     + `<div class="item"><div class="info"><div class="nome">${brl(anual)}</div><small>custo das contas nos próximos 12 meses</small></div></div>`
     + `<div class="filtros">${Object.entries(FILTROS).map(([v, t]) => `<button data-acao="filtro" data-id="${v}" class="${v === filtroContas ? 'sel' : ''}">${t}</button>`).join('')}</div>`
     + (itens.map(x => {
@@ -2459,7 +2515,7 @@ function telaGastos() {
     </div>`;
   }).join('');
   return '<p class="nota explica">' + svg('gasto') + 'Tudo o que você comprou, à vista ou parcelado. Compras no crédito entram sozinhas na fatura do cartão.</p>'
-    + cards([['Gasto no mês', brl(soma(lanc))], ['Lançamentos', lanc.length], ['Maior categoria', maior ? esc(cat[maior[0]]?.nome || 'Sem categoria') : '—']])
+    + cards([['Gasto no mês', brlAnim(soma(lanc))], ['Lançamentos', lanc.length], ['Maior categoria', maior ? esc(cat[maior[0]]?.nome || 'Sem categoria') : '—']])
     + `<div class="painel"><h2>Por categoria <small>contas + gastos</small><button class="texto" data-acao="categorias">Gerenciar</button></h2>${orc || '<p class="nota" style="margin:0">Nada lançado neste mês.</p>'}</div>`
     + (lanc.map(itemGasto).join('') || '<p class="vazio v-gastos">Nenhum gasto neste mês.<button class="cta" data-acao="novoGasto">Lançar um gasto</button></p>');
 }
@@ -2715,7 +2771,7 @@ function painelSoDebito() {
 }
 function telaCartoes() {
   const fats = faturasDoMes(), tot = soma(fats), pago = soma(fats.filter(f => f.pago));
-  const topo = cards([['Faturas do mês', brl(tot)], ['Pago', brl(pago), 'pago'], ['Falta', brl(tot - pago), 'pendente']]);
+  const topo = cards([['Faturas do mês', brlAnim(tot)], ['Pago', brlAnim(pago), 'pago'], ['Falta', brlAnim(tot - pago), 'pendente']]);
   if (!fats.length) return D.cartoes.some(k => k.ativo && k.funcao === 'debito')
     ? painelSoDebito() + '<p class="nota" style="text-align:center">Cartões de crédito aparecem aqui com a fatura do mês.<button class="texto" data-acao="novoCartao">Cadastrar um cartão</button></p>'
     : topo + '<p class="vazio v-cartoes">Nenhum cartão cadastrado.<button class="cta" data-acao="novoCartao">Cadastrar um cartão</button></p>';
@@ -2852,7 +2908,7 @@ function telaAmigos() {
     <li><span>Pagou algo para mais de uma pessoa? Toque em <b>+ Dividir gasto</b>, ou em "Dividir com alguém" ao lançar um gasto.</span></li>
     <li><span>Escolha quem participou. A parte de cada um fica aqui como valor que te devem.</span></li>
     <li><span>Toque em <b>Cobrar</b> para mandar a lista no WhatsApp com seu Pix, e em <b>Recebi</b> quando a pessoa pagar.</span></li></ol>`;
-  return cards([['Te devem', brl(soma(pend) - soma(fut)), 'pendente'], fut.length ? ['Próximas parcelas', brl(soma(fut))] : ['Pessoas devendo', grupos.length], ['Recebido no mês', brl(soma(D.receber.filter(r => r.recebido_em?.startsWith(mesAtual)))), 'pago']])
+  return cards([['Te devem', brlAnim(soma(pend) - soma(fut)), 'pendente'], fut.length ? ['Próximas parcelas', brlAnim(soma(fut))] : ['Pessoas devendo', grupos.length], ['Recebido no mês', brlAnim(soma(D.receber.filter(r => r.recebido_em?.startsWith(mesAtual)))), 'pago']])
     + (D.receber.length ? `<details class="painel"><summary>Como funciona</summary>${passos}</details>` : `<div class="painel"><h2>Como funciona</h2>${passos}</div>`)
     + (pend.length && !perfil.pix ? '<div class="alerta aviso link" data-acao="editarPerfil">Cadastre sua chave Pix no Perfil para ela ir junto na cobrança ›</div>' : '')
     + (grupos.length ? '<h2>Quem te deve</h2>' : `<p class="vazio v-divisoes">${D.receber.length ? 'Ninguém te deve nada agora.' : 'Nenhuma divisão ainda.'}<button class="cta" data-acao="novaDivisao">Dividir um gasto</button></p>`)
@@ -2885,8 +2941,9 @@ document.addEventListener('toggle', e => { const d = e.target; if (d.matches?.('
 const TEMA_CURTO = { auto: ['Automático', 'linear-gradient(135deg,#eef0fb 50%,#080a18 50%)'], claro: ['Claro', 'linear-gradient(160deg,#eef0fb,#dfe4fb)'], escuro: ['Escuro', 'linear-gradient(160deg,#141838,#080a18)'], oled: ['Preto', '#000'] };
 function telaPerfil() {
   const nome = perfil.nome || usuario?.email?.split('@')[0] || '';
-  const campo = (rotulo, valor, acao = 'editarPerfil') => `<div class="campo" data-acao="${acao}"><span>${rotulo}</span><b>${valor}</b></div>`;
-  const vazio = '<span class="futuro">Informar ›</span>';
+  // Linha com ícone: rótulo pequeno em cima e valor embaixo; o que falta vira "+ Adicionar"
+  const dado = (ic, cor, rotulo, valor, acao = 'editarPerfil', falta = 'Adicionar') => `<div class="p-dado"${acao ? ` data-acao="${acao}"` : ''}>${tileCor(ic, cor)}<span><small>${rotulo}</small>${valor ? `<b>${valor}</b>` : ''}</span>${!valor ? `<em class="add">+ ${falta}</em>` : acao ? '<i class="seta"></i>' : ''}</div>`;
+  const opcao = (ic, cor, titulo, sub, acao) => `<div class="p-dado" data-acao="${acao}">${tileCor(ic, cor)}<span><b>${titulo}</b><small>${sub}</small></span><i class="seta"></i></div>`;
   const ini = [usuario?.created_at, ...D.contas.map(c => c.created_at), ...D.cartoes.map(k => k.created_at), ...D.lanc.map(l => l.created_at)].filter(Boolean).sort()[0];
   const dIni = ini ? new Date(ini) : hoje, meses = Math.max(1, (hoje.getFullYear() - dIni.getFullYear()) * 12 + hoje.getMonth() - dIni.getMonth() + 1);
   const nK = D.cartoes.filter(k => k.ativo).length, t = temaEscolhido();
@@ -2897,22 +2954,24 @@ function telaPerfil() {
     <div class="p-atal">${[['editarPerfil', 'receber', '#10b981', 'Salário'], ['editarMeta', 'alvo', '#f59e0b', 'Meta'], ['abrirAvisos', 'sino', '#5b8cff', 'Avisos'], ['copiarPix', 'copiar', '#8b5cf6', 'Pix']]
       .map(([a, ic, cor, txt]) => `<button data-acao="${a}">${tileCor(ic, cor)}${txt}</button>`).join('')}</div>
     ${sec('dados', 'usuario', '#5b8cff', 'Seus dados', `
-      ${campo('Nome', perfil.nome ? esc(perfil.nome) : vazio)}
-      ${campo('Email', esc(usuario?.email || ''))}
-      ${campo('Celular', perfil.telefone ? fmtTel(perfil.telefone) : vazio)}
-      ${campo('Nascimento', perfil.nascimento ? `${dataCurta(perfil.nascimento)}/${perfil.nascimento.slice(0, 4)} · ${idade(perfil.nascimento)} anos` : vazio)}
-      ${campo('Salário líquido', perfil.salario ? brl(perfil.salario) : vazio)}
-      ${campo('Dia do salário', perfil.dia_salario ? 'Todo dia ' + perfil.dia_salario : vazio)}
-      ${campo('Meta de gastos', perfil.meta_gastos ? brl(perfil.meta_gastos) : '<span class="futuro">Sem meta ›</span>', 'editarMeta')}
-      ${campo('Chave Pix', perfil.pix ? esc(perfil.pix) : vazio)}`)}
+      ${dado('usuario', '#5b8cff', 'Nome', perfil.nome && esc(perfil.nome))}
+      ${dado('email', '#64748b', 'Email', esc(usuario?.email || ''), '')}
+      ${dado('celular', '#06b6d4', 'Celular', perfil.telefone && fmtTel(perfil.telefone))}
+      ${dado('bolo', '#ec4899', 'Nascimento', perfil.nascimento && `${dataCurta(perfil.nascimento)}/${perfil.nascimento.slice(0, 4)} · ${idade(perfil.nascimento)} anos`)}
+      ${dado('receber', '#10b981', 'Salário líquido', perfil.salario && brl(perfil.salario))}
+      ${dado('calendario', '#f59e0b', 'Dia do salário', perfil.dia_salario && 'Todo dia ' + perfil.dia_salario)}
+      ${dado('alvo', '#8b5cf6', 'Meta de gastos', perfil.meta_gastos && brl(perfil.meta_gastos), 'editarMeta', 'Definir')}
+      ${dado('pix', '#14b8a6', 'Chave Pix', perfil.pix && esc(perfil.pix))}`)}
     ${sec('aparencia', 'paleta', '#ec4899', 'Aparência e sons', `
       <div class="p-temas" role="radiogroup" aria-label="Tema">${Object.entries(TEMA_CURTO).map(([k, [txt, fundo]]) => `<button role="radio" aria-checked="${t === k}" class="${t === k ? 'sel' : ''}" data-acao="tema" data-id="${k}"><i style="background:${fundo}"></i><span>${txt}</span></button>`).join('')}</div>
       <div class="p-prefs">${[['sons', 'som', '#ec4899', 'Sons e vibração', somLigado(), 'Ligados', 'Desligados'], ['abertura', 'leque', '#8b5cf6', 'Animação de abertura', localStorage.getItem('abertura') !== '0', 'Ligada', 'Desligada']]
         .map(([a, ic, cor, txt, on, l, d]) => `<button class="p-pref${on ? ' on' : ''}" role="switch" aria-checked="${on}" data-acao="${a}">${tileCor(ic, cor)}${txt}<small>${on ? l : d}</small></button>`).join('')}</div>`)}
     ${sec('notif', 'sino', '#f59e0b', 'Notificações', painelNotificacoes())}
     ${sec('seguranca', 'cadeado', '#64748b', 'Segurança', `
-      ${campo('Senha', 'Trocar senha ›', 'trocarSenha')}
-      ${campo('Sessão', '<span class="vencido">Sair da conta</span>', 'sair')}`)}
+      ${opcao('cadeado', '#64748b', 'Trocar senha', 'Pede a senha atual antes', 'trocarSenha')}
+      ${opcao('celular', '#5b8cff', 'Este aparelho', `${nomeAparelho()} · notificações ${pushAtivo ? 'ligadas' : 'desligadas'}`, 'abrirAvisos')}
+      ${opcao('aparelhos', '#8b5cf6', 'Sair de todos os aparelhos', 'Útil se perdeu o celular ou usou outro computador', 'sairTodos')}`)}
+    <button class="p-sair" data-acao="sair">${svg('sair')}Sair da conta</button>
     <p class="nota" style="text-align:center">Dica: segure o dedo (ou clique com o botão direito) em qualquer item para editar ou excluir.</p>
     <p class="nota" style="text-align:center">Seus dados ficam só na sua conta. O app nunca pede número, CVV ou senha de cartão.</p>`;
 }
@@ -2935,6 +2994,15 @@ const cobrancaConta = (ct, valor) => ct.pessoa_id && {
 const desfazerCobrancas = ids => ids.length && sb.from('a_receber').delete().in('conta_id', ids).eq('competencia', inicioMes()).is('recebido_em', null);
 
 const ACOES = {
+  sairTodos: async () => {
+    if (!await confirmar('Sair de todos os aparelhos?', 'O Pei! fecha aqui e em todos os outros aparelhos, e as notificações param em todos. Para voltar, é só entrar de novo com email e senha.', 'Sair de todos', true)) return;
+    await gravarNotif();
+    const { error } = await sb.from('push_inscricoes').delete().eq('user_id', usuario.id);
+    if (error) return msgErro(error);
+    if (pushAtivo) await desligarPush(true);
+    const r = await sb.auth.signOut({ scope: 'global' });
+    if (r?.error) msgErro(r.error);
+  },
   sair: async () => { if (await confirmar('Sair da conta?', pushAtivo ? 'Este aparelho para de receber as suas notificações.' : '')) { await gravarNotif(); if (pushAtivo) await desligarPush(true); sb.auth.signOut(); } },
   filtro: id => { filtroContas = id; desenhar(); },
   irAmigos: () => irPara('amigos'),
